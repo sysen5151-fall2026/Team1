@@ -1,65 +1,64 @@
-# CarFair
+# Operational Concept
 
-## Operational Concept (OpsCon)
+A buyer can initiate a price check, provide vehicle information, receive fair-price evidence, request a two-vehicle comparison, and review the comparison. The buyer can also refine the comparable set. A seller can use the same market evidence to obtain a listing-price recommendation. CarFair validates each profile, requests comparable records from the Used-Car Dataset, calculates market indicators, assesses price position, and presents the evidence. The operator provides coverage policy and monitors data-status information; these support activities are outside the selected normal user use case.
 
-In normal operation, a used-car buyer enters a vehicle make, model, year, mileage, transmission type, fuel type, region, and asking price. CarFair validates that the input falls within the supported scope, retrieves comparable historical listings, calculates transparent descriptive statistics, classifies the asking price, and displays the evidence. The buyer then uses this information to decide whether to continue evaluating the vehicle. A private seller may use the same operational flow to benchmark a prospective listing price.
+**Source status:** This paragraph is copied verbatim from section 3.2 of the team's supplied `CarFair.docx`. A matching narrative was not found in the inspected Innoslate descriptions or Documents dashboard. It must not yet be described as copied from the model. The model synchronization and review actions are listed in [Model review](docs/model-review.md). No website edits have been made for this package.
 
-## Course and Team
+## CarFair by Team 1
 
-SYSEN 5151 — Foundations of Systems Engineering  
-Team 1
+SYSEN 5151, Chapter 1: Business or Mission Analysis: Modeling a System Context.
 
-Team members:
-- Rantong Su
-- Lurui Zheng
-- Daizhu Li
-- Xihe Xu
-- Hongyu Pan
+Team: Rantong Su, Lurui Zheng, Daizhu Li, Xihe Xu, and Hongyu Pan.
 
-## Project Purpose
+CarFair is a proposed used-car pricing decision-support platform. This repository contains the Chapter 1 scaffold and context documentation. The executable only starts and exits successfully. It does not read a dataset, calculate prices, make network calls, run a language model, or provide a web interface.
 
-CarFair supports used-car pricing decisions by presenting comparable historical listings, a median price, an estimated price range, sample size, price distribution, and an explanation of whether an asking price is below, within, or above the comparison range.
+## Run
 
-## System Scope
+Use Python 3.12. This package was checked with CPython 3.12.14. No third-party packages, account credentials, or API keys are required.
 
-The system of interest is the CarFair platform.
+From the repository root on macOS or Linux:
 
-External actors and enabling systems:
-- Used-Car Buyer
-- Private Seller
-- Historical Vehicle Data Source
-- Team Operator
+```bash
+python3 carfair-platform/main.py
+```
 
-CarFair does not inspect vehicles, verify title or accident history, process sales, issue financing or insurance, or provide a certified appraisal.
+On Windows with the Python launcher:
 
-## Primary Use Case
+```powershell
+py -3.12 carfair-platform/main.py
+```
 
-UC.1 — Evaluate Asking Price
+Expected result: no console output; immediate successful exit. This is intentional for the Chapter 1 no-op scaffold.
 
-1. The Used-Car Buyer opens CarFair and selects fair-price evaluation.
-2. The buyer enters make, model, year, mileage, transmission type, fuel type, region, and asking price.
-3. CarFair validates that the values are complete and within supported coverage.
-4. CarFair normalizes the vehicle attributes for comparable retrieval.
-5. CarFair requests comparable listings from the Historical Vehicle Data Source.
-6. The Historical Vehicle Data Source returns comparable vehicle records.
-7. CarFair calculates median price, estimated range, sample size, and price distribution.
-8. CarFair classifies the asking price and identifies explanatory factors.
-9. CarFair displays comparison evidence and classification for the buyer to use in a purchase decision.
+## Model and directory mapping
 
-## Current Development Stage
+The primary context and current Universe hierarchy display `C.1.1 CarFair Platform`, `X.1 Used-Car Buyer`, `X.2 Used-Car Dataset`, `X.3 Private Seller`, and `X.4 Team Operator`. The directory names below follow those model names. Directory names are normalized to lowercase with hyphens; model numbers remain in the documentation.
 
-Repository initialization for the Chapters 1–2 Product Build.
+| Directory | Model element | Purpose in this increment |
+| --- | --- | --- |
+| `carfair-platform/` | C.1.1 CarFair Platform | System-of-interest documentation and the no-op entry point |
+| `used-car-buyer/` | X.1 Used-Car Buyer | External buyer context |
+| `used-car-dataset/` | X.2 Used-Car Dataset | External data-source context |
+| `private-seller/` | X.3 Private Seller | External seller context |
+| `team-operator/` | X.4 Team Operator | External operator context |
 
-The use case above describes intended system behavior, not functionality already implemented.
+External-actor folders document interfaces; they do not implement or move external actors inside the system boundary.
 
-The next implementation increment is a walking skeleton that connects the modeled participants and returns fixed demonstration data. Real data access and production pricing logic are not implemented at this stage.
+## Documents
 
-## Planned Project Documentation
+- [Context inventory](docs/context.md): the six visible directed exchanges and their logical forms.
+- [Environment](docs/environment.md): package configuration, proposed future model hosting, and member tool records.
+- [Initial architecture decision](docs/decisions/0001-initial-toolchain.md): rationale and evidence that would change the proposed choice.
+- [Prompt log](docs/prompt-log.md): the first recorded package-generation interaction.
+- [Source register](docs/sources.md): inspected live diagrams and supplied documents.
+- [Model review](docs/model-review.md): unresolved model/report differences and approval-gated website actions.
+- [Chapter 1 checklist](docs/chapter1-checklist.md): file readiness versus remaining model/team confirmations.
+- [SPEC.md](SPEC.md): headings only, reserved for Chapter 3.
 
-- `docs/context.md` — external systems and boundary exchanges
-- `docs/environment.md` — development tools and versions
-- `docs/adr/0001-initial-toolchain.md` — initial toolchain decision
-- `docs/prompt-log.md` — AI assistance and human review records
-- `docs/user-story-map.md` — user story map derived from UC.1
-- `docs/walking-skeleton.md` — call sequence derived from the Innoslate model
-- `SPEC.md` — placeholder headings for the next requirements increment
+## Repository workflow
+
+Use a repository named for Team 1, invite all members and the instructor, and protect `main` so changes require a reviewed pull request. Work on a topic branch, request another collaborator's approval, then merge. Repository settings and invitations are actions for the user; this local package does not create or configure a GitHub repository.
+
+## Current submission status
+
+All scaffold files are populated and the entry point is runnable. Model prerequisites are not all verified: the OpsCon text is sourced from the report, an explicit drawn boundary was not visible in the inspected asset view, and some report exchanges are not shown in that view. The suggested language-model choice and the other members' actual assistant use still need team confirmation. Uploading this repository preserves an honest working baseline; it does not by itself resolve those items.
