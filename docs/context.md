@@ -2,78 +2,145 @@
 
 ## Purpose
 
-This document records the CarFair system boundary and the information exchanged with external actors and enabling systems for the Chapters 1–2 Product Build.
+This document records the CarFair system boundary and exchanges
+with external participants for Chapters 1–2.
 
-It is based on the team's Business and Mission Analysis draft. Names and exchanges must remain consistent with the final Innoslate context and behavior models.
+It reflects the team's Business or Mission Analysis report.
+Participant names and exchanges must remain consistent with the
+current Innoslate model.
 
 ## System of Interest
 
-The system of interest is the CarFair platform.
+The system of interest is C.1 CarFair Platform.
 
-CarFair is intended to accept vehicle details and an asking price, retrieve comparable historical vehicle records, calculate descriptive statistics, classify the asking price, and present comparison evidence.
+CarFair supports used-car pricing decisions by processing vehicle
+information, requesting comparable vehicle records, analyzing
+pricing evidence, and presenting results.
 
-These are intended capabilities. The Chapter 2 walking skeleton will use fixed demonstration data rather than implement the complete capabilities.
+Its intended capabilities include price checks, candidate-vehicle
+comparison, comparable-set refinement, and listing-price
+recommendations.
+
+These are intended system capabilities, not claims of completed
+implementation. The Chapter 2 walking skeleton uses fixed
+demonstration responses.
 
 ## System Boundary
 
 The following responsibilities are inside the CarFair boundary:
 
-- Receiving and presenting user information.
-- Validating and normalizing vehicle inputs.
-- Coordinating comparable-record retrieval.
-- Calculating descriptive price statistics.
-- Classifying the asking price.
-- Presenting comparison evidence.
+- Receiving vehicle profiles and user requests.
+- Validating and standardizing vehicle information.
+- Forming queries for comparable vehicle records.
+- Analyzing pricing evidence and assessing asking prices.
+- Comparing candidate vehicles.
+- Presenting results and listing-price recommendations.
 
-The following actors and enabling systems are outside the CarFair boundary:
+The following participants remain outside the boundary:
 
-- Used-Car Buyer
-- Private Seller
-- Historical Vehicle Data Source
-- Team Operator
+- X.1 Used-Car Buyer
+- X.2 Used-Car Dataset
+- X.3 Private Seller
+- X.4 Team Operator
 
-CarFair does not inspect vehicles, verify title or accident history, process sales, provide financing or insurance, or issue certified appraisals.
+CarFair does not perform physical vehicle inspections, complete
+transactions, provide financing or insurance, verify vehicle
+titles or accident history, or issue certified appraisals.
 
-## External Actors and Boundary Exchanges
+## Boundary Rationale
 
-The exchange forms below are preliminary descriptions, not finalized interface contracts.
+The boundary covers the decision-support processing and
+presentation performed by CarFair.
 
-| External actor or system | Direction | Information crossing the boundary | Preliminary form |
+Buyers and sellers retain responsibility for their decisions.
+Source-data production remains the responsibility of the
+external data source. The Team Operator determines the
+supported data scope, which the platform applies.
+
+These responsibilities remain external because CarFair supports
+pricing decisions without controlling the vehicles, transactions,
+or original production of source records.
+
+## External Participants and Boundary Exchanges
+
+The forms below describe logical information exchanges.
+They do not prescribe a finalized API or transport protocol.
+
+| Source | Destination | Information crossing the boundary | Preliminary form |
 |---|---|---|---|
-| Used-Car Buyer | Buyer → CarFair | Make, model, year, mileage, transmission type, fuel type, region, and asking price | Structured vehicle-input fields |
-| Used-Car Buyer | CarFair → Buyer | Comparable vehicles, median price, estimated range, sample size, price distribution, classification, and explanation | Displayed comparison results |
-| Private Seller | Seller → CarFair | Vehicle details and a proposed asking price | Structured vehicle-input fields |
-| Private Seller | CarFair → Seller | Comparison evidence and asking-price classification | Displayed comparison results |
-| Historical Vehicle Data Source | CarFair → Data Source | Criteria identifying relevant comparable vehicles | Structured retrieval request; exact access mechanism to be determined |
-| Historical Vehicle Data Source | Data Source → CarFair | Comparable historical vehicle records and listing prices | Structured records; final dataset format to be determined |
-| Team Operator | Operator → CarFair | Data-source updates and supported-coverage settings | Administrative inputs; exact mechanism to be determined |
+| Used-Car Buyer | CarFair Platform | Vehicle information and asking-price inquiry | Structured vehicle profile and request |
+| CarFair Platform | Used-Car Buyer | Request for vehicle information | User-facing input prompt |
+| CarFair Platform | Used-Car Buyer | Fair-price result and comparable evidence | Displayed pricing result and comparable records |
+| Used-Car Buyer | CarFair Platform | Request to compare two candidate vehicles | Request identifying the candidate vehicles |
+| CarFair Platform | Used-Car Buyer | Candidate-comparison result | Displayed comparison |
+| CarFair Platform | Used-Car Dataset | Comparable-record query | Structured selection criteria |
+| Used-Car Dataset | CarFair Platform | Comparable vehicle records | Collection of vehicle records |
+| Private Seller | CarFair Platform | Vehicle profile and pricing targets | Structured profile and request |
+| CarFair Platform | Private Seller | Listing-price recommendation | Displayed recommendation and supporting evidence |
+| Team Operator | CarFair Platform | Supported data-scope settings | Configuration information |
+
+This table combines the high-level context exchanges and the
+more detailed interactions described in UC.1.
 
 ## Primary Operational Scenario
 
-UC.1 — Evaluate Asking Price is the primary scenario for the Chapter 2 walking skeleton.
+UC.1 — Price Check and Candidate Comparison is the selected
+scenario for the Chapter 2 walking skeleton.
 
-1. The Used-Car Buyer submits vehicle details and an asking price.
-2. CarFair coordinates the comparison request.
-3. The Historical Vehicle Data Source participant returns fixed demonstration records.
-4. CarFair returns fixed demonstration comparison results.
-5. The buyer views the results.
+1. The Used-Car Buyer initiates a price-check session.
+2. CarFair requests vehicle information.
+3. The buyer provides vehicle information.
+4. CarFair validates and standardizes the vehicle profile.
+5. CarFair requests comparable vehicle records.
+6. The Used-Car Dataset receives the query.
+7. The dataset retrieves and returns matching historical listings.
+8. CarFair calculates an estimated fair-price range.
+9. CarFair assesses the asking price and key value factors.
+10. CarFair presents the fair-price result and comparable records.
+11. The buyer reviews the fair-price result.
+12. The buyer requests a two-vehicle comparison.
+13. CarFair compares the candidate vehicles and presents the result.
+14. The buyer reviews the comparison.
 
-This is a summary of the boundary exchanges. The detailed call order will be recorded in docs/walking-skeleton.md and aligned with the final Innoslate sequence diagram.
+The sequence above describes intended behavior. In the walking
+skeleton, processing and data retrieval are represented by stubs
+that return fixed demonstration responses.
 
-Private Seller and Team Operator remain part of the system context, but their separate workflows are not implemented in this first walking-skeleton scenario.
+Private Seller and Team Operator remain part of the system
+context, but their separate workflows are outside the selected
+UC.1 walking-skeleton path.
+
+## Related Use Cases
+
+- UC.2 — Refine Comparable Set
+- UC.3 — Recommend Listing Price
+
+These use cases remain part of the modeled system scope.
+They are not claimed as implemented by the UC.1 walking skeleton.
 
 ## Assumptions and Open Decisions
 
-- The final historical vehicle dataset has not been specified in this document.
-- Dataset access format and retrieval mechanism remain to be selected.
-- Administrative exchanges require confirmation against the final Innoslate model.
-- The data-source name will be standardized as Historical Vehicle Data Source across documentation and model views.
-- The walking skeleton uses fixed demonstration data and does not establish real pricing accuracy.
+- The specific dataset and access mechanism are not established
+  by this document.
+- Exchange forms are preliminary and require refinement in
+  subsequent development.
+- Fixed demonstration responses do not establish pricing accuracy.
+- Implementation participants must be mapped to the approved
+  model before the walking skeleton is claimed as complete.
 
 ## Model Traceability
 
-The external actors and systems listed here must correspond to the entities in the Innoslate Universe hierarchy and system context diagram.
+| Model ID | Entity |
+|---|---|
+| C.1 | CarFair Platform |
+| X.1 | Used-Car Buyer |
+| X.2 | Used-Car Dataset |
+| X.3 | Private Seller |
+| X.4 | Team Operator |
 
-External entities must use the external numbering convention required by the Lab Manual, such as X. or Ext.
+The Asset Diagram defines the system context and external
+participants. The UC.1 action/activity and sequence diagrams
+define the selected behavioral path.
 
-The detailed implementation participants and their call order must be checked against the final UC.1 action/activity and sequence diagrams before implementation.
+Changes to names, responsibilities, or exchanges must be
+checked across the model, report, and repository documentation.
