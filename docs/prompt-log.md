@@ -4,30 +4,30 @@
 
 ### Date
 
-[Enter the actual assistance date or date range.]
+2026-09-20.
 
 ### Tool
 
-OpenAI conversational assistance.
+OpenAI Codex conversational assistance.
+
+GitHub Copilot also suggested commit messages and descriptions.
 
 ### Request Summary
 
-Help organize and prepare the GitHub documentation for
-Chapters 1–2 of the CarFair course project, and explain
-the GitHub editing and pull-request workflow.
+Help prepare the CarFair repository documentation for
+Chapters 1–2 and explain the GitHub editing, branching,
+and pull-request workflow.
 
 ### Materials Referenced
 
 - SYSEN 5151 Innoslate Lab Manual.
-- The team's CarFair report and model descriptions.
-- User-provided repository screenshots and PDF exports.
+- The team's CarFair report and supplied model descriptions.
+- User-provided GitHub screenshots and PDF exports.
 
 ### Assistance Provided
 
-The assistant supplied documentation drafts, templates,
-consistency suggestions, and step-by-step GitHub instructions.
-
-Affected documentation includes:
+The assistant provided documentation drafts, consistency
+suggestions, and GitHub instructions for:
 
 - README.md
 - SPEC.md
@@ -36,41 +36,68 @@ Affected documentation includes:
 - docs/adr/0001-initial-toolchain.md
 - docs/user-story-map.md
 - docs/walking-skeleton.md
+- docs/prompt-log.md
+
+The assistant also helped locate documentation in commit
+21ed093 after the original working branch became unavailable,
+and explained how to recover it through a new branch.
+
+### Human Actions and Review Status
+
+Repository editor: GitHub user lz668-zlr.
+
+The repository editor entered documentation through the
+GitHub web interface and provided screenshots for feedback.
+
+The recovered documentation is now present on main,
+as shown in the supplied repository screenshot.
+
+A complete independent check against the final report and
+live Innoslate model has not been documented.
+
+No independent teammate approval is claimed in this record.
+
+### Revisions Incorporated
+
+- Standardized the data-source name as Used-Car Dataset.
+- Updated UC.1 to Price Check and Candidate Comparison.
+- Included candidate-comparison steps.
+- Described the seller output as a listing-price recommendation.
+- Distinguished intended capabilities from implemented software.
+- Recorded unselected tools and unfinished implementation honestly.
+
+These revisions were proposed by the assistant and entered
+by the repository editor.
 
 ### Limitations
 
-Repository information was reviewed through supplied
+The assistant assessed repository state through supplied
 screenshots and PDF exports.
 
-Application code has not been produced or executed in
-this documentation workflow.
+No application code was produced or executed during this
+documentation workflow.
 
-Actual toolchain choices and engineering decisions must
-be made and recorded by the team.
+The live Innoslate model and team development environments
+were not independently verified.
 
-### Human Review
+### Remaining Work
 
-Reviewer: [Enter your name.]
+- Check documentation against the final report and model.
+- Select the implementation toolchain and complete the ADR.
+- Record actual tools and versions.
+- Map implementation components to the model.
+- Implement and run the walking skeleton.
+- Record startup instructions and observed results.
+- Verify repository access and branch-protection settings.
 
-Review date: [Enter the actual review date.]
+### Current Status
 
-Checks performed:
-[Describe only the checks you actually performed.]
+The recovered documentation has been added to main.
 
-Corrections made:
-[Describe your actual corrections, or state that none
-were made after review.]
-
-Remaining issues:
-[Record outstanding questions or unfinished work.]
-
-### Acceptance Status
-
-Pending completion of the human review record.
+Model-consistency review, toolchain selection, application
+implementation, and execution verification remain pending.
 
 ## Future Entries
 
-Add a new entry for subsequent assistance sessions.
-
-Each entry should identify the request, affected files,
-human corrections, and any actual execution or verification.
+Record subsequent AI assistance, affected files, actual
+human corrections, and observed verification results.
