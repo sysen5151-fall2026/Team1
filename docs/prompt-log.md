@@ -97,7 +97,87 @@ The recovered documentation has been added to main.
 Model-consistency review, toolchain selection, application
 implementation, and execution verification remain pending.
 
+## Entry 002: Milestone 1 Documentation Update
+
+### Date
+
+2026-10-05.
+
+### Tool
+
+OpenAI Codex.
+
+### Request Summary
+
+Assist with updating the CarFair repository documentation
+for Milestone 1 using the assignment criteria, existing
+project documents, and deployed application.
+
+### Materials Referenced
+
+- Milestone 1 review criteria and submission instructions.
+- Existing CarFair repository documentation.
+- Team-provided GitHub screenshots.
+- The deployed CarFair application:
+  https://carfair-price-comparison.vercel.app/
+
+### Assistance Provided
+
+The assistant drafted updates for:
+
+- README.md.
+- SPEC.md.
+- docs/traceability.md.
+- docs/walking-skeleton.md.
+- docs/data-provenance.md.
+- docs/prompt-log.md.
+
+The updates focused on system scope, the selected UC.1
+workflow, proposed acceptance criteria, model-to-product
+traceability, demonstration steps, and data limitations.
+
+The assistant also explained where to place these files
+in the repository.
+
+### Demonstration Check
+
+The assistant tested the deployed application using:
+
+- 2020 Toyota Camry SE.
+- 45,000 miles.
+- Asking price of $25,000.
+
+The application displayed an estimated range of
+$23,000–$27,400, a Within fair range assessment,
+and comparable listings.
+
+The two-vehicle comparison also displayed a result.
+
+This was a basic workflow check, not an independent
+verification of the pricing method or dataset.
+
+### Human Actions and Review
+
+The repository editor supplied the existing documents
+and used the GitHub web interface to update files.
+
+Provided screenshots confirmed updates to README.md
+and SPEC.md on main.
+
+Final review against the team's approved MBSE model
+and application source remains to be completed.
+
+### Limitations and Follow-Up
+
+- Confirm requirement wording and identifiers against the model.
+- Add actual source-file references to the traceability documentation.
+- Verify data preparation and local startup instructions.
+- Complete the acceptance checks described in SPEC.md.
+
+No application source code was generated or modified
+during this documentation session.
+
 ## Future Entries
 
-Record subsequent AI assistance, affected files, actual
-human corrections, and observed verification results.
+Add subsequent AI-assisted work, affected files,
+human revisions, and verification results as they occur.
