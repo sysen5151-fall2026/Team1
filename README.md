@@ -6,9 +6,8 @@ CarFair helps used-car buyers and private sellers interpret historical comparabl
 
 ## Start the November 4 demonstration
 
-- **中文操作：** [陆瑞明天展示步骤](docs/pmc2-quickstart-zh.md)。
 - **Running product:** [CarFair](https://carfair-price-comparison.vercel.app/).
-- **Five-minute presentation:** [PMC2 demo guide](docs/pmc2-demo.md), including the speaking order and Chinese notes.
+- **Five-minute presentation:** [PMC2 demo guide](docs/pmc2-demo.md), with the demonstration sequence and expected results.
 - **Selected second-level function:** `F.2.2 Retrieve comparable evidence`, allocated to `P2 Comparable Evidence Subsystem`.
 - **Model → requirement → source → check:** [Traceability](docs/traceability.md).
 - **Functional/physical hierarchy and flow dictionary:** [Architecture](docs/architecture.md).
