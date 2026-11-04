@@ -1,0 +1,42 @@
+{
+  "retrievedDate": "2026-11-03 America/New_York",
+  "source": "https://carfair-price-comparison.vercel.app/",
+  "files": [
+    {
+      "file": "app/index.html",
+      "sha256": "a7104a43bcc46b060a787613e3e357e1986b9c2d36134c4e76979eb765daac24",
+      "deployedSha256": "a7104a43bcc46b060a787613e3e357e1986b9c2d36134c4e76979eb765daac24",
+      "sameAsDeployed": true
+    },
+    {
+      "file": "app/core.js",
+      "sha256": "013441f32c7d208dba44c29eb4b1854647622c839307e798cf514ed0475c91ea",
+      "deployedSha256": "013441f32c7d208dba44c29eb4b1854647622c839307e798cf514ed0475c91ea",
+      "sameAsDeployed": true
+    },
+    {
+      "file": "app/app.js",
+      "sha256": "3f5ced77a8b408bd84f568c867d51e3b40f7dc09a1b675403c311f7cb51873f7",
+      "deployedSha256": "3f5ced77a8b408bd84f568c867d51e3b40f7dc09a1b675403c311f7cb51873f7",
+      "sameAsDeployed": true
+    },
+    {
+      "file": "app/styles.css",
+      "sha256": "d8350e271b28b0809862611085faa01f85b27b1ef367b73acc97d7499a819bbe",
+      "deployedSha256": "d8350e271b28b0809862611085faa01f85b27b1ef367b73acc97d7499a819bbe",
+      "sameAsDeployed": true
+    },
+    {
+      "file": "app/docs.html",
+      "sha256": "3e5296a07d8e779570557cd9b8d1d69c82c591e414833b0a1f8b26ae921a103a",
+      "deployedSha256": "3e5296a07d8e779570557cd9b8d1d69c82c591e414833b0a1f8b26ae921a103a",
+      "sameAsDeployed": true
+    },
+    {
+      "file": "app/data/cars-data.js",
+      "sha256": "c69a8c901c50d548b7f50a5542d62ab8c9c2f42dc6dd20ede3617dfb468e038d",
+      "deployedSha256": "c69a8c901c50d548b7f50a5542d62ab8c9c2f42dc6dd20ede3617dfb468e038d",
+      "sameAsDeployed": true
+    }
+  ]
+}

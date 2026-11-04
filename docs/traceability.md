@@ -1,162 +1,65 @@
-# CarFair Model-to-Product Traceability
+# Model → requirements → implementation → verification
 
-## Purpose
+Source: supplied SRD Section 3; Design Definition Tables 2–6 and 9. `G`, `SRD` and component numeric IDs belong to different documents. Parent references below preserve the report; they are not new saved Innoslate relationships. P2 corresponds by name to P0.2 in the hierarchy figure; actual entity IDs require confirmation.
 
-This document connects stakeholder needs, stakeholder requirements, modeled use-case steps, application behavior, and verification evidence for the Milestone 1 walking skeleton.
+## System coverage
 
-The selected use case is:
-
-**UC.1 — Price Check and Candidate Comparison**
-
-Live demonstration: https://carfair-price-comparison.vercel.app/
-
-Related documentation:
-
-- [Project overview](../README.md)
-- [Working specification](../SPEC.md)
-- [System context](context.md)
-- [Walking skeleton](walking-skeleton.md)
-
-## Traceability Status
-
-This is a working traceability record, not a declaration that all requirements have been approved or verified.
-
-- `StR-BUY-01` through `StR-BUY-04` are displayed in the application.
-- `N-BUY-03` is displayed in the application's example trace.
-- `SPEC-N-*` and `SPEC-FR-*` identifiers come from the working specification and remain provisional.
-- Requirement descriptions must be reconciled with the approved MBSE model.
-- Exact source-file and function mappings are pending access to the complete application source.
-- Observed interface behavior does not establish calculation correctness or complete acceptance.
-
-## Stakeholder Need to Requirement Mapping
-
-| Need reference | Need description | Stakeholder requirement | Proposed requirement purpose | Status |
+| SRD ID | Obligation / stakeholder source | Model information | Actual source | Supporting check |
 | --- | --- | --- | --- | --- |
-| SPEC-N-01 | Obtain pricing evidence relevant to the vehicle being considered. | StR-BUY-01 | Allow submission of a vehicle profile and asking price. | Need reference is provisional; confirm approved model wording. |
-| SPEC-N-02 | Understand how an asking price relates to comparable listing prices. | StR-BUY-02 | Present an estimated range, asking-price assessment, and comparable evidence. | Need reference is provisional; confirm approved model wording. |
-| N-BUY-03 | Understand the limitations of the data used in the result. | StR-BUY-03 | Disclose evidence source, date, selection criteria, and limitations. | Trace displayed in the application; confirm full model wording. |
-| SPEC-N-04 | Compare available evidence for two candidate vehicles. | StR-BUY-04 | Present a side-by-side comparison of selected candidates. | Need reference is provisional; confirm approved model wording. |
+| 1.1.1 | Second profile; StR-BUY-04 | I3 | `app.js:compare` / saved candidateA | Browser A/B comparison; candidate binding tests |
+| 1.1.2 | Records and provenance; BUY-02/03, OPS-01 | I4 | `core.js:assess` local snapshot | Schema and provenance tests |
+| 1.1.3 | Publication submission; OPS-01/02 | I5 | `app.js:publish`, `decidePublication` | Metadata/review fixtures |
+| 1.1.4 | Session initiation; BUY-01 | I1 | Buyer workspace and `run` action | Browser walkthrough; no separate session service |
+| 1.1.5 | Buyer profile; BUY-01 | I2 from F.1 | `buildForm/readProfile/validateProfile` | Missing-six-field tests |
+| 1.1.6 | Seller profile; SEL-01 | I2 from F.4 | Same profile validation, seller role | Seller fixture/browser |
+| 1.2.1 | Normalized query; BUY-02, OPS-01 | Q1 | `core.js:assess`, `result.query` | CE-F01 query assertions |
+| 1.2.2 | Buyer exceptions; BUY-02/03, OPS-03 | O4 | `assess` failure branches; `renderAssessment` | 0/2/outage/scope checks |
+| 1.2.3 | Supported buyer range/evidence; BUY-02 | O2 | `quantile/assess/recordsTable` | Hand-calculated quartiles; 3/10 display bounds |
+| 1.2.4 | Publication decision; OPS-02 | O5 | `decidePublication`, `publish` | Rejected and accepted cases |
+| 1.2.5 | Missing-field guidance; BUY-01 | O1 | `validateProfile/notice` | Missing fields + browser guidance |
+| 1.2.6 | Seller recommendation; SEL-01 | O6 | `assess(role: seller)` / `renderAssessment` | 1/2-record seller tests |
+| 1.2.7 | Two-profile comparison; BUY-04 | O3 | `app.js:compare` | Profile/candidate binding + browser |
+| 1.2.8 | Shared disclosures; BUY-03, SEL-02, OPS-01 | O2 and O6 | `disclosures/historyFlags/recordsTable` | Provenance checks; visible labels |
+| 1.4.1 | Core pricing service; BUY-01/02/03, SEL-01 | F.2 | `assess` plus presentation | Connected buyer/seller paths |
+| 1.4.2 | Publication gate; OPS-02 | F.2.6, I5/O5 | `decidePublication` | Every omitted metadata/review blocks |
 
-The provisional need descriptions organize this document. They do not replace the team's stakeholder analysis or establish that these needs were formally approved.
+Stakeholder IDs above abbreviate `StR-` after the first full example. Candidate NFR-01/02 user validation is not executed; NFR-03 has local retention evidence; NFR-04 remains incomplete for the original index's missing download date.
 
-## Requirement to Model and Product Mapping
+## All 20 component requirements
 
-| Requirement | Modeled use-case reference | Application behavior | Source-file/function mapping | Verification reference |
-| --- | --- | --- | --- | --- |
-| StR-BUY-01 | UC.1.1–UC.1.4 | Vehicle information form and Check price action. | Pending source review. | V-01, V-02 |
-| StR-BUY-02 | UC.1.5–UC.1.11 | Estimated range, asking-price assessment, matching-record count, and comparable table. | Pending source review. | V-01, V-03–V-07 |
-| StR-BUY-03 | UC.1.10 | Data-source link, historical date, selection criteria, and limitation statements. | Pending source review. | V-08 |
-| StR-BUY-04 | UC.1.12–UC.1.14 | Candidate selection and side-by-side comparison. | Pending source review. | V-09 |
+`core` below is [app/core.js](../app/core.js); `UI` is [app/app.js](../app/app.js). Executed code checks are supporting evidence, not closure of every report verification criterion. In particular, ordered synchronous calls do not satisfy the planned out-of-order reply exercise.
 
-Verification identifiers refer to the verification matrix in [SPEC.md](../SPEC.md).
+| CE alias | Component document number | Higher-level references from report | Model allocation/flow | Actual implementation / supporting evidence | Remaining verification |
+| --- | --- | --- | --- | --- | --- |
+| CE-I01 | 1.1.1 | G1.4.2; SRD1.4.1 | P1→P2, D01 | `core.assess` validated profile; buyer/seller fixtures | Confirm approved mandatory-field manifest |
+| CE-I02 | 1.1.2 | G1.4.2; SRD1.2.7 | P4→P2, D05 | `UI.compare` calls `assess` with A/B candidate IDs | Formal interleaved pair manifest remains |
+| CE-I03 | 1.1.4 | G1.1.5; SRD1.1.2 | Dataset→P2, I4 | Snapshot rows; schema/source/version assertions | External asynchronous response not implemented |
+| CE-I04 | 1.1.3 | G1.4.2; SRD1.4.2; NFR-03 | P6→P2 control D10 | `context/assess` uses active snapshot; rejection query check | Inspect receiving IDEF0 control role |
+| CE-O01 | 1.2.4 | G1.2.7; SRD1.2.1 | Q1 | `assess.result.query`; exact fixture query test | No remote transport claim |
+| CE-O02 | 1.2.1 | G1.4.2; SRD1.1.2; SRD1.2.8 | P2→P3 D02 | `matches/query/context`; source/version/condition fields | Conceptual package, not a separate service endpoint |
+| CE-O03 | 1.2.2 | G1.4.2; SRD1.2.7 | P2→P4 D06 | Comparison results retain candidate and availability | Formal interleaved pairs not fully exercised |
+| CE-O04 | 1.2.3 | G1.2.4; SRD1.2.2 | P2→P5 D09 | `assess` failures; no buyer numeric range; browser outage | Formal CE fixtures/model linkage remain separate |
+| CE-F01 | 1.4.1 | G1.4.2; SRD1.2.1 | F.2.2.1 / P2.1 | `assess` builds Q1/X01; query-content test | X01 observable as result.query, not network endpoint |
+| CE-F02 | 1.4.2 | G1.4.2; SRD1.1.2 | F.2.2.2 / P2.2 | `assess` snapshot filter/provenance; distinct sources test | Out-of-order reply test and X02 model route open |
+| CE-F03 | 1.4.3 | G1.4.2; SRD1.2.2/1.2.7 | F.2.2.3 / P2.3 | `assess` available/insufficient/outage paths | Formal complete evidence-case matrix remains |
+| CE-IF01 | 1.3.1 | G1.4.2; SI01; SI02 | C12 / D01 P1→P2 | Validated profile passed within `assess` | Saved conduit/entity-ID inspection not executed |
+| CE-IF02 | 1.3.2 | G1.4.2; SRD1.2.3/1.2.6 | C23 / D02 P2→P3 | Matched records feed pricing in `assess` | Saved conduit/entity-ID inspection not executed |
+| CE-IF03 | 1.3.3 | G1.4.2; SRD1.2.7 | C24 / D05→P2, D06→P4 | `UI.compare` requests and receives each candidate result | Inspect both model transfer directions |
+| CE-IF04 | 1.3.4 | G1.4.2; SRD1.2.2 | C25 / D09 P2→P5 | `assess` failure → UI notice | Saved model interface inspection not executed |
+| CE-IF05 | 1.3.5 | G1.4.2; SRD1.4.2 | C26 / D10 P6→P2 | Active context feeds subsequent query | Saved conduit and receiving control both need inspection |
+| CE-IF06 | 1.3.6 | SI03; G1.4.2 | CD / Q1 and I4 | Local data adapter, not a remote API | P0→P2 inherited dataset route unresolved |
+| CE-N01 | 2.1.1 | NFR-02; SRD1.2.8 | P2 disclosure preservation | `context`, `matches`, provenance; null status test | P5 comprehension is a separate study |
+| CE-N02 | 2.1.2 | NFR-03 | P6/P2 rejection-retention | `decidePublication` retains A; subsequent query assertion | Tab-local only; formal integration prerequisites open |
+| CE-N03 | 2.1.3 | NFR-04; SRD1.1.2 | P2 record provenance | Every displayed record carries source/version/as-of/IDs | Full P6 publication provenance not established |
 
-## Use-Case Step Mapping
+## External interface requirements
 
-| Step | Modeled behavior | Product correspondence | Evidence status |
-| --- | --- | --- | --- |
-| UC.1.1 | Buyer initiates a price-check session. | Buyer opens the application and begins the input workflow. | Interface observed. |
-| UC.1.2 | CarFair requests vehicle information. | Form displays vehicle and asking-price fields. | Interface observed. |
-| UC.1.3 | Buyer provides vehicle information. | Buyer enters or selects year, manufacturer, model, mileage, optional fuel type, and asking price. | Default profile submitted during walkthrough. |
-| UC.1.4 | CarFair validates and standardizes the profile. | Input handling associated with the Check price action. | Valid input accepted; rejection and standardization rules require verification. |
-| UC.1.5 | CarFair requests comparable records. | Application selects evidence for the submitted vehicle. | Results observed; internal implementation pending review. |
-| UC.1.6 | Dataset receives the query. | Logical dataset interaction represented by the historical data index. | Allocation to code pending; a separate external service call is not established. |
-| UC.1.7 | Dataset returns matching historical listings. | Comparable records appear in the result table. | Records displayed; exact selection correctness requires controlled checks. |
-| UC.1.8 | CarFair calculates an estimated range. | Result displays lower and upper price bounds. | Output observed; calculation method not independently verified. |
-| UC.1.9 | CarFair assesses asking price and available value factors. | Asking-price classification and relevant listing attributes are displayed. | Within-range example observed; other classifications require checks. |
-| UC.1.10 | CarFair presents the result and comparables. | Result section includes range, assessment, records, and evidence context. | Interface observed. |
-| UC.1.11 | Buyer reviews the result. | Buyer can inspect the displayed evidence. | Review interface available; user understanding has not been evaluated. |
-| UC.1.12 | Buyer requests a two-vehicle comparison. | Candidate A and Candidate B selectors and Compare vehicles action. | Default comparison requested during walkthrough. |
-| UC.1.13 | CarFair compares candidates and presents results. | Side-by-side candidate attributes appear. | Output observed; record-level correctness requires verification. |
-| UC.1.14 | Buyer reviews the comparison. | Buyer can inspect the comparison output. | Review interface available; user understanding has not been evaluated. |
+SI01 is buyer CB, SI02 seller CS, SI03 dataset CD, and SI04 operator CO. [Architecture](architecture.md) lists their I/O directions. The UI/local adapter realizes these as in-process data flows; the report's model-inspection requirements cannot be marked passed by browser tests.
 
-The modeled dataset exchange may be implemented as local data access. The team must explain how that implementation represents the modeled participant and must not describe it as a live Kaggle query without evidence.
+## Evidence navigation
 
-## Emerging Functional Requirement Mapping
-
-These identifiers are provisional refinements defined in SPEC.md.
-
-| Functional requirement | Parent stakeholder requirement | Relevant use-case steps | Implementation responsibility | Verification |
-| --- | --- | --- | --- | --- |
-| SPEC-FR-01 — Validate inputs | StR-BUY-01 | UC.1.4 | Input validation and error presentation. | V-02 |
-| SPEC-FR-02 — Select comparables | StR-BUY-02 | UC.1.5–UC.1.7 | Manufacturer/model, year, mileage, and fuel filtering. | V-03 |
-| SPEC-FR-03 — Calculate quartile bounds | StR-BUY-02 | UC.1.8 | Range calculation using the approved quartile and rounding method. | V-04 |
-| SPEC-FR-04 — Classify asking price | StR-BUY-02 | UC.1.9 | Comparison of asking price with calculated bounds. | V-05 |
-| SPEC-FR-05 — Report evidence counts | StR-BUY-02 | UC.1.10 | Matching-count and displayed-record presentation. | V-06 |
-| SPEC-FR-06 — Handle insufficient evidence | StR-BUY-02 | Exception to UC.1.5–UC.1.10 | Suppress numerical estimates when evidence is insufficient. | V-07 |
-| SPEC-FR-07 — Populate candidate comparison | StR-BUY-04 | UC.1.12–UC.1.14 | Candidate selection and comparison rendering. | V-09 |
-
-The insufficient-evidence exception must be added to or reconciled with the behavior model. It is not established as an existing modeled branch.
-
-## Live Trace Example
-
-The deployed result page displays:
-
-**N-BUY-03 — Understand data limits → StR-BUY-03 — Disclose evidence context → UC.1.10 — Present result and comparables → Result page**
-
-### Demonstration Procedure
-
-1. Open N-BUY-03 in the MBSE model.
-2. Show its relationship to StR-BUY-03.
-3. Show the connection to UC.1.10.
-4. Run a price check in CarFair.
-5. Point to the displayed data source, historical date, selection criteria, and limitations.
-6. Explain how this information helps the buyer interpret the result.
-
-This trace is complete only when the referenced model objects and relationships can actually be shown. The text displayed in the application is supporting evidence, not a substitute for the model.
-
-## Observed Demonstration Evidence
-
-A browser walkthrough used:
-
-| Input | Value |
-| --- | --- |
-| Model year | 2020 |
-| Manufacturer | Toyota |
-| Model | Camry SE |
-| Mileage | 45,000 miles |
-| Fuel type | Any fuel type |
-| Asking price | $25,000 |
-
-Observed outputs:
-
-- Estimated range: **$23,000–$27,400**.
-- Assessment: **Within fair range**.
-- Matching evidence: **47 indexed records**, with the closest **12** displayed.
-- A side-by-side comparison appeared after selecting **Compare vehicles**.
-
-These observations support the existence of an executed demonstration path. They do not prove the accuracy of the range, the correctness of every record, or fulfillment of all acceptance criteria.
-
-The walkthrough was not tied to a recorded application commit or dataset checksum. Repeat the checks against an identified version for formal milestone evidence.
-
-## Implementation and Data Boundaries
-
-| Area | Current evidence | Remaining verification |
-| --- | --- | --- |
-| Input interface | Form displayed and default profile accepted. | Invalid-input handling and standardization. |
-| Comparable retrieval | Historical listing records displayed. | Actual data-access mechanism and filtering implementation. |
-| Price calculation | Numerical range displayed; interface describes an interquartile method. | Quartile convention, rounding, and independent fixture check. |
-| Candidate comparison | Side-by-side output displayed. | Field correctness and changed-selection behavior. |
-| Dataset | Interface identifies a historical Kaggle-derived browser index. | Source-to-index preparation and data version. |
-| External integrations or stubs | No live external query established by the walkthrough. | Identify each actual implementation, local substitute, and stub from source. |
-
-Historical data is not automatically a stub. Whether an interaction is simulated depends on how the application implements the modeled behavior.
-
-## Model Consistency Items
-
-- Confirm the relationship between **C.1 CarFair Platform** in the supplied documentation and **C.1.1 CarFair Platform** in the interface.
-- Replace provisional need identifiers with approved model identifiers.
-- Confirm the wording and relationships of StR-BUY-01 through StR-BUY-04.
-- Confirm the UC.1 step numbering against the current behavior model.
-- Resolve the quartile method and minimum evidence threshold identified in SPEC.md.
-- Ensure UC.2 and UC.3 are not represented as completed based solely on the UC.1 demonstration.
-
-## Completion Checklist
-
-- [ ] Approved need and requirement identifiers are confirmed.
-- [ ] Need-to-requirement relationships are visible in the MBSE model.
-- [ ] Requirements are linked to modeled behavior.
-- [ ] Each implementation mapping identifies a real repository file and function or section.
-- [ ] Real, local, and stubbed interactions are accurately documented.
-- [ ] Acceptance checks are executed against a recorded application and data version.
-- [ ] Test outcomes and evidence locations are recorded.
-- [ ] Model, specification, application, and Canvas submission use consistent identifiers and scope.
+- [Executed logic results](evidence/logic-checks.json)
+- [Additional boundary test output](evidence/pmc2-tests.tap)
+- [Source hashes](evidence/source-recovery.json)
+- [Browser and scope record](verification.md)
+- [Model checks still open](model-open-items.md)

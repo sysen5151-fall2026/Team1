@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: CE-F01 / CE-O01: Q1 retains mandatory values, identities and active context
+ok 1 - CE-F01 / CE-O01: Q1 retains mandatory values, identities and active context
+  ---
+  duration_ms: 22.807958
+  type: 'test'
+  ...
+# Subtest: Inclusive matching boundaries and case/whitespace normalization
+ok 2 - Inclusive matching boundaries and case/whitespace normalization
+  ---
+  duration_ms: 0.264584
+  type: 'test'
+  ...
+# Subtest: Fuel filter selects exact normalized fuel only
+ok 3 - Fuel filter selects exact normalized fuel only
+  ---
+  duration_ms: 0.216292
+  type: 'test'
+  ...
+# Subtest: Asking price equality is within range; either side uses correct classification
+ok 4 - Asking price equality is within range; either side uses correct classification
+  ---
+  duration_ms: 0.268208
+  type: 'test'
+  ...
+# Subtest: CE-N01 / CE-N03 local scope: distinct snapshots keep distinct provenance and null flags
+ok 5 - CE-N01 / CE-N03 local scope: distinct snapshots keep distinct provenance and null flags
+  ---
+  duration_ms: 0.198875
+  type: 'test'
+  ...
+# Subtest: CE-O03 local scope: missing candidate evidence retains candidate identity
+ok 6 - CE-O03 local scope: missing candidate evidence retains candidate identity
+  ---
+  duration_ms: 0.177333
+  type: 'test'
+  ...
+# Subtest: Seller one-record recommendation is explicit and does not change buyer gate
+ok 7 - Seller one-record recommendation is explicit and does not change buyer gate
+  ---
+  duration_ms: 0.174625
+  type: 'test'
+  ...
+# Subtest: Input objects and active snapshot remain unchanged by assessment
+ok 8 - Input objects and active snapshot remain unchanged by assessment
+  ---
+  duration_ms: 0.108292
+  type: 'test'
+  ...
+# Subtest: Reusing an active version ID is rejected even with all approvals
+ok 9 - Reusing an active version ID is rejected even with all approvals
+  ---
+  duration_ms: 0.421292
+  type: 'test'
+  ...
+# Subtest: Missing or zero pricing data and duplicate IDs cannot be published
+ok 10 - Missing or zero pricing data and duplicate IDs cannot be published
+  ---
+  duration_ms: 0.190375
+  type: 'test'
+  ...
+# Subtest: Historical asset schema, model coverage and exact source checksum
+ok 11 - Historical asset schema, model coverage and exact source checksum
+  ---
+  duration_ms: 159.236667
+  type: 'test'
+  ...
+# Subtest: Exact deployed default example has independently recorded observed result
+ok 12 - Exact deployed default example has independently recorded observed result
+  ---
+  duration_ms: 57.067209
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 315.57775

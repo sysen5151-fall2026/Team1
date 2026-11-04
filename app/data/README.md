@@ -1,18 +1,5 @@
-# CarFair Application Data
+# Historical listing index
 
-`cars-data.js` contains the vehicle listing index used by the
-CarFair demonstration.
+`cars-data.js` defines `window.CARFAIR_DATA_META` and `window.CARFAIR_DATA`. The existing 19,200-record index is unchanged and matches the deployed runtime asset.
 
-The file defines:
-
-- `window.CARFAIR_DATA_META`: dataset metadata.
-- `window.CARFAIR_DATA`: 19,200 vehicle listing records.
-
-Source:
-https://www.kaggle.com/datasets/andreinovikov/used-cars-dataset
-
-This is a data asset. Application interface and processing
-logic are maintained separately.
-
-See [data provenance](../../docs/data-provenance.md)
-for source information and processing documentation.
+It is now consumed by `../index.html`, `../core.js` and `../app.js`. See [provenance](../../docs/data-provenance.md) for observed facts, metadata-only claims and the unknown original download date. Data is historical asking-price evidence, not a live feed.

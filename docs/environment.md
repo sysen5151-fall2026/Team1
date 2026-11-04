@@ -1,63 +1,20 @@
-# CarFair Development Environment
+# Verified development environment
 
-## Current Development Stage
+The included application is plain HTML/CSS/JavaScript. It runs in a browser without a build step, dependency install, API key or AI inference model. The snapshot adapter is in-memory; operator decisions reset on reload.
 
-The project is currently at the modeling and documentation stage.
-Application coding has not started.
+## Commands
 
-The programming language, runtime, editor, and application
-dependencies have not yet been selected or verified.
+From repository root:
 
-## Tools Used for Current Work
+```sh
+python3 -m http.server 8765 --bind 127.0.0.1 --directory app
+# Open http://127.0.0.1:8765/
+node scripts/verify_core.cjs
+node --test tests/pmc2.test.cjs
+```
 
-| Activity | Tool | Notes |
-|---|---|---|
-| Repository and documentation management | GitHub web interface | Used to edit files, create pull requests, and merge changes |
-| System modeling | Innoslate | Used for the course project model |
-| AI assistance | OpenAI conversational assistance | Used for documentation guidance; assistance and human review are recorded separately |
+`app/index.html` also supports direct offline opening because the dataset and application use local script tags, not a fetch/build pipeline. The local HTTP server is preferred for repeatable browser checks.
 
-## Implementation Toolchain Status
+Recorded verification environment: macOS; Python 3.12.6 for static serving; Node.js 24.22.1 for logic checks; Google Chrome for browser walkthroughs. See `docs/evidence/` for versioned source hashes and exact results. Node 18+ is the intended test minimum; only the recorded Node version was executed here. Individual teammate editors and environments have not been surveyed.
 
-| Item | Current status |
-|---|---|
-| Programming language and version | Not yet selected |
-| Runtime and version | Not yet selected |
-| Code editor and version | Not yet selected |
-| Package manager | Not yet selected |
-| Application dependencies | Not yet selected |
-| Local Git installation and version | Not verified; current repository work uses the GitHub web interface |
-| Model runner | Not yet selected |
-| Model name and version | Not yet selected |
-| Local or hosted execution | Not yet decided |
-
-## Planned Chapters 1–2 Demonstration
-
-The planned walking skeleton will demonstrate the selected
-UC.1 interaction path using fixed responses.
-
-Real vehicle-data retrieval, production pricing logic,
-and real model calls are outside this stubbed increment.
-
-The implementation roles must be aligned with the Innoslate
-model before the demonstration is considered complete.
-
-## Setup and Execution
-
-No application installation or startup instructions are
-available yet because application coding has not started.
-
-Reproducible setup instructions and exact tool versions will
-be added when the implementation toolchain is selected.
-
-## Verification Status
-
-No application execution has been performed.
-
-After implementation begins, this document will record:
-
-- The actual tools and versions used.
-- Each contributing developer's operating system and editor.
-- Any coding assistant and model used.
-- Installation and startup steps.
-- The environment in which the demonstration was tested.
-- The observed execution result.
+The original Vercel deployment remains at https://carfair-price-comparison.vercel.app/. This repository recovery did not change its settings or deploy a new version. Runtime files and data were byte-compared with the existing deployment; see `evidence/source-recovery.json`.

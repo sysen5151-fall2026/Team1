@@ -1,5 +1,7 @@
 # ADR 0001: Initial Toolchain
 
+> Historical proposed record from the initial milestone. Current implementation and run instructions are documented in [ADR 0002](0002-pmc2-source-recovery.md) and [environment](../environment.md). The original pending decision below is preserved; it does not describe the current coding status.
+
 ## Status
 
 Proposed. The implementation toolchain has not yet been selected.
