@@ -38,7 +38,7 @@ GitHub 已有与现有线上版本一致的应用源码、历史数据、20 条�
 - **双车比较**：买家结果 → Save as candidate A & compare → Load a second example → Compare vehicles。指出两辆车的独立信息和缺失条件标签。
 - **发布拒绝**：Team operator → Load review example → 不勾审批 → Evaluate publication。指出拒绝原因和保持不变的数据版本。之后重新查询，仍使用旧版本。
 - **测试在哪里**：`docs/verification.md`。34项检查通过只说明测试过的程序行为，不能说所有 Innoslate 连线或用户研究已通过。
-- **没有网络怎么办**：解压完整备份包，打开里面 `app/index.html`；不要单独移动 HTML，旁边的 JS、CSS 和 data 文件夹都要保留。也可在仓库目录运行 `python3 -m http.server 8765 --bind 127.0.0.1 --directory app`，再开 http://127.0.0.1:8765/。
+- **没有网络怎么办**：解压完整备份包，打开里面 `app/index.html`；不要单独移动 HTML，旁边的 JS、CSS 和 data 文件夹都要保留。也可在仓库目录运行 `python3 -m http.server 8765 --bind 127.0.0.1 --directory app`，再开 [本地演示](http://127.0.0.1:8765/)。
 
 ## 还需要队友处理的模型项
 
