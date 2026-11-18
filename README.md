@@ -1,19 +1,17 @@
-# CarFair · Project Milestone Check 2
+# CarFair
 
 CarFair helps used-car buyers and private sellers interpret historical comparable **asking-price** evidence. It supports price checks, two-candidate comparison and a local operator publication gate. It is not a certified appraisal, transaction service or live marketplace feed.
 
 **SYSEN 5151 · Team 1:** Rantong Su, Lurui Zheng, Daizhu Li, Xihe Xu, Hongyu Pan.
 
-## Start the November 4 demonstration
+## Quick start and project overview
 
 - **Running product:** [CarFair](https://carfair-price-comparison.vercel.app/).
-- **Five-minute presentation:** [PMC2 demo guide](docs/pmc2-demo.md), with the demonstration sequence and expected results.
+- [PMC2 demonstration guide (November 4)](docs/pmc2-demo.md), with the demonstration sequence and expected results.
 - **Selected second-level function:** `F.2.2 Retrieve comparable evidence`, allocated to `P2 Comparable Evidence Subsystem`.
 - **Model → requirement → source → check:** [Traceability](docs/traceability.md).
 - **Functional/physical hierarchy and flow dictionary:** [Architecture](docs/architecture.md).
 - **Executed checks and remaining limits:** [Verification](docs/verification.md).
-
-The application source recovered from the existing November 2 deployment is now included in `app/`. Recovery checksums show the runtime files and 19,200-record index match the deployed assets. This update synchronizes the course repository; it does not claim to have redeployed the website or edited Innoslate.
 
 ## Run locally
 
@@ -27,7 +25,7 @@ Open **http://127.0.0.1:8765/**. Stop with Ctrl+C. Python 3 is sufficient; no pa
 
 Run the reproducible logic checks with Node.js 18 or later:
 
-```sh
+```bash
 node scripts/verify_core.cjs
 node --test tests/pmc2.test.cjs
 ```
@@ -56,7 +54,7 @@ These are logical responsibilities in one synchronous browser function, not thre
 
 | Path | Purpose |
 | --- | --- |
-| `app/index.html`, `styles.css` | Interface and styles |
+| `app/index.html`, `app/styles.css` | Interface and styles |
 | `app/core.js` | Validation, matching, quartiles, provenance, publication logic |
 | `app/app.js` | Buyer/seller/comparison/operator handlers and presentation |
 | `app/data/cars-data.js` | Existing historical index, unchanged |
@@ -67,6 +65,10 @@ These are logical responsibilities in one synchronous browser function, not thre
 | `docs/prompt-log.md` | AI assistance and review status |
 | `docs/archive/milestone1/` | Prior documents preserved as historical records |
 
-## Limits to say aloud
+## Current limitations
 
 The bundled context is a demonstration baseline, **not evidence of recorded team publication approval**. The original download date is unknown. Local approvals are not authenticated or persistent and reset on reload. Listing prices are historical, not verified sale prices. Regional adjustment, condition-price adjustment, live API integration and production operations are outside this prototype. Complete CE model inspections and stakeholder usability studies remain open; see [model open items](docs/model-open-items.md).
+
+## Update history
+
+The application source recovered from the existing November 2 deployment is now included in `app/`. Recovery checksums show the runtime files and 19,200-record index match the deployed assets. This update synchronizes the course repository; it does not claim to have redeployed the website or edited Innoslate.
