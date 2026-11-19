@@ -1,0 +1,217 @@
+{
+  "runAt": "2026-11-19T19:58:42.553Z",
+  "runtime": {
+    "node": "v24.22.3",
+    "platform": "win32",
+    "arch": "x64",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13600K"
+  },
+  "snapshot": {
+    "version": "bundled-2026-10-05",
+    "asOf": "April 2023",
+    "rows": 19200,
+    "makeModelKeys": 240,
+    "sha256": "c69a8c901c50d548b7f50a5542d62ab8c9c2f42dc6dd20ede3617dfb468e038d",
+    "deploymentAsset": "https://carfair-price-comparison.vercel.app/data/cars-data.js"
+  },
+  "coreSha256": "29effcb021e884511503f6ac570d71952375fa765ed51875b2415f4cefb78b98",
+  "method": {
+    "start": "Validated buyer profile is ready",
+    "stop": "Full ranked match array returned",
+    "excluded": "Snapshot loading, index build, profile validation, price summary, rendering and browser overhead",
+    "engines": {
+      "A": "Direct snapshot filtering",
+      "B": "Prebuilt make/model index followed by shared filtering and ranking"
+    },
+    "rounds": 100,
+    "warmupsPerEnginePerFixture": 20,
+    "indexWarmups": 10,
+    "order": "Fixture rotation per round; each fixture runs A-first and B-first on alternating rounds",
+    "p95": "Nearest rank"
+  },
+  "correctness": {
+    "passedA": 8,
+    "passedB": 8,
+    "fixtures": 8
+  },
+  "retrieval": {
+    "A": {
+      "samples": 800,
+      "medianMs": 0.46435,
+      "p95Ms": 0.5654
+    },
+    "B": {
+      "samples": 800,
+      "medianMs": 0.0028,
+      "p95Ms": 0.0059
+    }
+  },
+  "indexBuild": {
+    "samples": 40,
+    "medianMs": 2.7397,
+    "p95Ms": 3.3206
+  },
+  "fixtures": [
+    {
+      "name": "default-camry-se",
+      "status": "supported",
+      "matches": 44,
+      "shown": 10,
+      "range": {
+        "low": 22950,
+        "high": 27000,
+        "median": 25103
+      },
+      "A": {
+        "samples": 100,
+        "medianMs": 0.4608,
+        "p95Ms": 0.5852
+      },
+      "B": {
+        "samples": 100,
+        "medianMs": 0.004,
+        "p95Ms": 0.0073
+      }
+    },
+    {
+      "name": "camry-le",
+      "status": "supported",
+      "matches": 28,
+      "shown": 10,
+      "range": {
+        "low": 22400,
+        "high": 26000,
+        "median": 24697.5
+      },
+      "A": {
+        "samples": 100,
+        "medianMs": 0.45845,
+        "p95Ms": 0.556
+      },
+      "B": {
+        "samples": 100,
+        "medianMs": 0.0027,
+        "p95Ms": 0.0052
+      }
+    },
+    {
+      "name": "corolla-le-gasoline",
+      "status": "supported",
+      "matches": 44,
+      "shown": 10,
+      "range": {
+        "low": 19450,
+        "high": 22000,
+        "median": 20991.5
+      },
+      "A": {
+        "samples": 100,
+        "medianMs": 0.46205,
+        "p95Ms": 0.5538
+      },
+      "B": {
+        "samples": 100,
+        "medianMs": 0.0051,
+        "p95Ms": 0.0071
+      }
+    },
+    {
+      "name": "rav4-xle-older",
+      "status": "supported",
+      "matches": 15,
+      "shown": 10,
+      "range": {
+        "low": 18000,
+        "high": 20000,
+        "median": 18995
+      },
+      "A": {
+        "samples": 100,
+        "medianMs": 0.4569,
+        "p95Ms": 0.5463
+      },
+      "B": {
+        "samples": 100,
+        "medianMs": 0.0019,
+        "p95Ms": 0.0039
+      }
+    },
+    {
+      "name": "ford-f150-xlt",
+      "status": "supported",
+      "matches": 24,
+      "shown": 10,
+      "range": {
+        "low": 30000,
+        "high": 35000,
+        "median": 32000
+      },
+      "A": {
+        "samples": 100,
+        "medianMs": 0.45405,
+        "p95Ms": 0.5626
+      },
+      "B": {
+        "samples": 100,
+        "medianMs": 0.0027,
+        "p95Ms": 0.0049
+      }
+    },
+    {
+      "name": "honda-civic-lx",
+      "status": "supported",
+      "matches": 44,
+      "shown": 10,
+      "range": {
+        "low": 20750,
+        "high": 23600,
+        "median": 22495
+      },
+      "A": {
+        "samples": 100,
+        "medianMs": 0.4807,
+        "p95Ms": 0.5726
+      },
+      "B": {
+        "samples": 100,
+        "medianMs": 0.004,
+        "p95Ms": 0.0071
+      }
+    },
+    {
+      "name": "camry-se-no-mileage-matches",
+      "status": "insufficient",
+      "matches": 0,
+      "shown": 0,
+      "range": null,
+      "A": {
+        "samples": 100,
+        "medianMs": 0.45504999999999995,
+        "p95Ms": 0.5481
+      },
+      "B": {
+        "samples": 100,
+        "medianMs": 0.0013,
+        "p95Ms": 0.0019
+      }
+    },
+    {
+      "name": "unknown-make-model",
+      "status": "out-of-scope",
+      "matches": 0,
+      "shown": 0,
+      "range": null,
+      "A": {
+        "samples": 100,
+        "medianMs": 0.47535,
+        "p95Ms": 0.5786
+      },
+      "B": {
+        "samples": 100,
+        "medianMs": 0.0008,
+        "p95Ms": 0.0016
+      }
+    }
+  ],
+  "checksum": 47760
+}

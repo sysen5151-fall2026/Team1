@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: SR-O-004 buyer source interruption suppresses price output and recovers
+ok 1 - SR-O-004 buyer source interruption suppresses price output and recovers
+  ---
+  duration_ms: 1.4758
+  type: 'test'
+  ...
+# Subtest: SR-O-004 a valid buyer request with no source records receives an outage notice
+ok 2 - SR-O-004 a valid buyer request with no source records receives an outage notice
+  ---
+  duration_ms: 0.5487
+  type: 'test'
+  ...
+# Subtest: C1 direct and indexed retrieval match the independently ordered full result sets
+ok 3 - C1 direct and indexed retrieval match the independently ordered full result sets
+  ---
+  duration_ms: 5.6704
+  type: 'test'
+  ...
+# Subtest: C1 direct and indexed buyer assessments preserve visible records, range, and exceptions
+ok 4 - C1 direct and indexed buyer assessments preserve visible records, range, and exceptions
+  ---
+  duration_ms: 0.4932
+  type: 'test'
+  ...
+# Subtest: P2.4 an index for the prior release cannot supply stale evidence to a new release
+ok 5 - P2.4 an index for the prior release cannot supply stale evidence to a new release
+  ---
+  duration_ms: 0.2282
+  type: 'test'
+  ...
+# Subtest: CE-F01 / CE-O01: Q1 retains mandatory values, identities and active context
+ok 6 - CE-F01 / CE-O01: Q1 retains mandatory values, identities and active context
+  ---
+  duration_ms: 7.1145
+  type: 'test'
+  ...
+# Subtest: Inclusive matching boundaries and case/whitespace normalization
+ok 7 - Inclusive matching boundaries and case/whitespace normalization
+  ---
+  duration_ms: 0.1933
+  type: 'test'
+  ...
+# Subtest: Fuel filter selects exact normalized fuel only
+ok 8 - Fuel filter selects exact normalized fuel only
+  ---
+  duration_ms: 0.199
+  type: 'test'
+  ...
+# Subtest: Asking price equality is within range; either side uses correct classification
+ok 9 - Asking price equality is within range; either side uses correct classification
+  ---
+  duration_ms: 0.226
+  type: 'test'
+  ...
+# Subtest: CE-N01 / CE-N03 local scope: distinct snapshots keep distinct provenance and null flags
+ok 10 - CE-N01 / CE-N03 local scope: distinct snapshots keep distinct provenance and null flags
+  ---
+  duration_ms: 0.1875
+  type: 'test'
+  ...
+# Subtest: CE-O03 local scope: missing candidate evidence retains candidate identity
+ok 11 - CE-O03 local scope: missing candidate evidence retains candidate identity
+  ---
+  duration_ms: 0.1738
+  type: 'test'
+  ...
+# Subtest: Seller one-record recommendation is explicit and does not change buyer gate
+ok 12 - Seller one-record recommendation is explicit and does not change buyer gate
+  ---
+  duration_ms: 0.2821
+  type: 'test'
+  ...
+# Subtest: Input objects and active snapshot remain unchanged by assessment
+ok 13 - Input objects and active snapshot remain unchanged by assessment
+  ---
+  duration_ms: 0.1504
+  type: 'test'
+  ...
+# Subtest: Reusing an active version ID is rejected even with all approvals
+ok 14 - Reusing an active version ID is rejected even with all approvals
+  ---
+  duration_ms: 0.5
+  type: 'test'
+  ...
+# Subtest: Missing or zero pricing data and duplicate IDs cannot be published
+ok 15 - Missing or zero pricing data and duplicate IDs cannot be published
+  ---
+  duration_ms: 0.2384
+  type: 'test'
+  ...
+# Subtest: Historical asset schema, model coverage and exact source checksum
+ok 16 - Historical asset schema, model coverage and exact source checksum
+  ---
+  duration_ms: 117.1445
+  type: 'test'
+  ...
+# Subtest: Exact deployed default example has independently recorded observed result
+ok 17 - Exact deployed default example has independently recorded observed result
+  ---
+  duration_ms: 32.2911
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 220.5748

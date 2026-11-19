@@ -7,10 +7,14 @@
   const RULES = Object.freeze({yearTolerance: 2, mileageTolerance: 30000, buyerMinimum: 3, displayMaximum: 10, region: 'US-national'});
   const META_FIELDS = ['sourceName', 'license', 'downloadDate', 'asOf', 'availableFields', 'geographicCoverage', 'modelYearCoverage', 'refreshCadence'];
   const REVIEW_FIELDS = ['license', 'coverage', 'completeness', 'quality'];
+  const retrievalIndexes = new WeakMap();
   let requestSequence = 0;
   const text = value => String(value == null ? '' : value).trim();
   const clone = value => JSON.parse(JSON.stringify(value));
-  const same = (a, b) => text(a).toLowerCase() === text(b).toLowerCase();
+  const normalized = value => text(value).toLowerCase();
+  const same = (a, b) => normalized(a) === normalized(b);
+  const makeModelKey = (make, model) => JSON.stringify([normalized(make), normalized(model)]);
+  const sameModel = (record, profile) => same(record.manufacturer, profile.make) && same(record.model, profile.model);
   function coverage(records) {
     const years = records.map(r => r.year);
     return {minYear: Math.min(...years), maxYear: Math.max(...years), count: records.length};
@@ -47,6 +51,33 @@
     for (const key of ['version', 'sourceName', 'sourceUrl', ...META_FIELDS, 'approvalBasis']) m[key] = snapshot[key];
     return m;
   }
+  function buildMakeModelIndex(snapshot) {
+    const buckets = new Map();
+    for (const record of snapshot.records) {
+      const key = makeModelKey(record.manufacturer, record.model);
+      const bucket = buckets.get(key);
+      if (bucket) bucket.push(record);
+      else buckets.set(key, [record]);
+    }
+    const index = Object.freeze({keyCount: buckets.size});
+    retrievalIndexes.set(index, {snapshot, buckets});
+    return index;
+  }
+  function indexedCandidates(profile, snapshot, index) {
+    const entries = retrievalIndexes.get(index);
+    if (entries?.snapshot !== snapshot) return undefined;
+    return entries.buckets.get(makeModelKey(profile.make, profile.model)) || [];
+  }
+  function retrieveComparables(profile, snapshot, index) {
+    const candidates = indexedCandidates(profile, snapshot, index);
+    const closeness = record => Math.abs(record.year - profile.year) * 10000 + Math.abs(record.mileage - profile.mileage);
+    return (candidates ?? snapshot.records)
+      .filter(record => (candidates !== undefined || sameModel(record, profile))
+        && Math.abs(record.year - profile.year) <= RULES.yearTolerance
+        && Math.abs(record.mileage - profile.mileage) <= RULES.mileageTolerance
+        && (!profile.fuelType || same(record.fuel_type, profile.fuelType)))
+      .sort((a, b) => closeness(a) - closeness(b) || String(a.id).localeCompare(String(b.id)));
+  }
   function assess(raw, snapshot, options = {}) {
     const role = options.role || 'buyer', validation = validateProfile(raw), p = validation.profile;
     const requestId = options.requestId || 'CF-' + String(++requestSequence).padStart(5, '0');
@@ -55,7 +86,10 @@
       result.message = [validation.missing.length ? 'Please provide: ' + validation.missing.join(', ') + '.' : '', ...validation.errors].filter(Boolean).join(' ');
       result.trace.push({flow: role === 'seller' ? 'Prototype guidance' : 'D08 → O1', from: 'P1', to: 'P5', detail: result.message}); return result;
     }
-    const inScope = p.region === RULES.region && snapshot.records.some(r => same(r.manufacturer, p.make) && same(r.model, p.model)) && p.year >= snapshot.bounds.minYear && p.year <= snapshot.bounds.maxYear;
+    const candidates = indexedCandidates(p, snapshot, options.retrievalIndex);
+    const hasModel = candidates === undefined ? snapshot.records.some(record => sameModel(record, p)) : candidates.length > 0;
+    const inScope = p.region === RULES.region && (!snapshot.records.length
+      || (hasModel && p.year >= snapshot.bounds.minYear && p.year <= snapshot.bounds.maxYear));
     if (!inScope) {
       result.status = 'out-of-scope'; result.message = 'This profile is outside the active snapshot scope. Select a covered model/year and U.S. national sample. Regional and non-U.S. pricing are not supported.';
       result.trace.push({flow: role === 'seller' ? 'Prototype scope notice' : 'D12 → O4', from: 'P1', to: 'P5', detail: result.message}); return result;
@@ -68,8 +102,7 @@
       result.status = 'source-unavailable'; result.message = 'The listing evidence source is unavailable. No supported price range is issued; please retry when the source is available.';
       result.trace.push({flow: role === 'seller' ? 'Prototype availability notice' : 'D09 → O4', from: 'P2.3', to: 'P5', detail: 'Buyer evidence exception; seller uses a prototype availability message'}); return result;
     }
-    const matches = snapshot.records.filter(r => same(r.manufacturer, p.make) && same(r.model, p.model) && Math.abs(r.year - p.year) <= RULES.yearTolerance && Math.abs(r.mileage - p.mileage) <= RULES.mileageTolerance && (!p.fuelType || same(r.fuel_type, p.fuelType)))
-      .sort((a, b) => (Math.abs(a.year - p.year) * 10000 + Math.abs(a.mileage - p.mileage)) - (Math.abs(b.year - p.year) * 10000 + Math.abs(b.mileage - p.mileage)) || String(a.id).localeCompare(String(b.id)));
+    const matches = retrieveComparables(p, snapshot, options.retrievalIndex);
     result.totalMatches = matches.length;
     result.matches = matches.slice(0, RULES.displayMaximum).map(r => ({...r, provenance: {source: snapshot.sourceName, version: snapshot.version, asOf: snapshot.asOf, requestId, candidateId: result.query.candidateId}}));
     result.trace.push({flow: 'I4 / X02', from: 'Dataset / P2.2', to: 'P2.3', detail: matches.length + ' records associated with ' + requestId + ' and ' + snapshot.version});
@@ -110,5 +143,5 @@
     const next = {...meta, sourceUrl: candidate.sourceUrl || '', records: clone(records), bounds: coverage(records), approvalBasis: 'Four review approvals recorded locally in this demonstration tab'};
     decision.activeAfter = next.version; return {active: next, decision};
   }
-  return {RULES, META_FIELDS, REVIEW_FIELDS, baseline, validateProfile, assess, quantile, validateRecords, decidePublication, context};
+  return {RULES, META_FIELDS, REVIEW_FIELDS, baseline, validateProfile, assess, quantile, validateRecords, decidePublication, context, buildMakeModelIndex, retrieveComparables};
 });

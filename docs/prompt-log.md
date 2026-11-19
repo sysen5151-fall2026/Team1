@@ -198,3 +198,18 @@ Human review: the user authorized the task. Final team review/rehearsal and save
 ## 2026-11-03 — Presentation documentation refinement
 
 At the user’s request, revised the demonstration guide into a concise English team runbook and removed the obsolete personal-guide link. Personal rehearsal notes are excluded from the current repository. Application code and verification results are unchanged.
+
+
+## Chapters 11 and 12 development assistance
+
+| Field | Record |
+| --- | --- |
+| Date | 2026-11-19 |
+| Specification | CarFair team draft Sections 1.2.2 and 2.1–2.6, Chapter 10 trace for SR-O-004 and V08, and the public prototype's `SPEC.md` and methods page. |
+| Implementation prompt summary | Compare the deployed direct snapshot filter against an optional prebuilt make-and-model index. Share the filter, ranking and price computation. Bind each index to its source release. Preserve the direct path and prevent a numeric buyer result when source evidence is unavailable. |
+| Separate verification prompt summary | Derive tests from the requirements before implementing. Assert independent expected full ordered IDs, shown records and assessed ranges. Force source unavailable and empty data, recover with the same valid profile, and check stale indexes against a new release. Measure both alternatives over the same published data and prepared requests. |
+| Human review | Pending team review, selection and repository integration. |
+
+The requirement-derived test file initially passed 1 of 5 tests against the downloaded implementation. The outage flag worked. An empty source was classified as out of scope and the index APIs were absent. After implementation, all five tests passed. Actual source availability at browser startup is also checked by the app's missing-data banner and disabled submit controls. The tests exercise the callable assessment engine.
+
+The candidate keeps the direct route as the default. The browser's `retrieval=indexed` query option uses the indexed engine with the current active snapshot. A previously created index cannot supply records for a new snapshot. The same eligibility, filters, tie-break rules and evidence rendering apply across both alternatives. Team scoring, trade rationale, and approval are recorded by the team.

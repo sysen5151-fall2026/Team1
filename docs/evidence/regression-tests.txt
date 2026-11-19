@@ -1,0 +1,14 @@
+鉁?SR-O-004 buyer source interruption suppresses price output and recovers (1.542ms)
+鉁?SR-O-004 a valid buyer request with no source records receives an outage notice (0.5943ms)
+鉁?C1 direct and indexed retrieval match the independently ordered full result sets (5.7255ms)
+鉁?C1 direct and indexed buyer assessments preserve visible records, range, and exceptions (0.5231ms)
+鉁?P2.4 an index for the prior release cannot supply stale evidence to a new release (0.2219ms)
+鈩?tests 5
+鈩?suites 0
+鈩?pass 5
+鈩?fail 0
+鈩?cancelled 0
+鈩?skipped 0
+鈩?todo 0
+鈩?duration_ms 61.9378
+v24.22.3
