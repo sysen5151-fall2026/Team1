@@ -1,0 +1,32 @@
+{
+  "observedDate": "2026-11-19",
+  "source": "https://carfair-price-comparison.vercel.app/",
+  "release": "bundled-2026-10-05",
+  "reportedDatasetDate": "April 2023",
+  "test": "R1 existing deployment source-off and recovery demonstration",
+  "modelTrace": ["SR-O-004", "StR-OPS-03", "V08", "D09", "O4"],
+  "fixture": {
+    "year": 2020,
+    "make": "Toyota",
+    "model": "Camry SE",
+    "mileage": 48669,
+    "askingPriceUSD": 25995,
+    "region": "US-national",
+    "fuelType": "any",
+    "condition": "unavailable"
+  },
+  "baseline": {"observed": true, "matches": 44, "displayed": 10, "rangeUSD": [22950, 27000]},
+  "failure": {
+    "injectedBy": "Engineering evidence > Listing source available unchecked",
+    "observedNotice": "Assessment unavailable. The listing evidence source is unavailable. No supported price range is issued; please retry when the source is available.",
+    "numericComparableRangeObserved": false,
+    "runnerClickToSnapshotMs": 289,
+    "behaviorCheck": "pass"
+  },
+  "recovery": {"observed": true, "matches": 44, "displayed": 10, "rangeUSD": [22950, 27000]},
+  "limitations": [
+    "The evidence-mode switch simulates source interruption with listing data still loaded.",
+    "Click-to-snapshot runner time includes tooling overhead and is a single observation. The exact first-visible paint interval was not measured.",
+    "This demonstration was run on the deployed source-off path prior to the local empty-snapshot correction and candidate-index change."
+  ]
+}

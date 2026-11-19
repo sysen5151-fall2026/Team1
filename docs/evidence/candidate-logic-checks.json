@@ -1,0 +1,95 @@
+{
+  "scope": "Prototype logic checks only; not completion of course model or stakeholder validation",
+  "passed": 22,
+  "total": 22,
+  "results": [
+    {
+      "name": "Zero mileage is valid input",
+      "passed": true
+    },
+    {
+      "name": "Every missing required profile field is identified",
+      "passed": true
+    },
+    {
+      "name": "Negative mileage and non-positive price are rejected",
+      "passed": true
+    },
+    {
+      "name": "Unsupported region gives a scope notice without a range",
+      "passed": true
+    },
+    {
+      "name": "Unavailable source gives explanatory notice without a range",
+      "passed": true
+    },
+    {
+      "name": "Buyer with 0 matches has no numeric range",
+      "passed": true
+    },
+    {
+      "name": "Buyer with 2 matches has no numeric range",
+      "passed": true
+    },
+    {
+      "name": "Buyer with exactly 3 matches has 3 supporting records",
+      "passed": true
+    },
+    {
+      "name": "Buyer with more than 10 matches displays exactly 10",
+      "passed": true
+    },
+    {
+      "name": "Interquartile endpoints match independent hand-calculated fixture",
+      "passed": true
+    },
+    {
+      "name": "Fuel/year/mileage matching respects declared criteria",
+      "passed": true
+    },
+    {
+      "name": "Separate candidates retain distinct request/candidate bindings",
+      "passed": true
+    },
+    {
+      "name": "Condition note is labelled but never changes price computation",
+      "passed": true
+    },
+    {
+      "name": "Seller does not inherit the buyer three-record minimum",
+      "passed": true
+    },
+    {
+      "name": "Every missing provenance field blocks publication",
+      "passed": true
+    },
+    {
+      "name": "Every absent review blocks publication and retains active version",
+      "passed": true
+    },
+    {
+      "name": "Rejected replacement leaves subsequent queries unchanged",
+      "passed": true
+    },
+    {
+      "name": "Approved replacement changes actual query source context",
+      "passed": true
+    },
+    {
+      "name": "Malformed, empty and duplicate-record snapshots are rejected",
+      "passed": true
+    },
+    {
+      "name": "Non-U.S. metadata cannot pass as U.S. by substring matching",
+      "passed": true
+    },
+    {
+      "name": "Bundled 19,200-row snapshot passes schema and ID uniqueness checks",
+      "passed": true
+    },
+    {
+      "name": "Bundled Toyota example yields 3鈥?0 records with complete bindings",
+      "passed": true
+    }
+  ]
+}
