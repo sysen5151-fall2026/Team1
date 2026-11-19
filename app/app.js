@@ -3,6 +3,7 @@
   const C = window.CarFair;
   const DATA = Array.isArray(window.CARFAIR_DATA) ? window.CARFAIR_DATA : [];
   const META = window.CARFAIR_DATA_META || {};
+  const useIndexedRetrieval = new URLSearchParams(window.location.search).get('retrieval') === 'indexed';
   const $ = id => document.getElementById(id);
   const esc = value => String(value == null ? '' : value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const money = value => new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:0}).format(value);
@@ -13,6 +14,7 @@
   const fields = ['version',...C.META_FIELDS];
   let active = C.baseline(DATA,META), candidateA = null, lastBuyer = null, imported = null, lastEvidence = null, log = [];
   let models = {};
+  let retrievalIndex;
 
   function metadataHTML(items) {
     return items.map(([label,value]) => `<div class="metadata-item"><span>${esc(label)}</span><strong>${esc(value || 'Not recorded in original index')}</strong></div>`).join('');
@@ -104,11 +106,14 @@
     $('executionTrace').innerHTML=`<p class="small"><b>${esc(payload.scenario)}</b> · Active release: ${esc(active.version)}</p><ol class="trace-list">${trace.map(x=>`<li><code>${esc(x.flow)}</code><b>${esc(x.from)} → ${esc(x.to)}</b><span>${esc(x.detail)}</span></li>`).join('')}</ol>`;
     $('executionJson').textContent=JSON.stringify(lastEvidence,null,2);$('debugDetails').hidden=false;$('downloadEvidence').disabled=false;
   }
-  function run(prefix,event){event.preventDefault();const r=C.assess(readProfile(prefix),active,{role:prefix,sourceAvailable:$('sourceAvailable').checked});if(prefix==='buyer')lastBuyer=r;renderAssessment(prefix,r);evidence({scenario:prefix+' assessment',result:compact(r)});}
+  function assessActive(profile, role, candidateId) {
+    return C.assess(profile, active, {role, candidateId, retrievalIndex, sourceAvailable: $('sourceAvailable').checked});
+  }
+  function run(prefix,event){event.preventDefault();const r=assessActive(readProfile(prefix),prefix);if(prefix==='buyer')lastBuyer=r;renderAssessment(prefix,r);evidence({scenario:prefix+' assessment',retrievalMode:useIndexedRetrieval?'indexed':'direct',result:compact(r)});}
   function compare(event) {
     event.preventDefault();if(!candidateA)return;
-    const a=C.assess(candidateA,active,{role:'comparison',candidateId:'candidate-A',sourceAvailable:$('sourceAvailable').checked});
-    const b=C.assess(readProfile('comparison'),active,{role:'comparison',candidateId:'candidate-B',sourceAvailable:$('sourceAvailable').checked});
+    const a=assessActive(candidateA,'comparison','candidate-A');
+    const b=assessActive(readProfile('comparison'),'comparison','candidate-B');
     const bad=[a,b].find(r=>['guidance','out-of-scope','source-unavailable'].includes(r.status));
     $('comparisonOutput').innerHTML='';
     if(bad){notice('comparisonGuidance',bad.message);evidence({scenario:'two-vehicle comparison unavailable',results:[compact(a),compact(b)],trace:[...a.trace,...b.trace]});return;}
@@ -119,6 +124,7 @@
     evidence({scenario:'two-vehicle comparison',results:[compact(a),compact(b)],trace:[...a.trace,...b.trace,{flow:'D07 → O3',from:'P4',to:'P5 / Buyer',detail:'Separate candidate identities and missing-factor labels retained'}]});
   }
   function renderActive() {
+    retrievalIndex = useIndexedRetrieval ? C.buildMakeModelIndex(active) : undefined;
     $('heroSnapshot').textContent=number(active.records.length)+' indexed records · '+active.asOf+' · U.S. sample';
     document.querySelector('#view-buyer .context-card .notice.info').textContent=active.sourceName+' · '+active.asOf+'. '+active.geographicCoverage+'. No local-market adjustment, vehicle inspection or verified sale-price prediction.';
     $('activeContext').innerHTML=metadataHTML([['Active release',active.version],...C.META_FIELDS.map(k=>[LABELS[k],active[k]]),['Approval basis',active.approvalBasis]]);
