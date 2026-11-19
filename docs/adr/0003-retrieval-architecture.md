@@ -1,6 +1,6 @@
 # ADR 0003 Retrieval architecture selection
 
-**Status** Proposed. The team still needs to approve the design and record the merge. The candidate starts from [Team1 main at e4e54e3](https://github.com/sysen5151-fall2026/Team1/commit/e4e54e34dc915f33dcec8ef45361e8af7a1b2490).
+**Status** The design decision is proposed. The team still needs to approve its final choice. [PR 7](https://github.com/sysen5151-fall2026/Team1/pull/7) merged both tested implementations and their evidence into `main`. The merge commit is [d29c8f9](https://github.com/sysen5151-fall2026/Team1/commit/d29c8f9e15fafa3ef863d3c91342cc404761c932). The work starts from [Team1 main at e4e54e3](https://github.com/sysen5151-fall2026/Team1/commit/e4e54e34dc915f33dcec8ef45361e8af7a1b2490).
 
 ## Decision scope
 
@@ -32,9 +32,9 @@ The [runner](../../scripts/benchmark_retrieval.cjs) saves the [summary](../evide
 
 ## Code and tests
 
-The app uses A by default. The page option `?retrieval=indexed` enables B in the candidate. The index option applies to buyer, seller, and comparison requests. The code keeps the index tied to the active snapshot and rebuilds it when the active release changes.
+The merged app uses the existing A route by default. The page option `?retrieval=indexed` enables B. The index option applies to buyer, seller, and comparison requests. The code keeps the index tied to the active snapshot and rebuilds it when the active release changes. The team still needs to approve which route its completed trade study selects.
 
-The candidate passed all 39 checks. The original logic script contains 22 checks. The saved Node log contains 12 PMC2 tests and 5 Lurui tests. The [risk register](../risks.md) names the failure inputs and control evidence. The [test log](../evidence/candidate-test-results.tap) records the passed tests.
+The uploaded implementation passed all 39 checks. The original logic script contains 22 checks. The saved Node log contains 12 PMC2 tests and 5 Lurui tests. The uploaded branch was downloaded before merge. All 17 changed files matched the tested local files, and the checks passed on that copy. The [risk register](../risks.md) names the failure inputs and control evidence. The [test log](../evidence/candidate-test-results.tap) records the passed tests.
 
 ## Team decision record
 
@@ -44,6 +44,6 @@ The candidate passed all 39 checks. The original logic script contains 22 checks
 | Criteria, weights, and value limits | The team will confirm its Section 1.3 inputs. |
 | Cost and budget | The team will add the hours, rates, fees, period, and approved limit. |
 | Sensitivity and reason | The team will record whether weight or cost changes alter the choice. |
-| Selected setup, reviewed commit, and merge | The team will record the selected default and final merged revision. |
+| Implementation and merge | [PR 7](https://github.com/sysen5151-fall2026/Team1/pull/7) merged both tested paths at [d29c8f9](https://github.com/sysen5151-fall2026/Team1/commit/d29c8f9e15fafa3ef863d3c91342cc404761c932). The implementation change is [e4e4dde](https://github.com/sysen5151-fall2026/Team1/commit/e4e4dde8898b1694fb966b46107580c0f7101088). A is the existing default. The team still needs to record its approved selected setup. |
 
 If the team selects A, the decision will record B's build, release-update, storage, and test work as the cost of the other design. If the team selects B, the decision will record A's full-snapshot scan and simpler release handling. The selected default in `app/app.js` must match the approved record. The team will check these links against the saved model during review.
