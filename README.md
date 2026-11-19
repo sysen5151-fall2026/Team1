@@ -27,10 +27,18 @@ Run the reproducible logic checks with Node.js 18 or later:
 
 ```bash
 node scripts/verify_core.cjs
-node --test tests/pmc2.test.cjs
+node --test tests/pmc2.test.cjs tests/lurui.test.cjs
 ```
 
 These tests check this browser implementation. They do not certify the saved model, original data-preparation process, full CE requirement closure or novice-user validation.
+
+## Retrieval comparison and source outage evidence
+
+The local candidate starts with direct retrieval. Append `?retrieval=indexed` to the local URL to exercise the prebuilt make/model index on the same snapshot. Run `node scripts/benchmark_retrieval.cjs` to regenerate the retrieval and index-build evidence under `docs/evidence/`.
+
+- [Proposed retrieval ADR](docs/adr/0003-retrieval-architecture.md) and [benchmark results](docs/evidence/retrieval-summary.json)
+- [Product risk register and traced controls](docs/risks.md)
+- [Candidate logic checks](docs/evidence/candidate-logic-checks.json) and [regression test output](docs/evidence/candidate-test-results.tap)
 
 ## Second-level demonstration path
 
