@@ -2,6 +2,8 @@
 
 This register covers the browser app, the listing data, and both retrieval designs. R1 to R5 match the working report. R2 covers buyer input. GOV1 is an added product risk for data release review. GOV1 is a local register label outside the five-risk system list.
 
+[PR 7](https://github.com/sysen5151-fall2026/Team1/pull/7) merged the implementations, risk record, and tests into `main` at [d29c8f9](https://github.com/sysen5151-fall2026/Team1/commit/d29c8f9e15fafa3ef863d3c91342cc404761c932). A is the existing default, and the indexed route is also available. The team still needs to approve the final design choice and risk ratings.
+
 The team will set likelihood, impact, priority, and ownership using its Chapter 12 scales and matrix. R1 is the failure path tested below. The team still needs to confirm which risk ranks highest. The final report must link that risk to its control and passed failure test.
 
 ## Model links
@@ -83,4 +85,4 @@ The team can run `node scripts/verify_core.cjs` and `node --test tests/pmc2.test
 | Ratings and highest risk | The team will assign ratings and select the highest risk from its matrix. |
 | Control linked to the highest risk | R1 has a built and tested fallback. The final top-risk record still needs the team's chosen risk ID. |
 | Remaining risk and owner | The team will record the remaining risk, owner, and review dates. |
-| Reviewed code and merge | The team will record the reviewed commit and merge after repository integration. |
+| Implementation and merge | [PR 7](https://github.com/sysen5151-fall2026/Team1/pull/7) merged the tested implementation at [d29c8f9](https://github.com/sysen5151-fall2026/Team1/commit/d29c8f9e15fafa3ef863d3c91342cc404761c932). The implementation change is [e4e4dde](https://github.com/sysen5151-fall2026/Team1/commit/e4e4dde8898b1694fb966b46107580c0f7101088). The team still needs to confirm its selected design and risk decisions. |
