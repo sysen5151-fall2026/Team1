@@ -114,7 +114,7 @@
     event.preventDefault();if(!candidateA)return;
     const a=assessActive(candidateA,'comparison','candidate-A');
     const b=assessActive(readProfile('comparison'),'comparison','candidate-B');
-    const bad=[a,b].find(r=>['guidance','out-of-scope','source-unavailable'].includes(r.status));
+    const bad=[a,b].find(r=>['guidance','out-of-scope','source-unavailable','evidence-mismatch'].includes(r.status));
     $('comparisonOutput').innerHTML='';
     if(bad){notice('comparisonGuidance',bad.message);evidence({scenario:'two-vehicle comparison unavailable',results:[compact(a),compact(b)],trace:[...a.trace,...b.trace]});return;}
     notice('comparisonGuidance','');
