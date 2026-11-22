@@ -8,8 +8,13 @@ const vm = require('node:vm');
 const project = path.resolve(__dirname, '..');
 const appDirectory = path.join(project, 'app');
 const coreFile = path.join(appDirectory, 'core.js');
-const snapshotFile = process.argv[2] || path.join(appDirectory, 'data', 'cars-data.js');
-const evidenceDirectory = process.argv[3] || path.join(project, 'docs', 'evidence');
+// node scripts/benchmark_retrieval.cjs [--guarded] [snapshot file] [evidence directory]
+const args = process.argv.slice(2);
+const guarded = args[0] === '--guarded';
+if (guarded) args.shift();
+const snapshotFile = args[0] || path.join(appDirectory, 'data', 'cars-data.js');
+const evidenceDirectory = args[1] || path.join(project, 'docs', 'evidence');
+const evidencePrefix = guarded ? 'guarded-assessment' : 'retrieval';
 const warmupsPerFixture = 20;
 const measuredRounds = 100;
 const indexWarmups = 10;
@@ -108,6 +113,47 @@ function verifyFixture(core, snapshot, index, name, profile) {
   return { name, profile, passedA: true, passedB: true, status, matchedIds: ids(expected), displayedIds, range };
 }
 
+function verifyGuard(core, snapshot, index) {
+  // This preflight distinguishes a guarded build from one that silently ignores the fault.
+  // Fault injection and its record-copy overhead stay outside all timed calls.
+  for (const [engine, retrievalIndex] of [['A', undefined], ['B', index]]) {
+    const rejected = core.assess(buyer, snapshot, {
+      requestId: 'guard-preflight',
+      retrievalIndex,
+      evidenceTransformForTest: evidence => ({ ...evidence, version: evidence.version + '-wrong-release' }),
+    });
+    assert.equal(rejected.status, 'evidence-mismatch', engine + ' rejects a mismatched release');
+    assert.equal(rejected.range, null, engine + ' suppresses its price range');
+  }
+}
+
+function measureQueries(queries, matchCount) {
+  let checksum = 0;
+  for (const { run } of queries) {
+    for (let n = 0; n < warmupsPerFixture; n++) {
+      checksum += matchCount(run.A()) + matchCount(run.B());
+    }
+  }
+  const raw = [];
+  for (let round = 0; round < measuredRounds; round++) {
+    for (let slot = 0; slot < queries.length; slot++) {
+      const query = queries[(round + slot) % queries.length];
+      const order = round % 2 === 0 ? ['A', 'B'] : ['B', 'A'];
+      for (const [position, engine] of order.entries()) {
+        const { result, ms } = timed(query.run[engine]);
+        const matches = matchCount(result);
+        checksum += matches;
+        raw.push({ round: round + 1, fixture: query.name, engine, position: position + 1, elapsedMs: ms, matches });
+      }
+    }
+  }
+  return { raw, checksum };
+}
+
+function sampleCsv(sample) {
+  return [sample.round, sample.fixture, sample.engine, sample.position, sample.elapsedMs.toFixed(6), sample.matches].join(',');
+}
+
 function main() {
   if (!fs.existsSync(snapshotFile)) {
     throw new Error(`Exact deployed snapshot is required. Place cars-data.js at ${snapshotFile} or pass its path.`);
@@ -128,36 +174,19 @@ function main() {
     return [name, validation.profile];
   });
   const correctness = prepared.map(([name, profile]) => verifyFixture(core, snapshot, index, name, profile));
-  let checksum = 0;
+  if (guarded) verifyGuard(core, snapshot, index);
 
   for (let n = 0; n < indexWarmups; n++) core.buildMakeModelIndex(snapshot);
   const indexBuild = Array.from({ length: indexSamples }, (_, n) => ({
     sample: n + 1, elapsedMs: timed(() => core.buildMakeModelIndex(snapshot)).ms,
   }));
-  const queries = prepared.map(([name, profile]) => ({
+  const { raw, checksum } = measureQueries(prepared.map(([name, profile]) => ({
     name,
     run: {
       A: () => core.retrieveComparables(profile, snapshot),
       B: () => core.retrieveComparables(profile, snapshot, index),
     },
-  }));
-  for (const { run } of queries) {
-    for (let n = 0; n < warmupsPerFixture; n++) {
-      checksum += run.A().length + run.B().length;
-    }
-  }
-  const raw = [];
-  for (let round = 0; round < measuredRounds; round++) {
-    for (let slot = 0; slot < queries.length; slot++) {
-      const query = queries[(round + slot) % queries.length];
-      const order = round % 2 === 0 ? ['A', 'B'] : ['B', 'A'];
-      for (const [position, engine] of order.entries()) {
-        const { result, ms } = timed(query.run[engine]);
-        checksum += result.length;
-        raw.push({ round: round + 1, fixture: query.name, engine, position: position + 1, elapsedMs: ms, matches: result.length });
-      }
-    }
-  }
+  })), result => result.length);
   const byEngine = (items, engine) => summarize(items.filter(sample => sample.engine === engine).map(sample => sample.elapsedMs));
   const summary = {
     runAt: new Date().toISOString(),
@@ -188,15 +217,52 @@ function main() {
     })),
     checksum,
   };
+  const timingHeader = 'round,fixture,engine,position,elapsed_ms,matches';
+  let csv = [timingHeader, ...raw.map(sampleCsv)];
+  if (guarded) {
+    const assessment = measureQueries(prepared.map(([name, profile]) => {
+      const direct = { requestId: name };
+      const indexed = { ...direct, retrievalIndex: index };
+      return {
+        name,
+        run: {
+          A: () => core.assess(profile, snapshot, direct),
+          B: () => core.assess(profile, snapshot, indexed),
+        },
+      };
+    }), result => result.totalMatches);
+    assert.equal(assessment.checksum, checksum, 'assessment preserves the retrieval match counts');
+    const admitted = new Set(correctness.filter(test => test.status !== 'out-of-scope').map(test => test.name));
+    const guardedSamples = assessment.raw.filter(sample => admitted.has(sample.fixture));
+    summary.method.assessment = {
+      start: 'Immediately before assess receives a buyer profile',
+      stop: 'Complete assessment returned, including status, shown records and any price range',
+      included: 'Validation, scope check, retrieval, independent R3 scan, and supported-price calculations. Out-of-scope requests return before retrieval and guard.',
+      excluded: 'Snapshot loading, index build, DOM rendering, browser event handling, and test fault injection',
+      preflight: 'Before timing, both paths reject a mismatched release with evidence-mismatch and a null price range.',
+      sequence: 'Assessment runs in a separate warmed block after retrieval, with the same rotation, counts and A/B alternation.',
+    };
+    summary.assessment = { A: byEngine(assessment.raw, 'A'), B: byEngine(assessment.raw, 'B') };
+    summary.assessmentOnGuardedCases = {
+      fixtures: admitted.size,
+      A: byEngine(guardedSamples, 'A'),
+      B: byEngine(guardedSamples, 'B'),
+    };
+    summary.indexBuildSamplesMs = indexBuild.map(sample => sample.elapsedMs);
+    summary.runnerSha256 = sha256(fs.readFileSync(__filename));
+    csv = [
+      'scope,' + timingHeader,
+      ...raw.map(sample => 'ranked-retrieval,' + sampleCsv(sample)),
+      ...assessment.raw.map(sample => 'buyer-assessment,' + sampleCsv(sample)),
+    ];
+  }
   fs.mkdirSync(evidenceDirectory, { recursive: true });
-  fs.writeFileSync(path.join(evidenceDirectory, 'retrieval-summary.json'), JSON.stringify(summary, null, 2) + '\n');
-  fs.writeFileSync(path.join(evidenceDirectory, 'retrieval-correctness.json'), JSON.stringify(correctness, null, 2) + '\n');
-  fs.writeFileSync(path.join(evidenceDirectory, 'retrieval-timings.csv'),
-    ['round,fixture,engine,position,elapsed_ms,matches', ...raw.map(sample =>
-      [sample.round, sample.fixture, sample.engine, sample.position, sample.elapsedMs.toFixed(6), sample.matches].join(','))].join('\n') + '\n');
-  fs.writeFileSync(path.join(evidenceDirectory, 'index-build-timings.csv'),
+  fs.writeFileSync(path.join(evidenceDirectory, evidencePrefix + '-summary.json'), JSON.stringify(summary, null, 2) + '\n');
+  if (!guarded) fs.writeFileSync(path.join(evidenceDirectory, 'retrieval-correctness.json'), JSON.stringify(correctness, null, 2) + '\n');
+  fs.writeFileSync(path.join(evidenceDirectory, evidencePrefix + '-timings.csv'), csv.join('\n') + '\n');
+  if (!guarded) fs.writeFileSync(path.join(evidenceDirectory, 'index-build-timings.csv'),
     ['sample,elapsed_ms', ...indexBuild.map(sample => `${sample.sample},${sample.elapsedMs.toFixed(6)}`)].join('\n') + '\n');
-  console.log(JSON.stringify({ correctness: summary.correctness, retrieval: summary.retrieval, indexBuild: summary.indexBuild }, null, 2));
+  console.log(JSON.stringify({ correctness: summary.correctness, retrieval: summary.retrieval, assessment: summary.assessment, indexBuild: summary.indexBuild }, null, 2));
 }
 
 try {
