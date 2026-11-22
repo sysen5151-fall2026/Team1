@@ -1,0 +1,260 @@
+{
+  "recordedAt": "2026-11-22T17:33:13.440Z",
+  "test": "SR-O-004 / V08 buyer source-unavailable notice",
+  "environment": {
+    "browser": "Headless Chrome 157.0.8103.80",
+    "playwright": "1.62.1",
+    "os": "win32 10.0.26200",
+    "viewports": {
+      "desktop": {
+        "width": 1440,
+        "height": 900
+      },
+      "narrow": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    "transport": "local file",
+    "sha256": {
+      "app/index.html": "a7104a43bcc46b060a787613e3e357e1986b9c2d36134c4e76979eb765daac24",
+      "app/app.js": "411f16e3e5a82af51d48dce92617f93b80b2da91aa2abfc7829929ca26af8016",
+      "app/core.js": "879173a8167464192b5fb2ec31bd21663aa7561fca137000ab04f3533fa20a92",
+      "app/styles.css": "d8350e271b28b0809862611085faa01f85b27b1ef367b73acc97d7499a819bbe",
+      "app/data/cars-data.js": "c69a8c901c50d548b7f50a5542d62ab8c9c2f42dc6dd20ede3617dfb468e038d"
+    }
+  },
+  "method": {
+    "prerequisite": "Uncheck Listing source available in the Engineering evidence view before submitting an in-scope buyer query.",
+    "submit": "Browser timestamp of the buyer form submit event, before its application handler.",
+    "firstNotice": "PerformanceElementTiming.renderTime for the new source-unavailable notice text intersecting the viewport. All per-trial events use the same document time origin.",
+    "controls": "Default 2020 Toyota Camry SE fixture, 44 matches, $22,950-$27,000 before and after the simulated outage. Every failure must show a retry notice, zero price metrics and a null range.",
+    "scope": "Local prototype with bundled data already loaded. The source switch simulates unavailability. Desktop and narrow viewports alternate, with five trials for each route and viewport."
+  },
+  "limitMs": 10000,
+  "trialsPerMode": 10,
+  "allSubmitToRenderWithinLimit": true,
+  "maximumSubmitToRenderMs": 11.9,
+  "samples": [
+    {
+      "mode": "direct",
+      "viewport": "desktop",
+      "trial": 1,
+      "submitMs": 345,
+      "firstNoticeRenderMs": 356,
+      "submitToRenderMs": 11,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "indexed",
+      "viewport": "desktop",
+      "trial": 1,
+      "submitMs": 184.6,
+      "firstNoticeRenderMs": 196,
+      "submitToRenderMs": 11.4,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "direct",
+      "viewport": "narrow",
+      "trial": 2,
+      "submitMs": 176.2,
+      "firstNoticeRenderMs": 188,
+      "submitToRenderMs": 11.8,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "indexed",
+      "viewport": "narrow",
+      "trial": 2,
+      "submitMs": 177.7,
+      "firstNoticeRenderMs": 188,
+      "submitToRenderMs": 10.3,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "direct",
+      "viewport": "desktop",
+      "trial": 3,
+      "submitMs": 188.3,
+      "firstNoticeRenderMs": 200,
+      "submitToRenderMs": 11.7,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "indexed",
+      "viewport": "desktop",
+      "trial": 3,
+      "submitMs": 174.9,
+      "firstNoticeRenderMs": 184,
+      "submitToRenderMs": 9.1,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "direct",
+      "viewport": "narrow",
+      "trial": 4,
+      "submitMs": 170.7,
+      "firstNoticeRenderMs": 180,
+      "submitToRenderMs": 9.3,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "indexed",
+      "viewport": "narrow",
+      "trial": 4,
+      "submitMs": 197.8,
+      "firstNoticeRenderMs": 208,
+      "submitToRenderMs": 10.2,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "direct",
+      "viewport": "desktop",
+      "trial": 5,
+      "submitMs": 189.6,
+      "firstNoticeRenderMs": 200,
+      "submitToRenderMs": 10.4,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "indexed",
+      "viewport": "desktop",
+      "trial": 5,
+      "submitMs": 185.9,
+      "firstNoticeRenderMs": 196,
+      "submitToRenderMs": 10.1,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "direct",
+      "viewport": "narrow",
+      "trial": 6,
+      "submitMs": 202.4,
+      "firstNoticeRenderMs": 212,
+      "submitToRenderMs": 9.6,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "indexed",
+      "viewport": "narrow",
+      "trial": 6,
+      "submitMs": 169.6,
+      "firstNoticeRenderMs": 180,
+      "submitToRenderMs": 10.4,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "direct",
+      "viewport": "desktop",
+      "trial": 7,
+      "submitMs": 172.3,
+      "firstNoticeRenderMs": 184,
+      "submitToRenderMs": 11.7,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "indexed",
+      "viewport": "desktop",
+      "trial": 7,
+      "submitMs": 180.1,
+      "firstNoticeRenderMs": 192,
+      "submitToRenderMs": 11.9,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "direct",
+      "viewport": "narrow",
+      "trial": 8,
+      "submitMs": 178.7,
+      "firstNoticeRenderMs": 188,
+      "submitToRenderMs": 9.3,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "indexed",
+      "viewport": "narrow",
+      "trial": 8,
+      "submitMs": 169,
+      "firstNoticeRenderMs": 180,
+      "submitToRenderMs": 11,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "direct",
+      "viewport": "desktop",
+      "trial": 9,
+      "submitMs": 181.5,
+      "firstNoticeRenderMs": 192,
+      "submitToRenderMs": 10.5,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "indexed",
+      "viewport": "desktop",
+      "trial": 9,
+      "submitMs": 174.5,
+      "firstNoticeRenderMs": 184,
+      "submitToRenderMs": 9.5,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "direct",
+      "viewport": "narrow",
+      "trial": 10,
+      "submitMs": 198.1,
+      "firstNoticeRenderMs": 208,
+      "submitToRenderMs": 9.9,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    },
+    {
+      "mode": "indexed",
+      "viewport": "narrow",
+      "trial": 10,
+      "submitMs": 169.6,
+      "firstNoticeRenderMs": 180,
+      "submitToRenderMs": 10.4,
+      "noticeVisible": true,
+      "rangeWithheld": true,
+      "recoveryMatchedBaseline": true
+    }
+  ]
+}
