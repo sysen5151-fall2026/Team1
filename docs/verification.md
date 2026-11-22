@@ -1,18 +1,35 @@
 # CarFair verification record
 
-## November 22 R3 review candidate
+## November 22 R3 and V08 tests
 
-Run these commands from the repository root. The regression checks and benchmark use Node.js 18 or later. The optional V08 measurement also requires Playwright and Chrome.
+This [review branch](https://github.com/sysen5151-fall2026/Team1/pull/8) checks how CarFair handles wrong records and a missing data source. The team still needs to review the branch, check the deployed app, and rate R3 again in the model. The [risk register](risks.md) lists those steps.
 
-| Check | Reproduce | Outcome and evidence |
+Each command below runs from the repository root. The first two checks use Node.js 18 or later. The V08 check also uses Playwright and Chrome.
+
+| Check | Command | Test record |
 | --- | --- | --- |
-| Logic and regression tests | `npm test` | 67/67 passed: 22 original logic checks, 12 PMC2 tests, five PR 7 Lurui tests, and 28 R3 tests (14 per route). [Test output](evidence/r3-integration-checks.txt) |
-| A/B correctness and timing | `node scripts/benchmark_retrieval.cjs --guarded` | 8/8 expected outputs per route. The runner records ranked retrieval and complete buyer assessment separately, with 800 samples per route and interval. [Summary](evidence/guarded-assessment-summary.json) · [Raw samples](evidence/guarded-assessment-timings.csv) |
-| V08 buyer source-failure timing | `node scripts/measure_v08.cjs` | 20/20 trials within 10,000 ms. Elapsed time was 9.1–11.9 ms in local headless Chrome 157. [Browser record, raw trials and hashes](evidence/v08-browser.json) |
+| Existing checks and R3 tests | `npm test` | [Results for all 67 checks](evidence/r3-integration-checks.txt) |
+| Matching results and speed | `node scripts/benchmark_retrieval.cjs --guarded` | [Timing results](evidence/guarded-assessment-summary.json) and [individual times](evidence/guarded-assessment-timings.csv) |
+| V08 outage notice | `node scripts/measure_v08.cjs` | [Browser settings and all 20 trials](evidence/v08-browser.json) |
 
-**V08 timing method.** Before each trial, disable the source for an in-scope buyer request. Start the timer at buyer-form submission. Stop at Chrome's Element Timing `renderTime` for the new notice text intersecting the viewport. The test repeats five times per combination of direct/indexed retrieval and desktop (1440 × 900) or narrow (390 × 844) viewport. Every outage produced a retry notice and no price range. Re-enabling the source restored 44 matches and the $22,950–$27,000 range. The measurement covers the local prototype with the data loaded and the outage simulated. The [November 19 browser check](evidence/deployed_browser_r1.json) separately recorded 289 ms from click to captured state.
+### R3 checks before pricing
 
-**R3 review.** The 28 tests exercise both routes, including the identity and pricing-record checks, year/mileage/trim boundaries, duplicate listing IDs, and a damaged record outside the displayed ten. Review and merge of the candidate, live deployment verification, and a post-mitigation model rating remain open. [Risk register](risks.md)
+All 67 checks passed. The suite includes 22 original logic checks, 12 PMC2 tests, five Lurui tests from PR 7, and 28 R3 tests. The R3 tests use the same 14 cases for direct search and index search. One case removes the eleventh record from a set of 12 matches. The buyer sees the first ten records. The app uses all 12 prices to calculate the range. Both search methods caught the missing record and returned no price range. Other cases check the request, vehicle, data version, record order, duplicate IDs, and the year, mileage, and trim limits.
+
+### Speed of the two search methods
+
+Both search methods returned the expected results for all eight cases on the same 19,200 listings. The benchmark timed two steps. The first ended when the app returned the full list of matches in order. The second covered the full buyer check, from reading the buyer's inputs to returning the result. Each method ran 800 times for each step.
+
+| Median time on the test computer | Direct search | Index search |
+| --- | ---: | ---: |
+| Ordered list of matches | 0.47370 ms | 0.00280 ms |
+| Full buyer check | 1.26010 ms | 0.43735 ms |
+
+### V08 time to the first visible notice
+
+The V08 test used a 2020 Toyota Camry SE and simulated an outage on the local app. Each trial started with the listings already loaded. The test switched off the data source before the buyer submitted the form. The timer started at submission and stopped when Chrome 157 first drew the notice text inside the visible part of the page. Chrome's Element Timing API supplied that time. The [November 19 check](evidence/deployed_browser_r1.json) measured a different interval. Its 289 ms included the time the test tool took to capture the page after the click.
+
+The test ran each search method five times at each screen size (1440 × 900 and 390 × 844). All 20 trials showed the retry notice in 9.1–11.9 ms. The limit was 10 seconds. The app showed no price range during any outage. When the test switched the source back on, the same car again had 44 matches and a range of $22,950–$27,000.
 
 ## November 3 PMC2 verification record
 
