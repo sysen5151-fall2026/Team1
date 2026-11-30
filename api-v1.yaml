@@ -1,0 +1,474 @@
+openapi: 3.0.3
+info:
+  title: CarFair API
+  version: 1.0.0
+  description: |
+    Version 1 interface of the CarFair pricing decision-support prototype.
+
+    CarFair runs entirely in the browser. The operations below are the public
+    functions exported by `app/core.js` (global `CarFair` in the browser,
+    `module.exports` in Node for `npm test`). Each path is the logical route
+    for one function; `x-handler` names the function and `x-acceptance`
+    lists the acceptance criteria from SPEC.md that it implements.
+    See routetable.md for the complete route-to-function-to-criterion mapping.
+
+    Calls are synchronous and always return a result object. Validation,
+    scope and evidence problems are reported in the body (`status`,
+    `message`, `reasons`) rather than as transport errors.
+
+servers:
+  - url: /api/v1
+    description: In-browser adapter (app/core.js)
+
+tags:
+  - name: Assessment
+    description: Buyer, seller and comparison price assessment (P1–P5)
+  - name: Evidence
+    description: Comparable-listing retrieval (F.2.2.1–F.2.2.3)
+  - name: Snapshot
+    description: Active data snapshot and publication (P6)
+
+paths:
+  /profiles/validate:
+    post:
+      tags: [Assessment]
+      operationId: validateProfile
+      summary: Validate a vehicle profile
+      description: |
+        Identifies missing required values (year, make, model, mileage,
+        region, asking price) and rejects invalid numeric or condition values.
+      x-handler: app/core.js#validateProfile
+      x-acceptance: [AC-01]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VehicleProfileInput' }
+      responses:
+        '200':
+          description: Validation outcome
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProfileValidation' }
+
+  /assessments:
+    post:
+      tags: [Assessment]
+      operationId: assess
+      summary: Assess an asking price against comparable listings
+      description: |
+        Main entry point. Validates the profile, checks scope, builds the
+        query, retrieves comparables and, when evidence is sufficient,
+        returns the 25th–75th percentile listing range and classifies the
+        asking price.
+
+        Outcome by `status`:
+        - `guidance`: profile invalid or incomplete (AC-01)
+        - `out-of-scope`: region is not US-national, or model/year is not covered (AC-04)
+        - `source-unavailable`: listing source unavailable or empty (AC-04)
+        - `insufficient`: buyer has fewer than 3 matches, or seller has 0 (AC-04, AC-06)
+        - `supported`: range and classification issued (AC-05, AC-06, AC-07)
+      x-handler: app/core.js#assess
+      x-acceptance: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [profile]
+              properties:
+                profile: { $ref: '#/components/schemas/VehicleProfileInput' }
+                options: { $ref: '#/components/schemas/AssessOptions' }
+            example:
+              profile:
+                year: 2018
+                make: Toyota
+                model: Camry
+                mileage: 62000
+                region: US-national
+                askingPrice: 17500
+                fuelType: Gasoline
+                condition: unavailable
+              options:
+                role: buyer
+      responses:
+        '200':
+          description: Assessment result (check `status`)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AssessmentResult' }
+
+  /comparables/search:
+    post:
+      tags: [Evidence]
+      operationId: retrieveComparables
+      summary: Retrieve comparable listings for a validated profile
+      description: |
+        Returns records with the same make and model (case-insensitive,
+        trimmed), within ±2 model years and ±30,000 miles, and the same fuel
+        type when one is given. Results are sorted by
+        |year difference| × 10,000 + |mileage difference|, then by record ID.
+        Uses the make/model index when it matches the active snapshot and
+        otherwise falls back to a full scan.
+      x-handler: app/core.js#retrieveComparables
+      x-acceptance: [AC-02, AC-05]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [profile]
+              properties:
+                profile: { $ref: '#/components/schemas/VehicleProfile' }
+                useIndex:
+                  type: boolean
+                  default: true
+                  description: Use the index from POST /snapshots/active/index
+      responses:
+        '200':
+          description: All matching records, closest first (not truncated)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/ListingRecord' }
+
+  /snapshots/active/index:
+    post:
+      tags: [Evidence]
+      operationId: buildMakeModelIndex
+      summary: Build the make/model retrieval index for the active snapshot
+      x-handler: app/core.js#buildMakeModelIndex
+      x-acceptance: [AC-05]
+      responses:
+        '200':
+          description: Opaque index handle
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [keyCount]
+                properties:
+                  keyCount:
+                    type: integer
+                    description: Number of distinct make/model keys
+
+  /snapshots/active:
+    get:
+      tags: [Snapshot]
+      operationId: getActiveSnapshotContext
+      summary: Source, version and coverage of the active snapshot
+      description: |
+        Returns the provenance context attached to every assessment. On
+        start-up the active snapshot is the bundled baseline built by
+        `baseline(records, meta)`.
+      x-handler: app/core.js#context (initial snapshot from app/core.js#baseline)
+      x-acceptance: [AC-03, AC-08]
+      responses:
+        '200':
+          description: Snapshot context
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SnapshotContext' }
+
+  /rules:
+    get:
+      tags: [Evidence]
+      operationId: getRules
+      summary: Matching and display rules in force
+      x-handler: app/core.js#RULES
+      x-acceptance: [AC-02, AC-05]
+      responses:
+        '200':
+          description: Frozen rule set
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Rules' }
+
+  /records/validate:
+    post:
+      tags: [Snapshot]
+      operationId: validateRecords
+      summary: Validate records proposed for publication
+      description: |
+        Requires a non-empty array of at most 50,000 records with a unique ID,
+        manufacturer, model, a whole year from 1900 to 2100, whole non-negative
+        mileage and a positive price. The two condition flags must be boolean
+        or null. Stops at the first error.
+      x-handler: app/core.js#validateRecords
+      x-acceptance: [AC-09]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items: { $ref: '#/components/schemas/ListingRecord' }
+      responses:
+        '200':
+          description: Error messages (empty array means valid)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { type: string }
+
+  /publications:
+    post:
+      tags: [Snapshot]
+      operationId: decidePublication
+      summary: Decide whether a candidate snapshot replaces the active one
+      description: |
+        Every submission receives a decision. To be accepted, a candidate needs
+        a new version, all 8 metadata fields, a YYYY-MM-DD download date, all 4
+        review approvals, valid records and U.S. geographic coverage.
+        If any check fails, the active snapshot is unchanged (AC-10).
+      x-handler: app/core.js#decidePublication
+      x-acceptance: [AC-09, AC-10]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PublicationRequest' }
+      responses:
+        '200':
+          description: Publication decision and the resulting active snapshot
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [decision, active]
+                properties:
+                  decision: { $ref: '#/components/schemas/PublicationDecision' }
+                  active: { $ref: '#/components/schemas/SnapshotContext' }
+
+components:
+  schemas:
+    VehicleProfileInput:
+      type: object
+      description: Raw form input; required values may be missing and are reported, not rejected
+      properties:
+        year: { type: integer, minimum: 1900, maximum: 2100, description: Model year }
+        make: { type: string, description: Manufacturer }
+        model: { type: string }
+        mileage: { type: integer, minimum: 0 }
+        region:
+          type: string
+          enum: [US-national]
+          description: Only US-national is supported
+        askingPrice: { type: number, exclusiveMinimum: true, minimum: 0, description: USD }
+        fuelType: { type: string, description: Optional exact-match filter }
+        condition:
+          type: string
+          enum: [unavailable, user-reported]
+          default: unavailable
+        conditionNote:
+          type: string
+          description: Required when condition is user-reported; never adjusts price
+
+    VehicleProfile:
+      allOf:
+        - $ref: '#/components/schemas/VehicleProfileInput'
+        - type: object
+          required: [year, make, model, mileage, region, askingPrice]
+
+    ProfileValidation:
+      type: object
+      required: [profile, missing, errors, valid]
+      properties:
+        profile: { $ref: '#/components/schemas/VehicleProfile' }
+        missing:
+          type: array
+          items: { type: string }
+          example: [Mileage, Asking price]
+        errors:
+          type: array
+          items: { type: string }
+        valid: { type: boolean }
+
+    AssessOptions:
+      type: object
+      properties:
+        role:
+          type: string
+          enum: [buyer, seller, comparison]
+          default: buyer
+        requestId:
+          type: string
+          description: Defaults to CF-00001, CF-00002, ...
+        candidateId:
+          type: string
+          description: Comparison candidate identity; defaults to requestId
+        sourceAvailable:
+          type: boolean
+          default: true
+          description: Set false to simulate a listing-source outage
+        useIndex:
+          type: boolean
+          default: true
+
+    AssessmentResult:
+      type: object
+      required: [requestId, role, profile, context, status, matches, totalMatches, range, trace]
+      properties:
+        requestId: { type: string, example: CF-00001 }
+        role: { type: string, enum: [buyer, seller, comparison] }
+        profile: { $ref: '#/components/schemas/VehicleProfile' }
+        context: { $ref: '#/components/schemas/SnapshotContext' }
+        status:
+          type: string
+          enum: [guidance, out-of-scope, source-unavailable, insufficient, supported]
+        message: { type: string }
+        query: { $ref: '#/components/schemas/Query' }
+        totalMatches: { type: integer }
+        matches:
+          type: array
+          maxItems: 10
+          description: Closest records, at most 10, each with provenance
+          items: { $ref: '#/components/schemas/MatchedRecord' }
+        range:
+          nullable: true
+          type: object
+          description: Issued only when status is supported
+          properties:
+            low: { type: number, description: 25th percentile, rounded to nearest $50 }
+            high: { type: number, description: 75th percentile, rounded to nearest $50 }
+            median: { type: number }
+        classification:
+          type: string
+          enum: [Below listing range, Within listing range, Above listing range]
+        trace:
+          type: array
+          description: Data-flow trace (flow IDs from the design definition)
+          items: { $ref: '#/components/schemas/TraceStep' }
+
+    Query:
+      type: object
+      properties:
+        requestId: { type: string }
+        candidateId: { type: string }
+        manufacturer: { type: string }
+        model: { type: string }
+        year: { type: integer }
+        mileage: { type: integer }
+        fuelType: { type: string }
+        region: { type: string }
+        source: { type: string }
+        version: { type: string }
+        criteria: { $ref: '#/components/schemas/Rules' }
+
+    ListingRecord:
+      type: object
+      required: [id, manufacturer, model, year, mileage, price]
+      properties:
+        id: { type: string }
+        manufacturer: { type: string }
+        model: { type: string }
+        year: { type: integer, minimum: 1900, maximum: 2100 }
+        mileage: { type: integer, minimum: 0 }
+        price: { type: number, exclusiveMinimum: true, minimum: 0 }
+        fuel_type: { type: string }
+        accidents_or_damage: { type: boolean, nullable: true }
+        one_owner: { type: boolean, nullable: true }
+
+    MatchedRecord:
+      allOf:
+        - $ref: '#/components/schemas/ListingRecord'
+        - type: object
+          required: [provenance]
+          properties:
+            provenance:
+              type: object
+              required: [source, version, asOf, requestId, candidateId]
+              properties:
+                source: { type: string }
+                version: { type: string }
+                asOf: { type: string }
+                requestId: { type: string }
+                candidateId: { type: string }
+
+    Rules:
+      type: object
+      properties:
+        yearTolerance: { type: integer, example: 2 }
+        mileageTolerance: { type: integer, example: 30000 }
+        buyerMinimum: { type: integer, example: 3 }
+        displayMaximum: { type: integer, example: 10 }
+        region: { type: string, example: US-national }
+
+    SnapshotContext:
+      type: object
+      properties:
+        version: { type: string, example: bundled-2026-10-05 }
+        sourceName: { type: string, example: Kaggle Used Cars Dataset }
+        sourceUrl: { type: string }
+        license: { type: string }
+        downloadDate: { type: string }
+        asOf: { type: string }
+        availableFields: { type: string }
+        geographicCoverage: { type: string }
+        modelYearCoverage: { type: string }
+        refreshCadence: { type: string }
+        approvalBasis: { type: string }
+
+    PublicationRequest:
+      type: object
+      required: [candidate, reviews, records, stamp]
+      properties:
+        candidate:
+          type: object
+          description: Release version plus the 8 required metadata fields
+          required: [version, sourceName, license, downloadDate, asOf, availableFields, geographicCoverage, modelYearCoverage, refreshCadence]
+          properties:
+            version: { type: string }
+            sourceName: { type: string }
+            sourceUrl: { type: string }
+            license: { type: string }
+            downloadDate: { type: string, format: date }
+            asOf: { type: string }
+            availableFields: { type: string }
+            geographicCoverage: { type: string }
+            modelYearCoverage: { type: string }
+            refreshCadence: { type: string }
+        reviews:
+          type: object
+          required: [license, coverage, completeness, quality]
+          properties:
+            license: { type: boolean }
+            coverage: { type: boolean }
+            completeness: { type: boolean }
+            quality: { type: boolean }
+        records:
+          type: array
+          maxItems: 50000
+          items: { $ref: '#/components/schemas/ListingRecord' }
+        stamp:
+          type: string
+          description: Timestamp used to form submissionId PUB-<stamp>
+
+    PublicationDecision:
+      type: object
+      required: [submissionId, timestamp, version, activeBefore, activeAfter, accepted, reasons]
+      properties:
+        submissionId: { type: string }
+        timestamp: { type: string }
+        version: { type: string }
+        activeBefore: { type: string }
+        activeAfter: { type: string, description: Equals activeBefore when rejected }
+        accepted: { type: boolean }
+        reasons:
+          type: array
+          items: { type: string }
+        reviews: { type: object }
+        metadata: { type: object }
+
+    TraceStep:
+      type: object
+      required: [flow, from, to, detail]
+      properties:
+        flow: { type: string, example: D01 }
+        from: { type: string, example: P1 }
+        to: { type: string, example: P2.1 }
+        detail: { type: string }
