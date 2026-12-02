@@ -1,0 +1,384 @@
+CarFair R3 integration regression checks
+Base main: 395b1b4878d5c791377c18e578ca1ad80934736f
+Recorded (UTC): 2026-11-22T17:34:11.2370364Z
+Node: v24.22.3
+Result: 67/67 passed (22 logic checks + 17 existing Node tests + 28 R3 tests).
+
+$ node scripts/verify_core.cjs
+{
+  "scope": "Prototype logic checks only; not completion of course model or stakeholder validation",
+  "passed": 22,
+  "total": 22,
+  "results": [
+    {
+      "name": "Zero mileage is valid input",
+      "passed": true
+    },
+    {
+      "name": "Every missing required profile field is identified",
+      "passed": true
+    },
+    {
+      "name": "Negative mileage and non-positive price are rejected",
+      "passed": true
+    },
+    {
+      "name": "Unsupported region gives a scope notice without a range",
+      "passed": true
+    },
+    {
+      "name": "Unavailable source gives explanatory notice without a range",
+      "passed": true
+    },
+    {
+      "name": "Buyer with 0 matches has no numeric range",
+      "passed": true
+    },
+    {
+      "name": "Buyer with 2 matches has no numeric range",
+      "passed": true
+    },
+    {
+      "name": "Buyer with exactly 3 matches has 3 supporting records",
+      "passed": true
+    },
+    {
+      "name": "Buyer with more than 10 matches displays exactly 10",
+      "passed": true
+    },
+    {
+      "name": "Interquartile endpoints match independent hand-calculated fixture",
+      "passed": true
+    },
+    {
+      "name": "Fuel/year/mileage matching respects declared criteria",
+      "passed": true
+    },
+    {
+      "name": "Separate candidates retain distinct request/candidate bindings",
+      "passed": true
+    },
+    {
+      "name": "Condition note is labelled but never changes price computation",
+      "passed": true
+    },
+    {
+      "name": "Seller does not inherit the buyer three-record minimum",
+      "passed": true
+    },
+    {
+      "name": "Every missing provenance field blocks publication",
+      "passed": true
+    },
+    {
+      "name": "Every absent review blocks publication and retains active version",
+      "passed": true
+    },
+    {
+      "name": "Rejected replacement leaves subsequent queries unchanged",
+      "passed": true
+    },
+    {
+      "name": "Approved replacement changes actual query source context",
+      "passed": true
+    },
+    {
+      "name": "Malformed, empty and duplicate-record snapshots are rejected",
+      "passed": true
+    },
+    {
+      "name": "Non-U.S. metadata cannot pass as U.S. by substring matching",
+      "passed": true
+    },
+    {
+      "name": "Bundled 19,200-row snapshot passes schema and ID uniqueness checks",
+      "passed": true
+    },
+    {
+      "name": "Bundled Toyota example yields 3鈥?0 records with complete bindings",
+      "passed": true
+    }
+  ]
+}
+
+$ node --test --test-reporter=tap tests/pmc2.test.cjs tests/lurui.test.cjs tests/r3_guard.test.cjs
+TAP version 13
+# Subtest: SR-O-004 buyer source interruption suppresses price output and recovers
+ok 1 - SR-O-004 buyer source interruption suppresses price output and recovers
+  ---
+  duration_ms: 1.5906
+  type: 'test'
+  ...
+# Subtest: SR-O-004 a valid buyer request with no source records receives an outage notice
+ok 2 - SR-O-004 a valid buyer request with no source records receives an outage notice
+  ---
+  duration_ms: 0.1946
+  type: 'test'
+  ...
+# Subtest: C1 direct and indexed retrieval match the independently ordered full result sets
+ok 3 - C1 direct and indexed retrieval match the independently ordered full result sets
+  ---
+  duration_ms: 5.6562
+  type: 'test'
+  ...
+# Subtest: C1 direct and indexed buyer assessments preserve visible records, range, and exceptions
+ok 4 - C1 direct and indexed buyer assessments preserve visible records, range, and exceptions
+  ---
+  duration_ms: 0.6439
+  type: 'test'
+  ...
+# Subtest: P2.4 an index for the prior release cannot supply stale evidence to a new release
+ok 5 - P2.4 an index for the prior release cannot supply stale evidence to a new release
+  ---
+  duration_ms: 0.2412
+  type: 'test'
+  ...
+# Subtest: CE-F01 / CE-O01: Q1 retains mandatory values, identities and active context
+ok 6 - CE-F01 / CE-O01: Q1 retains mandatory values, identities and active context
+  ---
+  duration_ms: 7.4562
+  type: 'test'
+  ...
+# Subtest: Inclusive matching boundaries and case/whitespace normalization
+ok 7 - Inclusive matching boundaries and case/whitespace normalization
+  ---
+  duration_ms: 0.2162
+  type: 'test'
+  ...
+# Subtest: Fuel filter selects exact normalized fuel only
+ok 8 - Fuel filter selects exact normalized fuel only
+  ---
+  duration_ms: 0.2446
+  type: 'test'
+  ...
+# Subtest: Asking price equality is within range; either side uses correct classification
+ok 9 - Asking price equality is within range; either side uses correct classification
+  ---
+  duration_ms: 0.2585
+  type: 'test'
+  ...
+# Subtest: CE-N01 / CE-N03 local scope: distinct snapshots keep distinct provenance and null flags
+ok 10 - CE-N01 / CE-N03 local scope: distinct snapshots keep distinct provenance and null flags
+  ---
+  duration_ms: 0.2177
+  type: 'test'
+  ...
+# Subtest: CE-O03 local scope: missing candidate evidence retains candidate identity
+ok 11 - CE-O03 local scope: missing candidate evidence retains candidate identity
+  ---
+  duration_ms: 0.166
+  type: 'test'
+  ...
+# Subtest: Seller one-record recommendation is explicit and does not change buyer gate
+ok 12 - Seller one-record recommendation is explicit and does not change buyer gate
+  ---
+  duration_ms: 0.1771
+  type: 'test'
+  ...
+# Subtest: Input objects and active snapshot remain unchanged by assessment
+ok 13 - Input objects and active snapshot remain unchanged by assessment
+  ---
+  duration_ms: 0.099
+  type: 'test'
+  ...
+# Subtest: Reusing an active version ID is rejected even with all approvals
+ok 14 - Reusing an active version ID is rejected even with all approvals
+  ---
+  duration_ms: 0.3714
+  type: 'test'
+  ...
+# Subtest: Missing or zero pricing data and duplicate IDs cannot be published
+ok 15 - Missing or zero pricing data and duplicate IDs cannot be published
+  ---
+  duration_ms: 0.1848
+  type: 'test'
+  ...
+# Subtest: Historical asset schema, model coverage and exact source checksum
+ok 16 - Historical asset schema, model coverage and exact source checksum
+  ---
+  duration_ms: 118.6002
+  type: 'test'
+  ...
+# Subtest: Exact deployed default example has independently recorded observed result
+ok 17 - Exact deployed default example has independently recorded observed result
+  ---
+  duration_ms: 33.6935
+  type: 'test'
+  ...
+# Subtest: direct valid evidence returns the expected price range
+ok 18 - direct valid evidence returns the expected price range
+  ---
+  duration_ms: 1.5206
+  type: 'test'
+  ...
+# Subtest: direct wrong request is rejected before pricing
+ok 19 - direct wrong request is rejected before pricing
+  ---
+  duration_ms: 0.2389
+  type: 'test'
+  ...
+# Subtest: direct wrong candidate is rejected before pricing
+ok 20 - direct wrong candidate is rejected before pricing
+  ---
+  duration_ms: 0.1203
+  type: 'test'
+  ...
+# Subtest: direct stale release is rejected before pricing
+ok 21 - direct stale release is rejected before pricing
+  ---
+  duration_ms: 0.1359
+  type: 'test'
+  ...
+# Subtest: direct missing record is rejected before pricing
+ok 22 - direct missing record is rejected before pricing
+  ---
+  duration_ms: 0.128
+  type: 'test'
+  ...
+# Subtest: direct modified price is rejected before pricing
+ok 23 - direct modified price is rejected before pricing
+  ---
+  duration_ms: 0.1306
+  type: 'test'
+  ...
+# Subtest: direct incorrect order is rejected before pricing
+ok 24 - direct incorrect order is rejected before pricing
+  ---
+  duration_ms: 0.1128
+  type: 'test'
+  ...
+# Subtest: direct missing package is rejected before pricing
+ok 25 - direct missing package is rejected before pricing
+  ---
+  duration_ms: 0.0912
+  type: 'test'
+  ...
+# Subtest: direct duplicate ID in returned evidence is rejected before pricing
+ok 26 - direct duplicate ID in returned evidence is rejected before pricing
+  ---
+  duration_ms: 0.1128
+  type: 'test'
+  ...
+# Subtest: direct missing row beyond the displayed ten is rejected before pricing
+ok 27 - direct missing row beyond the displayed ten is rejected before pricing
+  ---
+  duration_ms: 0.7243
+  type: 'test'
+  ...
+# Subtest: direct year, mileage and model trim boundaries preserve exactly the eligible records
+ok 28 - direct year, mileage and model trim boundaries preserve exactly the eligible records
+  ---
+  duration_ms: 5.5344
+  type: 'test'
+  ...
+# Subtest: direct withholds the range when the matched source rows contain a duplicate listing ID
+ok 29 - direct withholds the range when the matched source rows contain a duplicate listing ID
+  ---
+  duration_ms: 0.1456
+  type: 'test'
+  ...
+# Subtest: direct withholds the range when the matched source rows contain a blank listing ID
+ok 30 - direct withholds the range when the matched source rows contain a blank listing ID
+  ---
+  duration_ms: 0.0694
+  type: 'test'
+  ...
+# Subtest: direct withholds the range when the matched source rows contain a missing price
+ok 31 - direct withholds the range when the matched source rows contain a missing price
+  ---
+  duration_ms: 0.0727
+  type: 'test'
+  ...
+# Subtest: indexed valid evidence returns the expected price range
+ok 32 - indexed valid evidence returns the expected price range
+  ---
+  duration_ms: 0.1347
+  type: 'test'
+  ...
+# Subtest: indexed wrong request is rejected before pricing
+ok 33 - indexed wrong request is rejected before pricing
+  ---
+  duration_ms: 0.0646
+  type: 'test'
+  ...
+# Subtest: indexed wrong candidate is rejected before pricing
+ok 34 - indexed wrong candidate is rejected before pricing
+  ---
+  duration_ms: 0.0746
+  type: 'test'
+  ...
+# Subtest: indexed stale release is rejected before pricing
+ok 35 - indexed stale release is rejected before pricing
+  ---
+  duration_ms: 0.048
+  type: 'test'
+  ...
+# Subtest: indexed missing record is rejected before pricing
+ok 36 - indexed missing record is rejected before pricing
+  ---
+  duration_ms: 0.0372
+  type: 'test'
+  ...
+# Subtest: indexed modified price is rejected before pricing
+ok 37 - indexed modified price is rejected before pricing
+  ---
+  duration_ms: 0.0349
+  type: 'test'
+  ...
+# Subtest: indexed incorrect order is rejected before pricing
+ok 38 - indexed incorrect order is rejected before pricing
+  ---
+  duration_ms: 0.0533
+  type: 'test'
+  ...
+# Subtest: indexed missing package is rejected before pricing
+ok 39 - indexed missing package is rejected before pricing
+  ---
+  duration_ms: 0.0338
+  type: 'test'
+  ...
+# Subtest: indexed duplicate ID in returned evidence is rejected before pricing
+ok 40 - indexed duplicate ID in returned evidence is rejected before pricing
+  ---
+  duration_ms: 0.0369
+  type: 'test'
+  ...
+# Subtest: indexed missing row beyond the displayed ten is rejected before pricing
+ok 41 - indexed missing row beyond the displayed ten is rejected before pricing
+  ---
+  duration_ms: 0.0457
+  type: 'test'
+  ...
+# Subtest: indexed year, mileage and model trim boundaries preserve exactly the eligible records
+ok 42 - indexed year, mileage and model trim boundaries preserve exactly the eligible records
+  ---
+  duration_ms: 0.0669
+  type: 'test'
+  ...
+# Subtest: indexed withholds the range when the matched source rows contain a duplicate listing ID
+ok 43 - indexed withholds the range when the matched source rows contain a duplicate listing ID
+  ---
+  duration_ms: 0.0401
+  type: 'test'
+  ...
+# Subtest: indexed withholds the range when the matched source rows contain a blank listing ID
+ok 44 - indexed withholds the range when the matched source rows contain a blank listing ID
+  ---
+  duration_ms: 0.0323
+  type: 'test'
+  ...
+# Subtest: indexed withholds the range when the matched source rows contain a missing price
+ok 45 - indexed withholds the range when the matched source rows contain a missing price
+  ---
+  duration_ms: 0.0309
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 228.3194

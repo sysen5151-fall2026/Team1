@@ -26,19 +26,20 @@ Open **http://127.0.0.1:8765/**. Stop with Ctrl+C. Python 3 is sufficient; no pa
 Run the reproducible logic checks with Node.js 18 or later:
 
 ```bash
-node scripts/verify_core.cjs
-node --test tests/pmc2.test.cjs tests/lurui.test.cjs
+npm test
 ```
 
 These tests check this browser implementation. They do not certify the saved model, original data-preparation process, full CE requirement closure or novice-user validation.
 
-## Retrieval comparison and source outage evidence
+## Retrieval and risk evidence
 
-The local candidate starts with direct retrieval. Append `?retrieval=indexed` to the local URL to exercise the prebuilt make/model index on the same snapshot. Run `node scripts/benchmark_retrieval.cjs` to regenerate the retrieval and index-build evidence under `docs/evidence/`.
+Direct filtering (A) is the default and the design selected in the November 22 study. Append `?retrieval=indexed` to the local URL to run B against the same snapshot. The study's 12-month costs, $900 budget, and 30% time / 70% cost weights are planning assumptions. The [retrieval decision record](docs/adr/0003-retrieval-architecture.md) gives the scores, sensitivity, and benchmark intervals.
 
-- [Proposed retrieval ADR](docs/adr/0003-retrieval-architecture.md) and [benchmark results](docs/evidence/retrieval-summary.json)
-- [Product risk register and traced controls](docs/risks.md)
-- [Candidate logic checks](docs/evidence/candidate-logic-checks.json) and [regression test output](docs/evidence/candidate-test-results.tap)
+- [R3 guard and risk register](docs/risks.md) and [67 passing candidate checks](docs/evidence/r3-integration-checks.txt).
+- [V08 browser evidence](docs/evidence/v08-browser.json). All 20 local buyer outage trials displayed the retry notice within the 10-second limit.
+- [Candidate benchmark](docs/evidence/guarded-assessment-summary.json) and [verification commands](docs/verification.md). PR 7's [historical benchmark](docs/evidence/retrieval-summary.json) remains the basis of the November 22 study.
+
+The guard, V08 display fix, and new measurements are part of this review candidate. The running-product link above points to the separately deployed prototype.
 
 ## Second-level demonstration path
 
@@ -66,7 +67,7 @@ These are logical responsibilities in one synchronous browser function, not thre
 | `app/core.js` | Validation, matching, quartiles, provenance, publication logic |
 | `app/app.js` | Buyer/seller/comparison/operator handlers and presentation |
 | `app/data/cars-data.js` | Existing historical index, unchanged |
-| `scripts/verify_core.cjs`, `tests/pmc2.test.cjs` | Reproducible checks using controlled fixtures and bundled records |
+| `scripts/verify_core.cjs`, `tests/pmc2.test.cjs`, `tests/lurui.test.cjs`, `tests/r3_guard.test.cjs` | Reproducible checks using controlled fixtures and bundled records |
 | `docs/evidence/` | Test results, source hashes and browser observations |
 | `SPEC.md` | Working acceptance criteria and scope |
 | `docs/model-open-items.md` | Exact model checks for the modeling owners |

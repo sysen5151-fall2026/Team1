@@ -5,7 +5,7 @@
   "description": "SYSEN 5151 CarFair browser prototype and model-to-code evidence",
   "scripts": {
     "start": "python3 -m http.server 8765 --bind 127.0.0.1 --directory app",
-    "test": "node scripts/verify_core.cjs && node --test tests/pmc2.test.cjs tests/lurui.test.cjs",
+    "test": "node scripts/verify_core.cjs && node --test tests/pmc2.test.cjs tests/lurui.test.cjs tests/r3_guard.test.cjs",
     "benchmark": "node scripts/benchmark_retrieval.cjs"
   },
   "engines": {
