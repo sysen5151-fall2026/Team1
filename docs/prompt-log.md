@@ -251,3 +251,16 @@ Lurui Zheng supplied `integration/` (buyer page, Node.js REST service with a loc
 ## 7 December 2026 — Innoslate model update
 
 Hongyu Pan, with Claude operating the Innoslate web app in the built-in browser after Hongyu approved the change list: renamed INT.3, INT.4 and INT-IO2–IO4 (removed [PLANNED]) and INT-A2–A5 ("[ch13-integration, not yet in main]"); appended dated Chapter 13 updates to these entities and to DR-02 and DR-05 without removing earlier text; created DR-08 (327784) and DR-09 (327785) with two-way relates/related-to links; left DR-07 (Chapter 14) unchanged; re-exported the INT action and IDEF0 diagrams. An accidental unsaved layout change in the action diagram was discarded, not saved.
+
+## 7 December 2026 — Chapter 14 verification, validation and transition
+
+| Field | Record |
+| --- | --- |
+| Assistant | Claude (Anthropic), same session as the Chapter 13 entries |
+| Operator | Hongyu Pan |
+| Specification | SYSEN 5151 Lab Manual v3.0 Chapter 14; Chapter 14 rubric; team drafts of Sections 2–10 (Daizhu Li, Xihe Xu, Lurui Zheng, Rantong Su); Week 4 `SPEC.md` at `62b7672`; Innoslate TS-14 results saved by Xihe Xu on 6 Dec |
+| Request summary | Integrate the team's Chapter 14 sections, write Sections 1 and 11, add the Week 4 acceptance suite, a simulation rerun, a real-model statistical evaluation and an Innoslate quality rerun, and prepare validation session materials. Paraphrased; not a verbatim transcript. |
+| Output | `docs/ch14-analysis-plan.md` (committed before execution, `d609a90`); `scripts/week4_acceptance.py`, `scripts/sim_vr01.py`, `scripts/llm_eval_ch14.cjs`; evidence `docs/evidence/ch14-*`; Chapter 14 report and validation session kit (outside the repository) |
+| Assumptions and dispositions | (1) Week 4 criteria used verbatim, failures reported rather than reworded: **kept**; two failures dispositioned as NC05/NC06. (2) A09 run 1 failed one check because the script compared CSS-uppercased text case-sensitively: **test defect, fixed and rerun; run 1 kept**. (3) A11 "in rotation" implemented as trying 0.8×/1.0×/1.25× in order until a class still short of 10 is hit: **disclosed in the report**. (4) The first C2 review returned was automated: **not counted**; Rantong Su then reviewed the 30 rows. |
+| Verification | `npm test` 22 + 66 passed; A09 17/19 (two dispositioned failures); A10 pass; A11 run on the operator's MacBook (C1 30/30, C3 p95 592 ms; C2 30/30 by Rantong Su); Innoslate Quality and Intelligence rerun read without saving. |
+| Human review | Hongyu Pan reviewed the plan and dispositions; Rantong Su reviewed the A11 sentences; formal verification cases were run by Xihe Xu. Validation sessions with five non-team participants have not yet been held. |
