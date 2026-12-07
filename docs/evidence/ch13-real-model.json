@@ -1,0 +1,436 @@
+{
+  "recordedAt": "2026-12-07T05:35:05.230Z",
+  "command": "node scripts/real_model_ch13.cjs",
+  "operator": "panhongyu",
+  "environment": {
+    "node": "v26.14.0",
+    "platform": "darwin 24.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro",
+    "memoryGB": 17.2
+  },
+  "model": {
+    "model": "qwen2.5:0.5b",
+    "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+    "ollamaVersion": "0.40.21",
+    "quantization": "Q4_K_M",
+    "parameterSize": "494.03M",
+    "license": "Apache-2.0 (Qwen2.5 0.5B; see the model license shipped with Ollama)",
+    "pinnedOn": "2026-12-07"
+  },
+  "summary": {
+    "requests": 20,
+    "accepted": 20,
+    "rejected": 0,
+    "unavailable": 0,
+    "rangeUnchangedByModel": true,
+    "rejectedTextNeverShown": true,
+    "modelLatencyMs": {
+      "p50": 343,
+      "p95": 439,
+      "max": 1182
+    }
+  },
+  "runs": [
+    {
+      "round": 0,
+      "profile": "Camry SE @ $25995",
+      "http": 200,
+      "requestId": "CF-00001",
+      "range": {
+        "low": 22950,
+        "high": 27000,
+        "median": 25103
+      },
+      "totalMatches": 44,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $25,995, which is within the middle half of 44 comparable historical asking prices, running from $22,950 to $27,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 1182,
+      "endToEndMs": 1207,
+      "rawModelText": "The buyer's asking price is $25,995, which is within the middle half of 44 comparable historical asking prices, running from $22,950 to $27,000."
+    },
+    {
+      "round": 0,
+      "profile": "Civic LX @ $19000",
+      "http": 200,
+      "requestId": "CF-00002",
+      "range": {
+        "low": 20200,
+        "high": 23000,
+        "median": 21998.5
+      },
+      "totalMatches": 44,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $19,000, which is below the middle half of 44 comparable historical asking prices, which range from $20,200 to $23,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 355,
+      "endToEndMs": 368,
+      "rawModelText": "The buyer's asking price is $19,000, which is below the middle half of 44 comparable historical asking prices, which range from $20,200 to $23,000."
+    },
+    {
+      "round": 0,
+      "profile": "F-150 XLT @ $30000",
+      "http": 200,
+      "requestId": "CF-00003",
+      "range": {
+        "low": 30000,
+        "high": 35000,
+        "median": 32000
+      },
+      "totalMatches": 25,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $30,000, which is within the middle half of 25 comparable historical asking prices, running from $30,000 to $35,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 439,
+      "endToEndMs": 449,
+      "rawModelText": "The buyer's asking price is $30,000, which is within the middle half of 25 comparable historical asking prices, running from $30,000 to $35,000."
+    },
+    {
+      "round": 0,
+      "profile": "Camry SE @ $31000",
+      "http": 200,
+      "requestId": "CF-00004",
+      "range": {
+        "low": 22950,
+        "high": 27000,
+        "median": 25103
+      },
+      "totalMatches": 44,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $31,000, which is above the middle half of 44 comparable historical asking prices, which range from $22,950 to $27,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 354,
+      "endToEndMs": 361,
+      "rawModelText": "The buyer's asking price is $31,000, which is above the middle half of 44 comparable historical asking prices, which range from $22,950 to $27,000."
+    },
+    {
+      "round": 0,
+      "profile": "Civic LX @ $15000",
+      "http": 200,
+      "requestId": "CF-00005",
+      "range": {
+        "low": 20200,
+        "high": 23000,
+        "median": 21998.5
+      },
+      "totalMatches": 44,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $15,000, which is below the middle half of 44 comparable historical asking prices, which range from $20,200 to $23,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 352,
+      "endToEndMs": 360,
+      "rawModelText": "The buyer's asking price is $15,000, which is below the middle half of 44 comparable historical asking prices, which range from $20,200 to $23,000."
+    },
+    {
+      "round": 1,
+      "profile": "Camry SE @ $25995",
+      "http": 200,
+      "requestId": "CF-00006",
+      "range": {
+        "low": 22950,
+        "high": 27000,
+        "median": 25103
+      },
+      "totalMatches": 44,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $25,995, which is within the middle half of 44 comparable historical asking prices, running from $22,950 to $27,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 341,
+      "endToEndMs": 349,
+      "rawModelText": "The buyer's asking price is $25,995, which is within the middle half of 44 comparable historical asking prices, running from $22,950 to $27,000."
+    },
+    {
+      "round": 1,
+      "profile": "Civic LX @ $19000",
+      "http": 200,
+      "requestId": "CF-00007",
+      "range": {
+        "low": 20200,
+        "high": 23000,
+        "median": 21998.5
+      },
+      "totalMatches": 44,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $19,000, which is below the middle half of 44 comparable historical asking prices, which range from $20,200 to $23,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 346,
+      "endToEndMs": 353,
+      "rawModelText": "The buyer's asking price is $19,000, which is below the middle half of 44 comparable historical asking prices, which range from $20,200 to $23,000."
+    },
+    {
+      "round": 1,
+      "profile": "F-150 XLT @ $30000",
+      "http": 200,
+      "requestId": "CF-00008",
+      "range": {
+        "low": 30000,
+        "high": 35000,
+        "median": 32000
+      },
+      "totalMatches": 25,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $30,000, which is within the middle half of 25 comparable historical asking prices, running from $30,000 to $35,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 339,
+      "endToEndMs": 345,
+      "rawModelText": "The buyer's asking price is $30,000, which is within the middle half of 25 comparable historical asking prices, running from $30,000 to $35,000."
+    },
+    {
+      "round": 1,
+      "profile": "Camry SE @ $31000",
+      "http": 200,
+      "requestId": "CF-00009",
+      "range": {
+        "low": 22950,
+        "high": 27000,
+        "median": 25103
+      },
+      "totalMatches": 44,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $31,000, which is above the middle half of 44 comparable historical asking prices, which range from $22,950 to $27,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 326,
+      "endToEndMs": 335,
+      "rawModelText": "The buyer's asking price is $31,000, which is above the middle half of 44 comparable historical asking prices, which range from $22,950 to $27,000."
+    },
+    {
+      "round": 1,
+      "profile": "Civic LX @ $15000",
+      "http": 200,
+      "requestId": "CF-00010",
+      "range": {
+        "low": 20200,
+        "high": 23000,
+        "median": 21998.5
+      },
+      "totalMatches": 44,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $15,000, which is below the middle half of 44 comparable historical asking prices, which range from $20,200 to $23,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 343,
+      "endToEndMs": 354,
+      "rawModelText": "The buyer's asking price is $15,000, which is below the middle half of 44 comparable historical asking prices, which range from $20,200 to $23,000."
+    },
+    {
+      "round": 2,
+      "profile": "Camry SE @ $25995",
+      "http": 200,
+      "requestId": "CF-00011",
+      "range": {
+        "low": 22950,
+        "high": 27000,
+        "median": 25103
+      },
+      "totalMatches": 44,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $25,995, which is within the middle half of 44 comparable historical asking prices, running from $22,950 to $27,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 342,
+      "endToEndMs": 353,
+      "rawModelText": "The buyer's asking price is $25,995, which is within the middle half of 44 comparable historical asking prices, running from $22,950 to $27,000."
+    },
+    {
+      "round": 2,
+      "profile": "Civic LX @ $19000",
+      "http": 200,
+      "requestId": "CF-00012",
+      "range": {
+        "low": 20200,
+        "high": 23000,
+        "median": 21998.5
+      },
+      "totalMatches": 44,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $19,000, which is below the middle half of 44 comparable historical asking prices, which range from $20,200 to $23,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 346,
+      "endToEndMs": 352,
+      "rawModelText": "The buyer's asking price is $19,000, which is below the middle half of 44 comparable historical asking prices, which range from $20,200 to $23,000."
+    },
+    {
+      "round": 2,
+      "profile": "F-150 XLT @ $30000",
+      "http": 200,
+      "requestId": "CF-00013",
+      "range": {
+        "low": 30000,
+        "high": 35000,
+        "median": 32000
+      },
+      "totalMatches": 25,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $30,000, which is within the middle half of 25 comparable historical asking prices, running from $30,000 to $35,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 339,
+      "endToEndMs": 347,
+      "rawModelText": "The buyer's asking price is $30,000, which is within the middle half of 25 comparable historical asking prices, running from $30,000 to $35,000."
+    },
+    {
+      "round": 2,
+      "profile": "Camry SE @ $31000",
+      "http": 200,
+      "requestId": "CF-00014",
+      "range": {
+        "low": 22950,
+        "high": 27000,
+        "median": 25103
+      },
+      "totalMatches": 44,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $31,000, which is above the middle half of 44 comparable historical asking prices, which range from $22,950 to $27,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 327,
+      "endToEndMs": 341,
+      "rawModelText": "The buyer's asking price is $31,000, which is above the middle half of 44 comparable historical asking prices, which range from $22,950 to $27,000."
+    },
+    {
+      "round": 2,
+      "profile": "Civic LX @ $15000",
+      "http": 200,
+      "requestId": "CF-00015",
+      "range": {
+        "low": 20200,
+        "high": 23000,
+        "median": 21998.5
+      },
+      "totalMatches": 44,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $15,000, which is below the middle half of 44 comparable historical asking prices, which range from $20,200 to $23,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 344,
+      "endToEndMs": 352,
+      "rawModelText": "The buyer's asking price is $15,000, which is below the middle half of 44 comparable historical asking prices, which range from $20,200 to $23,000."
+    },
+    {
+      "round": 3,
+      "profile": "Camry SE @ $25995",
+      "http": 200,
+      "requestId": "CF-00016",
+      "range": {
+        "low": 22950,
+        "high": 27000,
+        "median": 25103
+      },
+      "totalMatches": 44,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $25,995, which is within the middle half of 44 comparable historical asking prices, running from $22,950 to $27,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 335,
+      "endToEndMs": 341,
+      "rawModelText": "The buyer's asking price is $25,995, which is within the middle half of 44 comparable historical asking prices, running from $22,950 to $27,000."
+    },
+    {
+      "round": 3,
+      "profile": "Civic LX @ $19000",
+      "http": 200,
+      "requestId": "CF-00017",
+      "range": {
+        "low": 20200,
+        "high": 23000,
+        "median": 21998.5
+      },
+      "totalMatches": 44,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $19,000, which is below the middle half of 44 comparable historical asking prices, which range from $20,200 to $23,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 344,
+      "endToEndMs": 348,
+      "rawModelText": "The buyer's asking price is $19,000, which is below the middle half of 44 comparable historical asking prices, which range from $20,200 to $23,000."
+    },
+    {
+      "round": 3,
+      "profile": "F-150 XLT @ $30000",
+      "http": 200,
+      "requestId": "CF-00018",
+      "range": {
+        "low": 30000,
+        "high": 35000,
+        "median": 32000
+      },
+      "totalMatches": 25,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $30,000, which is within the middle half of 25 comparable historical asking prices, running from $30,000 to $35,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 339,
+      "endToEndMs": 348,
+      "rawModelText": "The buyer's asking price is $30,000, which is within the middle half of 25 comparable historical asking prices, running from $30,000 to $35,000."
+    },
+    {
+      "round": 3,
+      "profile": "Camry SE @ $31000",
+      "http": 200,
+      "requestId": "CF-00019",
+      "range": {
+        "low": 22950,
+        "high": 27000,
+        "median": 25103
+      },
+      "totalMatches": 44,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $31,000, which is above the middle half of 44 comparable historical asking prices, which range from $22,950 to $27,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 327,
+      "endToEndMs": 334,
+      "rawModelText": "The buyer's asking price is $31,000, which is above the middle half of 44 comparable historical asking prices, which range from $22,950 to $27,000."
+    },
+    {
+      "round": 3,
+      "profile": "Civic LX @ $15000",
+      "http": 200,
+      "requestId": "CF-00020",
+      "range": {
+        "low": 20200,
+        "high": 23000,
+        "median": 21998.5
+      },
+      "totalMatches": 44,
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shownToBuyer": "The buyer's asking price is $15,000, which is below the middle half of 44 comparable historical asking prices, which range from $20,200 to $23,000.",
+      "checkerReasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 346,
+      "endToEndMs": 351,
+      "rawModelText": "The buyer's asking price is $15,000, which is below the middle half of 44 comparable historical asking prices, which range from $20,200 to $23,000."
+    }
+  ]
+}

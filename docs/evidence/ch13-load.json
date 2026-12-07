@@ -1,0 +1,84 @@
+{
+  "recordedAt": "2026-12-07T05:32:13.835Z",
+  "command": "node scripts/load_ch13.cjs",
+  "model": "in-process stub adapter (service and checker cost only; excludes model latency)",
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux 6.18.44-fc-v1252",
+    "arch": "x64",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "cpus": 2,
+    "memoryGB": 8.4
+  },
+  "snapshot": {
+    "records": 19200,
+    "version": "bundled-2026-10-05"
+  },
+  "mix": "Round robin over 5 profiles: 3 supported (Camry SE, Civic LX, F-150 XLT), 1 out-of-scope (Camry), 1 empty; Camry SE result asserted on every cycle",
+  "rssMBAfter": 280.4,
+  "results": [
+    {
+      "concurrency": 1,
+      "requests": 500,
+      "wallMs": 1393,
+      "throughputPerSecond": 358.9,
+      "latencyMs": {
+        "p50": 2.97,
+        "p95": 4.87,
+        "p99": 5.85,
+        "max": 12.3
+      },
+      "httpStatus": {
+        "200": 500
+      },
+      "modelStatus": {
+        "rejected": 300,
+        "skipped": 200
+      },
+      "errors": 0,
+      "errorSamples": []
+    },
+    {
+      "concurrency": 10,
+      "requests": 1000,
+      "wallMs": 2425.1,
+      "throughputPerSecond": 412.3,
+      "latencyMs": {
+        "p50": 21.89,
+        "p95": 33.71,
+        "p99": 38.11,
+        "max": 69.06
+      },
+      "httpStatus": {
+        "200": 1000
+      },
+      "modelStatus": {
+        "rejected": 600,
+        "skipped": 400
+      },
+      "errors": 0,
+      "errorSamples": []
+    },
+    {
+      "concurrency": 50,
+      "requests": 2000,
+      "wallMs": 4342.8,
+      "throughputPerSecond": 460.5,
+      "latencyMs": {
+        "p50": 97.76,
+        "p95": 151.64,
+        "p99": 653.35,
+        "max": 1283.23
+      },
+      "httpStatus": {
+        "200": 2000
+      },
+      "modelStatus": {
+        "rejected": 1200,
+        "skipped": 800
+      },
+      "errors": 0,
+      "errorSamples": []
+    }
+  ]
+}

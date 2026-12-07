@@ -4,6 +4,35 @@ CarFair helps used-car buyers and private sellers interpret historical comparabl
 
 **SYSEN 5151 · Team 1:** Rantong Su, Lurui Zheng, Daizhu Li, Xihe Xu, Hongyu Pan.
 
+## Chapter 13: run the integrated product
+
+One command serves the buyer front end, the REST API (`POST /api/v1/buyer`), the bundled 19,200-record snapshot and the local language model behind a checked adapter. Tested on clean checkouts with Node.js 22.23.5 (pinned in `.nvmrc`) and on macOS with Node.js 26.14.0. There are no npm dependencies, so no install step is needed.
+
+```sh
+git clone https://github.com/sysen5151-fall2026/Team1.git && cd Team1
+node --version            # expect v22.x or v24.x
+npm test                  # 22 logic checks + 66 Node tests, including 28 R3 and 21 integration tests
+npm run serve             # http://127.0.0.1:8765/
+```
+
+**Data.** No seeding is needed: `app/data/cars-data.js` holds the 19,200-record snapshot `bundled-2026-10-05` (SHA-256 `c69a8c90…e038d`, Used Cars Dataset by Andrei Novikov, CC0, collected April 2023). The service reads it at start-up and refuses to start if it is empty.
+
+**Model.** Install [Ollama](https://ollama.com/download) and start it. Then run `npm run real-model` once. It pulls `qwen2.5:0.5b` (Q4_K_M, about 400 MB, Apache-2.0), pins its digest in `integration/model.lock.json`, and records a real-model acceptance run in `docs/evidence/ch13-real-model.json`. Without Ollama the product still works: every result uses the deterministic explanation and reports `modelStatus: unavailable`. Settings: `CARFAIR_MODEL`, `CARFAIR_OLLAMA_URL`, `CARFAIR_MODEL_TIMEOUT_MS` (default 12000), `CARFAIR_PORT` (default 8765).
+
+**Demonstration script (primary use case UC.1, buyer price check).**
+
+1. `npm test` passes, then `npm run serve`; open http://127.0.0.1:8765/.
+2. Submit the prefilled 2020 Toyota Camry SE, 48,669 mi, $25,995, U.S. national. Expect 44 matching listings, $22,950 to $27,000, median $25,103, *within listing range*, ten listings, request ID `CF-…`, source *Used Cars Dataset by Andrei Novikov*, version `bundled-2026-10-05`.
+3. Read the explanation label: *written by the language model and checked against the evidence* (`accepted`) or *generated from the evidence* (`rejected` or `unavailable`). The range is the same in every case.
+4. Clear Make and Mileage and submit: a notice lists the missing fields; no range; model `skipped`.
+5. Change Model to `Camry` and submit: out-of-scope notice; no range; model `skipped`.
+6. Stop Ollama and resubmit step 2: same range, deterministic explanation, model `unavailable`.
+7. Well-formed but wrong model output: `node --test --test-name-pattern="well-formed" tests/integration.test.cjs` (four injected wrong sentences are rejected and never reach the client).
+
+**Secondary use cases.** Seller, two-vehicle comparison and dataset publication run in the browser prototype at http://127.0.0.1:8765/app/. Over HTTP, `POST /api/v1/seller`, `/api/v1/comparisons` and `/api/v1/publications` are explicit stubs that return 501 (route R10).
+
+Evidence: [tests](docs/evidence/ch13-npm-test.txt) · [load](docs/evidence/ch13-load.json) · [browser](docs/evidence/ch13-browser.json) · [contract validation](docs/evidence/ch13-contract-validation.txt) · [traceability](docs/traceability-ch13.md) · [divergence records](docs/adr/0004-chapter13-integration-divergence.md) · [consolidated prompt log](docs/prompt-log-consolidated.md).
+
 ## Quick start and project overview
 
 - **Running product:** [CarFair](https://carfair-price-comparison.vercel.app/).
@@ -26,19 +55,20 @@ Open **http://127.0.0.1:8765/**. Stop with Ctrl+C. Python 3 is sufficient; no pa
 Run the reproducible logic checks with Node.js 18 or later:
 
 ```bash
-node scripts/verify_core.cjs
-node --test tests/pmc2.test.cjs tests/lurui.test.cjs
+npm test
 ```
 
 These tests check this browser implementation. They do not certify the saved model, original data-preparation process, full CE requirement closure or novice-user validation.
 
-## Retrieval comparison and source outage evidence
+## Retrieval and risk evidence
 
-The local candidate starts with direct retrieval. Append `?retrieval=indexed` to the local URL to exercise the prebuilt make/model index on the same snapshot. Run `node scripts/benchmark_retrieval.cjs` to regenerate the retrieval and index-build evidence under `docs/evidence/`.
+Direct filtering (A) is the default and the design selected in the November 22 study. Append `?retrieval=indexed` to the local URL to run B against the same snapshot. The study's 12-month costs, $900 budget, and 30% time / 70% cost weights are planning assumptions. The [retrieval decision record](docs/adr/0003-retrieval-architecture.md) gives the scores, sensitivity, and benchmark intervals.
 
-- [Proposed retrieval ADR](docs/adr/0003-retrieval-architecture.md) and [benchmark results](docs/evidence/retrieval-summary.json)
-- [Product risk register and traced controls](docs/risks.md)
-- [Candidate logic checks](docs/evidence/candidate-logic-checks.json) and [regression test output](docs/evidence/candidate-test-results.tap)
+- [R3 guard and risk register](docs/risks.md) and [67 passing candidate checks](docs/evidence/r3-integration-checks.txt).
+- [V08 browser evidence](docs/evidence/v08-browser.json). All 20 local buyer outage trials displayed the retry notice within the 10-second limit.
+- [Candidate benchmark](docs/evidence/guarded-assessment-summary.json) and [verification commands](docs/verification.md). PR 7's [historical benchmark](docs/evidence/retrieval-summary.json) remains the basis of the November 22 study.
+
+The guard, V08 display fix, and new measurements are part of this review candidate. The running-product link above points to the separately deployed prototype.
 
 ## Second-level demonstration path
 
@@ -66,11 +96,13 @@ These are logical responsibilities in one synchronous browser function, not thre
 | `app/core.js` | Validation, matching, quartiles, provenance, publication logic |
 | `app/app.js` | Buyer/seller/comparison/operator handlers and presentation |
 | `app/data/cars-data.js` | Existing historical index, unchanged |
-| `scripts/verify_core.cjs`, `tests/pmc2.test.cjs` | Reproducible checks using controlled fixtures and bundled records |
+| `scripts/verify_core.cjs`, `tests/pmc2.test.cjs`, `tests/lurui.test.cjs`, `tests/r3_guard.test.cjs` | Reproducible checks using controlled fixtures and bundled records |
 | `docs/evidence/` | Test results, source hashes and browser observations |
 | `SPEC.md` | Working acceptance criteria and scope |
 | `docs/model-open-items.md` | Exact model checks for the modeling owners |
 | `docs/prompt-log.md` | AI assistance and review status |
+| `integration/` | Chapter 13 buyer REST service, model adapter, output checker and buyer page |
+| `tests/integration.test.cjs` | Chapter 13 interface and containment tests |
 | `docs/archive/milestone1/` | Prior documents preserved as historical records |
 
 ## Current limitations

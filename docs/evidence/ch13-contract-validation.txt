@@ -1,0 +1,12 @@
+# Command: python3 -m openapi_spec_validator <file> (openapi-spec-validator 0.9.0)
+# Recorded 2026-12-07T04:52:59Z
+
+## Before: api-v1.yaml at main cc1f22d
+/tmp/old.yaml: Validation Error: {'type': 'object', 'required': ['requestId', 'role', 'profile', 'context', 'status', 'matches', 'totalMatches', 'range', 'trace'], 'properties': {'requestId': {'type': 'string', 'example': 'CF-00001'}, 'role': {'type': 'string', 'enum': ['buyer', 'seller', 'comparison']}, 'profile': {'$ref': '#/components/schemas/VehicleProfile'}, 'context': {'$ref': '#/components/schemas/SnapshotContext'}, 'status': {'type': 'string', 'enum': ['guidance', 'out-of-scope', 'source-unavailable', 'insufficient', 'supported']}, 'message': {'type': 'string'}, 'query': {'$ref': '#/components/schemas/Query'}, 'totalMatches': {'type': 'integer'}, 'matches': {'type': 'array', 'maxItems': 10, 'description': 'Closest records, at most 10, each with provenance', 'items': {'$ref': '#/components/schemas/MatchedRecord'}}, 'range': {'nullable': True, 'type': 'object', 'description': 'Issued only when status is supported', 'properties': {'low': {'type': 'number', 'description': '25th percentile', 'rounded to nearest $50': None}, 'high': {'type': 'number', 'description': '75th percentile', 'rounded to nearest $50': None}, 'median': {'type': 'number'}}}, 'classification': {'type': 'string', 'enum': ['Below listing range', 'Within listing range', 'Above listing range']}, 'trace': {'type': 'array', 'description': 'Data-flow trace (flow IDs from the design definition)', 'items': {'$ref': '#/components/schemas/TraceStep'}}}} is not valid under any of the given schemas
+Parsed keys of AssessmentResult.range.low: ['type', 'description', 'rounded to nearest $50']
+Status enum: ['guidance', 'out-of-scope', 'source-unavailable', 'insufficient', 'supported']
+
+## After: api-v1.yaml on ch13-integration
+api-v1.yaml: OK
+Status enum: ['guidance', 'out-of-scope', 'source-unavailable', 'evidence-mismatch', 'insufficient', 'supported']
+Paths: ['/profiles/validate', '/assessments', '/comparables/search', '/snapshots/active/index', '/snapshots/active', '/rules', '/records/validate', '/buyer', '/seller', '/comparisons', '/publications']

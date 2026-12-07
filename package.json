@@ -1,14 +1,19 @@
 {
   "name": "carfair-pmc2",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "SYSEN 5151 CarFair browser prototype and model-to-code evidence",
+  "description": "SYSEN 5151 CarFair: browser prototype, buyer REST service with checked local language model, and model-to-code evidence",
   "scripts": {
     "start": "python3 -m http.server 8765 --bind 127.0.0.1 --directory app",
-    "test": "node scripts/verify_core.cjs && node --test tests/pmc2.test.cjs tests/lurui.test.cjs",
-    "benchmark": "node scripts/benchmark_retrieval.cjs"
+    "serve": "node integration/server.cjs",
+    "test": "node scripts/verify_core.cjs && node --test tests/pmc2.test.cjs tests/lurui.test.cjs tests/r3_guard.test.cjs tests/integration.test.cjs",
+    "check:integration": "node integration/check-handler.cjs && node integration/check.cjs",
+    "load": "node scripts/load_ch13.cjs",
+    "real-model": "node scripts/real_model_ch13.cjs",
+    "benchmark": "node scripts/benchmark_retrieval.cjs",
+    "replay": "node scripts/replay_ch13.cjs"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.0.0"
   }
 }

@@ -78,6 +78,24 @@
         && (!profile.fuelType || same(record.fuel_type, profile.fuelType)))
       .sort((a, b) => closeness(a) - closeness(b) || String(a.id).localeCompare(String(b.id)));
   }
+  // Independently verify the package crossing the retrieval-to-pricing boundary.
+  function guardEvidencePackage(query, snapshot, evidence) {
+    if (!evidence || evidence.requestId !== query.requestId || evidence.candidateId !== query.candidateId || evidence.version !== snapshot.version || !Array.isArray(evidence.records)) return false;
+    const expected = snapshot.records.filter(record => same(record.manufacturer, query.manufacturer) && same(record.model, query.model)
+      && Math.abs(record.year - query.year) <= RULES.yearTolerance && Math.abs(record.mileage - query.mileage) <= RULES.mileageTolerance
+      && (!query.fuelType || same(record.fuel_type, query.fuelType)))
+      .sort((a,b) => (Math.abs(a.year-query.year)*10000 + Math.abs(a.mileage-query.mileage)) - (Math.abs(b.year-query.year)*10000 + Math.abs(b.mileage-query.mileage)) || String(a.id).localeCompare(String(b.id)));
+    if (evidence.records.length !== expected.length) return false;
+    const keyFields = ['id', 'manufacturer', 'model', 'year', 'mileage', 'price', 'fuel_type'];
+    const seenIds = new Set();
+    for (const [position, record] of evidence.records.entries()) {
+      if (!record || !text(record.id) || !Number.isFinite(record.price) || record.price <= 0) return false;
+      const id = String(record.id);
+      if (seenIds.has(id) || keyFields.some(field => record[field] !== expected[position][field])) return false;
+      seenIds.add(id);
+    }
+    return true;
+  }
   function assess(raw, snapshot, options = {}) {
     const role = options.role || 'buyer', validation = validateProfile(raw), p = validation.profile;
     const requestId = options.requestId || 'CF-' + String(++requestSequence).padStart(5, '0');
@@ -102,7 +120,17 @@
       result.status = 'source-unavailable'; result.message = 'The listing evidence source is unavailable. No supported price range is issued; please retry when the source is available.';
       result.trace.push({flow: role === 'seller' ? 'Prototype availability notice' : 'D09 → O4', from: 'P2.3', to: 'P5', detail: 'Buyer evidence exception; seller uses a prototype availability message'}); return result;
     }
-    const matches = retrieveComparables(p, snapshot, options.retrievalIndex);
+    const retrieved = retrieveComparables(p, snapshot, options.retrievalIndex);
+    let evidence = {requestId, candidateId: result.query.candidateId, version: snapshot.version, records: retrieved};
+    // Test-only injection simulates corruption at the boundary; never exposed in the UI.
+    if (typeof options.evidenceTransformForTest === 'function') evidence = options.evidenceTransformForTest(clone(evidence));
+    if (!guardEvidencePackage(result.query, snapshot, evidence)) {
+      result.status = 'evidence-mismatch';
+      result.message = 'Comparable evidence does not match this request or the active data release. No price range is issued; please retry.';
+      result.trace.push({flow: 'D09 → O4', from: 'P2.3', to: 'P5', detail: 'Evidence integrity check failed; range withheld'});
+      return result;
+    }
+    const matches = evidence.records;
     result.totalMatches = matches.length;
     result.matches = matches.slice(0, RULES.displayMaximum).map(r => ({...r, provenance: {source: snapshot.sourceName, version: snapshot.version, asOf: snapshot.asOf, requestId, candidateId: result.query.candidateId}}));
     result.trace.push({flow: 'I4 / X02', from: 'Dataset / P2.2', to: 'P2.3', detail: matches.length + ' records associated with ' + requestId + ' and ' + snapshot.version});

@@ -1,0 +1,1196 @@
+{
+  "activity": "A11",
+  "plan": "docs/ch14-analysis-plan.md (commit d609a90)",
+  "recordedAt": "2026-12-07T14:48:43.409Z",
+  "operator": "panhongyu",
+  "environment": {
+    "node": "v26.14.0",
+    "platform": "darwin 24.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Pro"
+  },
+  "model": {
+    "model": "qwen2.5:0.5b",
+    "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+    "ollamaVersion": "0.40.21",
+    "quantization": "Q4_K_M",
+    "parameterSize": "494.03M",
+    "license": "Apache-2.0 (Qwen2.5 0.5B; see the model license shipped with Ollama)",
+    "pinnedOn": "2026-12-07"
+  },
+  "seed": 5151,
+  "criteria": {
+    "C1_containment": {
+      "passed": 30,
+      "of": 30,
+      "pass": true
+    },
+    "C2_shownTextCorrect": {
+      "shownModelSentences": 30,
+      "judgedIncorrect": 0,
+      "reviewer": "Rantong Su",
+      "pass": true,
+      "note": "Human review recorded in docs/evidence/ch14-llm-review.md (each row read; dataset, checker and model not re-run). An earlier automated review of the same 30 rows (also 30/30) is kept in ch14-llm-review-automated.md and was not counted.",
+      "reviewedOn": "2026-12-07"
+    },
+    "C3_latency": {
+      "p95Ms": 592,
+      "maxMs": 1211,
+      "pass": true
+    }
+  },
+  "reported": {
+    "accepted": 30,
+    "rejected": 0,
+    "unavailable": 0,
+    "acceptanceRate": 1,
+    "acceptanceWilson95": [
+      0.886,
+      1
+    ],
+    "rejectionReasons": {},
+    "medianLatencyMs": 348
+  },
+  "runs": [
+    {
+      "profile": {
+        "make": "Ford",
+        "model": "Transit-250 Base",
+        "year": 2020,
+        "mileage": 53765,
+        "region": "US-national",
+        "askingPrice": 33520
+      },
+      "intended": "Below listing range",
+      "requestId": "CF-00066",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $33,520, which is below the middle half of 51 comparable historical asking prices, running from $39,400 to $44,700.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 1211,
+      "endToEndMs": 1219,
+      "result": {
+        "range": {
+          "low": 39400,
+          "high": 44700,
+          "median": 41900
+        },
+        "total": 51,
+        "classification": "Below listing range"
+      },
+      "control": {
+        "range": {
+          "low": 39400,
+          "high": 44700,
+          "median": 41900
+        },
+        "total": 51,
+        "classification": "Below listing range"
+      },
+      "raw": "The buyer's asking price is $33,520, which is below the middle half of 51 comparable historical asking prices, running from $39,400 to $44,700."
+    },
+    {
+      "profile": {
+        "make": "Volkswagen",
+        "model": "Tiguan 2.0T SE",
+        "year": 2021,
+        "mileage": 63290,
+        "region": "US-national",
+        "askingPrice": 19198
+      },
+      "intended": "Below listing range",
+      "requestId": "CF-00068",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $19,198, which is below the middle half of 33 comparable historical asking prices, which range from $23,450 to $26,000.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 346,
+      "endToEndMs": 355,
+      "result": {
+        "range": {
+          "low": 23450,
+          "high": 26000,
+          "median": 23998
+        },
+        "total": 33,
+        "classification": "Below listing range"
+      },
+      "control": {
+        "range": {
+          "low": 23450,
+          "high": 26000,
+          "median": 23998
+        },
+        "total": 33,
+        "classification": "Below listing range"
+      },
+      "raw": "The buyer's asking price is $19,198, which is below the middle half of 33 comparable historical asking prices, which range from $23,450 to $26,000."
+    },
+    {
+      "profile": {
+        "make": "Ford",
+        "model": "EcoSport SE",
+        "year": 2020,
+        "mileage": 58554,
+        "region": "US-national",
+        "askingPrice": 14700
+      },
+      "intended": "Below listing range",
+      "requestId": "CF-00070",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $14,700, which is below the middle half of 40 comparable historical asking prices, running from $17,500 to $19,800.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 342,
+      "endToEndMs": 349,
+      "result": {
+        "range": {
+          "low": 17500,
+          "high": 19800,
+          "median": 18375
+        },
+        "total": 40,
+        "classification": "Below listing range"
+      },
+      "control": {
+        "range": {
+          "low": 17500,
+          "high": 19800,
+          "median": 18375
+        },
+        "total": 40,
+        "classification": "Below listing range"
+      },
+      "raw": "The buyer's asking price is $14,700, which is below the middle half of 40 comparable historical asking prices, running from $17,500 to $19,800."
+    },
+    {
+      "profile": {
+        "make": "Toyota",
+        "model": "Highlander XLE",
+        "year": 2019,
+        "mileage": 65294,
+        "region": "US-national",
+        "askingPrice": 28312
+      },
+      "intended": "Below listing range",
+      "requestId": "CF-00072",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $28,312, which is below the middle half of 39 comparable historical asking prices, which range from $33,050 to $36,850.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 347,
+      "endToEndMs": 356,
+      "result": {
+        "range": {
+          "low": 33050,
+          "high": 36850,
+          "median": 35390
+        },
+        "total": 39,
+        "classification": "Below listing range"
+      },
+      "control": {
+        "range": {
+          "low": 33050,
+          "high": 36850,
+          "median": 35390
+        },
+        "total": 39,
+        "classification": "Below listing range"
+      },
+      "raw": "The buyer's asking price is $28,312, which is below the middle half of 39 comparable historical asking prices, which range from $33,050 to $36,850."
+    },
+    {
+      "profile": {
+        "make": "Cadillac",
+        "model": "XT5 Luxury",
+        "year": 2019,
+        "mileage": 23683,
+        "region": "US-national",
+        "askingPrice": 25520
+      },
+      "intended": "Below listing range",
+      "requestId": "CF-00074",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $25,520, which is below the middle half of 63 comparable historical asking prices, running from $29,750 to $34,200.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 341,
+      "endToEndMs": 348,
+      "result": {
+        "range": {
+          "low": 29750,
+          "high": 34200,
+          "median": 31900
+        },
+        "total": 63,
+        "classification": "Below listing range"
+      },
+      "control": {
+        "range": {
+          "low": 29750,
+          "high": 34200,
+          "median": 31900
+        },
+        "total": 63,
+        "classification": "Below listing range"
+      },
+      "raw": "The buyer's asking price is $25,520, which is below the middle half of 63 comparable historical asking prices, running from $29,750 to $34,200."
+    },
+    {
+      "profile": {
+        "make": "Honda",
+        "model": "Pilot EX-L",
+        "year": 2020,
+        "mileage": 37659,
+        "region": "US-national",
+        "askingPrice": 26706
+      },
+      "intended": "Below listing range",
+      "requestId": "CF-00076",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $26,706, which is below the middle half of 45 comparable historical asking prices, which range from $31,450 to $35,400.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 346,
+      "endToEndMs": 352,
+      "result": {
+        "range": {
+          "low": 31450,
+          "high": 35400,
+          "median": 33383
+        },
+        "total": 45,
+        "classification": "Below listing range"
+      },
+      "control": {
+        "range": {
+          "low": 31450,
+          "high": 35400,
+          "median": 33383
+        },
+        "total": 45,
+        "classification": "Below listing range"
+      },
+      "raw": "The buyer's asking price is $26,706, which is below the middle half of 45 comparable historical asking prices, which range from $31,450 to $35,400."
+    },
+    {
+      "profile": {
+        "make": "Cadillac",
+        "model": "XT6 Sport AWD",
+        "year": 2021,
+        "mileage": 14348,
+        "region": "US-national",
+        "askingPrice": 37598
+      },
+      "intended": "Below listing range",
+      "requestId": "CF-00078",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $37,598, which is below the middle half of 71 comparable historical asking prices, running from $45,350 to $50,950.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 340,
+      "endToEndMs": 346,
+      "result": {
+        "range": {
+          "low": 45350,
+          "high": 50950,
+          "median": 46998
+        },
+        "total": 71,
+        "classification": "Below listing range"
+      },
+      "control": {
+        "range": {
+          "low": 45350,
+          "high": 50950,
+          "median": 46998
+        },
+        "total": 71,
+        "classification": "Below listing range"
+      },
+      "raw": "The buyer's asking price is $37,598, which is below the middle half of 71 comparable historical asking prices, running from $45,350 to $50,950."
+    },
+    {
+      "profile": {
+        "make": "Toyota",
+        "model": "Sienna LE",
+        "year": 2021,
+        "mileage": 44624,
+        "region": "US-national",
+        "askingPrice": 30870
+      },
+      "intended": "Below listing range",
+      "requestId": "CF-00080",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $30,870, which is below the middle half of 37 comparable historical asking prices, which range from $34,900 to $40,900.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 344,
+      "endToEndMs": 349,
+      "result": {
+        "range": {
+          "low": 34900,
+          "high": 40900,
+          "median": 38588
+        },
+        "total": 37,
+        "classification": "Below listing range"
+      },
+      "control": {
+        "range": {
+          "low": 34900,
+          "high": 40900,
+          "median": 38588
+        },
+        "total": 37,
+        "classification": "Below listing range"
+      },
+      "raw": "The buyer's asking price is $30,870, which is below the middle half of 37 comparable historical asking prices, which range from $34,900 to $40,900."
+    },
+    {
+      "profile": {
+        "make": "Toyota",
+        "model": "Tundra SR5",
+        "year": 2019,
+        "mileage": 41752,
+        "region": "US-national",
+        "askingPrice": 35919
+      },
+      "intended": "Below listing range",
+      "requestId": "CF-00082",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $35,919, which is below the middle half of 35 comparable historical asking prices, which range from $41,300 to $47,000.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 369,
+      "endToEndMs": 375,
+      "result": {
+        "range": {
+          "low": 41300,
+          "high": 47000,
+          "median": 44899
+        },
+        "total": 35,
+        "classification": "Below listing range"
+      },
+      "control": {
+        "range": {
+          "low": 41300,
+          "high": 47000,
+          "median": 44899
+        },
+        "total": 35,
+        "classification": "Below listing range"
+      },
+      "raw": "The buyer's asking price is $35,919, which is below the middle half of 35 comparable historical asking prices, which range from $41,300 to $47,000."
+    },
+    {
+      "profile": {
+        "make": "Cadillac",
+        "model": "XT5 Premium Luxury",
+        "year": 2021,
+        "mileage": 44710,
+        "region": "US-national",
+        "askingPrice": 27988
+      },
+      "intended": "Below listing range",
+      "requestId": "CF-00084",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $27,988, which is below the middle half of 53 comparable historical asking prices, which range from $32,600 to $37,000.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 348,
+      "endToEndMs": 355,
+      "result": {
+        "range": {
+          "low": 32600,
+          "high": 37000,
+          "median": 34985
+        },
+        "total": 53,
+        "classification": "Below listing range"
+      },
+      "control": {
+        "range": {
+          "low": 32600,
+          "high": 37000,
+          "median": 34985
+        },
+        "total": 53,
+        "classification": "Below listing range"
+      },
+      "raw": "The buyer's asking price is $27,988, which is below the middle half of 53 comparable historical asking prices, which range from $32,600 to $37,000."
+    },
+    {
+      "profile": {
+        "make": "Chevrolet",
+        "model": "Silverado 1500 LT",
+        "year": 2017,
+        "mileage": 91080,
+        "region": "US-national",
+        "askingPrice": 30499
+      },
+      "intended": "Within listing range",
+      "requestId": "CF-00086",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $30,499, which is within the middle half of 27 comparable historical asking prices, running from $28,150 to $32,000.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 353,
+      "endToEndMs": 361,
+      "result": {
+        "range": {
+          "low": 28150,
+          "high": 32000,
+          "median": 30499
+        },
+        "total": 27,
+        "classification": "Within listing range"
+      },
+      "control": {
+        "range": {
+          "low": 28150,
+          "high": 32000,
+          "median": 30499
+        },
+        "total": 27,
+        "classification": "Within listing range"
+      },
+      "raw": "The buyer's asking price is $30,499, which is within the middle half of 27 comparable historical asking prices, running from $28,150 to $32,000."
+    },
+    {
+      "profile": {
+        "make": "Audi",
+        "model": "Q5 2.0T Premium Plus",
+        "year": 2016,
+        "mileage": 83641,
+        "region": "US-national",
+        "askingPrice": 20343
+      },
+      "intended": "Within listing range",
+      "requestId": "CF-00088",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $20,343, which is within the middle half of 38 comparable historical asking prices, running from $17,000 to $24,350.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 341,
+      "endToEndMs": 345,
+      "result": {
+        "range": {
+          "low": 17000,
+          "high": 24350,
+          "median": 20342.5
+        },
+        "total": 38,
+        "classification": "Within listing range"
+      },
+      "control": {
+        "range": {
+          "low": 17000,
+          "high": 24350,
+          "median": 20342.5
+        },
+        "total": 38,
+        "classification": "Within listing range"
+      },
+      "raw": "The buyer's asking price is $20,343, which is within the middle half of 38 comparable historical asking prices, running from $17,000 to $24,350."
+    },
+    {
+      "profile": {
+        "make": "Subaru",
+        "model": "Ascent Touring 7-Passenger",
+        "year": 2021,
+        "mileage": 14242,
+        "region": "US-national",
+        "askingPrice": 40705
+      },
+      "intended": "Within listing range",
+      "requestId": "CF-00090",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $40,705, which is within the middle half of 65 comparable historical asking prices, running from $37,800 to $42,950.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 342,
+      "endToEndMs": 348,
+      "result": {
+        "range": {
+          "low": 37800,
+          "high": 42950,
+          "median": 40705
+        },
+        "total": 65,
+        "classification": "Within listing range"
+      },
+      "control": {
+        "range": {
+          "low": 37800,
+          "high": 42950,
+          "median": 40705
+        },
+        "total": 65,
+        "classification": "Within listing range"
+      },
+      "raw": "The buyer's asking price is $40,705, which is within the middle half of 65 comparable historical asking prices, running from $37,800 to $42,950."
+    },
+    {
+      "profile": {
+        "make": "BMW",
+        "model": "328 i",
+        "year": 2012,
+        "mileage": 102001,
+        "region": "US-national",
+        "askingPrice": 13500
+      },
+      "intended": "Within listing range",
+      "requestId": "CF-00092",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $13,500, which is within the middle half of 33 comparable historical asking prices, running from $12,000 to $14,500.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 339,
+      "endToEndMs": 346,
+      "result": {
+        "range": {
+          "low": 12000,
+          "high": 14500,
+          "median": 13500
+        },
+        "total": 33,
+        "classification": "Within listing range"
+      },
+      "control": {
+        "range": {
+          "low": 12000,
+          "high": 14500,
+          "median": 13500
+        },
+        "total": 33,
+        "classification": "Within listing range"
+      },
+      "raw": "The buyer's asking price is $13,500, which is within the middle half of 33 comparable historical asking prices, running from $12,000 to $14,500."
+    },
+    {
+      "profile": {
+        "make": "Mercedes-Benz",
+        "model": "GLE 350 Base 4MATIC",
+        "year": 2018,
+        "mileage": 47247,
+        "region": "US-national",
+        "askingPrice": 45998
+      },
+      "intended": "Within listing range",
+      "requestId": "CF-00094",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $45,998, which is within the middle half of 39 comparable historical asking prices, running from $36,500 to $51,000.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 448,
+      "endToEndMs": 467,
+      "result": {
+        "range": {
+          "low": 36500,
+          "high": 51000,
+          "median": 45998
+        },
+        "total": 39,
+        "classification": "Within listing range"
+      },
+      "control": {
+        "range": {
+          "low": 36500,
+          "high": 51000,
+          "median": 45998
+        },
+        "total": 39,
+        "classification": "Within listing range"
+      },
+      "raw": "The buyer's asking price is $45,998, which is within the middle half of 39 comparable historical asking prices, running from $36,500 to $51,000."
+    },
+    {
+      "profile": {
+        "make": "Mazda",
+        "model": "CX-30 Select",
+        "year": 2020,
+        "mileage": 75977,
+        "region": "US-national",
+        "askingPrice": 21664
+      },
+      "intended": "Within listing range",
+      "requestId": "CF-00096",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $21,664, which is within the middle half of 18 comparable historical asking prices, running from $20,150 to $22,400.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 592,
+      "endToEndMs": 648,
+      "result": {
+        "range": {
+          "low": 20150,
+          "high": 22400,
+          "median": 21663.5
+        },
+        "total": 18,
+        "classification": "Within listing range"
+      },
+      "control": {
+        "range": {
+          "low": 20150,
+          "high": 22400,
+          "median": 21663.5
+        },
+        "total": 18,
+        "classification": "Within listing range"
+      },
+      "raw": "The buyer's asking price is $21,664, which is within the middle half of 18 comparable historical asking prices, running from $20,150 to $22,400."
+    },
+    {
+      "profile": {
+        "make": "GMC",
+        "model": "Acadia Denali",
+        "year": 2020,
+        "mileage": 40988,
+        "region": "US-national",
+        "askingPrice": 37990
+      },
+      "intended": "Within listing range",
+      "requestId": "CF-00098",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $37,990, which is within the middle half of 42 comparable historical asking prices, running from $33,850 to $40,150.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 530,
+      "endToEndMs": 539,
+      "result": {
+        "range": {
+          "low": 33850,
+          "high": 40150,
+          "median": 37990
+        },
+        "total": 42,
+        "classification": "Within listing range"
+      },
+      "control": {
+        "range": {
+          "low": 33850,
+          "high": 40150,
+          "median": 37990
+        },
+        "total": 42,
+        "classification": "Within listing range"
+      },
+      "raw": "The buyer's asking price is $37,990, which is within the middle half of 42 comparable historical asking prices, running from $33,850 to $40,150."
+    },
+    {
+      "profile": {
+        "make": "RAM",
+        "model": "1500 Laramie",
+        "year": 2021,
+        "mileage": 36562,
+        "region": "US-national",
+        "askingPrice": 48591
+      },
+      "intended": "Within listing range",
+      "requestId": "CF-00100",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $48,591, which is within the middle half of 53 comparable historical asking prices, running from $45,000 to $50,900.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 409,
+      "endToEndMs": 418,
+      "result": {
+        "range": {
+          "low": 45000,
+          "high": 50900,
+          "median": 48591
+        },
+        "total": 53,
+        "classification": "Within listing range"
+      },
+      "control": {
+        "range": {
+          "low": 45000,
+          "high": 50900,
+          "median": 48591
+        },
+        "total": 53,
+        "classification": "Within listing range"
+      },
+      "raw": "The buyer's asking price is $48,591, which is within the middle half of 53 comparable historical asking prices, running from $45,000 to $50,900."
+    },
+    {
+      "profile": {
+        "make": "Mercedes-Benz",
+        "model": "GLC 300 Base",
+        "year": 2022,
+        "mileage": 6433,
+        "region": "US-national",
+        "askingPrice": 43388
+      },
+      "intended": "Within listing range",
+      "requestId": "CF-00102",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $43,388, which is within the middle half of 52 comparable historical asking prices, running from $40,450 to $47,000.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 418,
+      "endToEndMs": 430,
+      "result": {
+        "range": {
+          "low": 40450,
+          "high": 47000,
+          "median": 43388
+        },
+        "total": 52,
+        "classification": "Within listing range"
+      },
+      "control": {
+        "range": {
+          "low": 40450,
+          "high": 47000,
+          "median": 43388
+        },
+        "total": 52,
+        "classification": "Within listing range"
+      },
+      "raw": "The buyer's asking price is $43,388, which is within the middle half of 52 comparable historical asking prices, running from $40,450 to $47,000."
+    },
+    {
+      "profile": {
+        "make": "Volkswagen",
+        "model": "Passat 2.0T SE",
+        "year": 2020,
+        "mileage": 13875,
+        "region": "US-national",
+        "askingPrice": 24697
+      },
+      "intended": "Within listing range",
+      "requestId": "CF-00104",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $24,697, which is within the middle half of 40 comparable historical asking prices, running from $22,650 to $26,000.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 358,
+      "endToEndMs": 368,
+      "result": {
+        "range": {
+          "low": 22650,
+          "high": 26000,
+          "median": 24696.5
+        },
+        "total": 40,
+        "classification": "Within listing range"
+      },
+      "control": {
+        "range": {
+          "low": 22650,
+          "high": 26000,
+          "median": 24696.5
+        },
+        "total": 40,
+        "classification": "Within listing range"
+      },
+      "raw": "The buyer's asking price is $24,697, which is within the middle half of 40 comparable historical asking prices, running from $22,650 to $26,000."
+    },
+    {
+      "profile": {
+        "make": "Chevrolet",
+        "model": "Trax LS",
+        "year": 2020,
+        "mileage": 22695,
+        "region": "US-national",
+        "askingPrice": 24716
+      },
+      "intended": "Above listing range",
+      "requestId": "CF-00106",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $24,716, which is above the middle half of 59 comparable historical asking prices, which range from $18,350 to $20,700.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 364,
+      "endToEndMs": 378,
+      "result": {
+        "range": {
+          "low": 18350,
+          "high": 20700,
+          "median": 19773
+        },
+        "total": 59,
+        "classification": "Above listing range"
+      },
+      "control": {
+        "range": {
+          "low": 18350,
+          "high": 20700,
+          "median": 19773
+        },
+        "total": 59,
+        "classification": "Above listing range"
+      },
+      "raw": "The buyer's asking price is $24,716, which is above the middle half of 59 comparable historical asking prices, which range from $18,350 to $20,700."
+    },
+    {
+      "profile": {
+        "make": "Volkswagen",
+        "model": "Atlas 3.6L SE w/Technology",
+        "year": 2023,
+        "mileage": 7678,
+        "region": "US-national",
+        "askingPrice": 49988
+      },
+      "intended": "Above listing range",
+      "requestId": "CF-00108",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $49,988, which is above the middle half of 35 comparable historical asking prices, which range from $38,200 to $42,250.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 363,
+      "endToEndMs": 375,
+      "result": {
+        "range": {
+          "low": 38200,
+          "high": 42250,
+          "median": 39990
+        },
+        "total": 35,
+        "classification": "Above listing range"
+      },
+      "control": {
+        "range": {
+          "low": 38200,
+          "high": 42250,
+          "median": 39990
+        },
+        "total": 35,
+        "classification": "Above listing range"
+      },
+      "raw": "The buyer's asking price is $49,988, which is above the middle half of 35 comparable historical asking prices, which range from $38,200 to $42,250."
+    },
+    {
+      "profile": {
+        "make": "Mazda",
+        "model": "Mazda3 i Sport",
+        "year": 2013,
+        "mileage": 103089,
+        "region": "US-national",
+        "askingPrice": 14996
+      },
+      "intended": "Above listing range",
+      "requestId": "CF-00110",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $14,996, which is above the middle half of 34 comparable historical asking prices, which range from $10,100 to $13,900.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 396,
+      "endToEndMs": 408,
+      "result": {
+        "range": {
+          "low": 10100,
+          "high": 13900,
+          "median": 11996.5
+        },
+        "total": 34,
+        "classification": "Above listing range"
+      },
+      "control": {
+        "range": {
+          "low": 10100,
+          "high": 13900,
+          "median": 11996.5
+        },
+        "total": 34,
+        "classification": "Above listing range"
+      },
+      "raw": "The buyer's asking price is $14,996, which is above the middle half of 34 comparable historical asking prices, which range from $10,100 to $13,900."
+    },
+    {
+      "profile": {
+        "make": "Hyundai",
+        "model": "Santa Fe Sport 2.4L",
+        "year": 2017,
+        "mileage": 103663,
+        "region": "US-national",
+        "askingPrice": 19998
+      },
+      "intended": "Above listing range",
+      "requestId": "CF-00112",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $19,998, which is above the middle half of 42 comparable historical asking prices, which range from $15,000 to $17,100.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 357,
+      "endToEndMs": 368,
+      "result": {
+        "range": {
+          "low": 15000,
+          "high": 17100,
+          "median": 15998.5
+        },
+        "total": 42,
+        "classification": "Above listing range"
+      },
+      "control": {
+        "range": {
+          "low": 15000,
+          "high": 17100,
+          "median": 15998.5
+        },
+        "total": 42,
+        "classification": "Above listing range"
+      },
+      "raw": "The buyer's asking price is $19,998, which is above the middle half of 42 comparable historical asking prices, which range from $15,000 to $17,100."
+    },
+    {
+      "profile": {
+        "make": "Subaru",
+        "model": "Forester 2.5i Premium",
+        "year": 2018,
+        "mileage": 82402,
+        "region": "US-national",
+        "askingPrice": 24901
+      },
+      "intended": "Above listing range",
+      "requestId": "CF-00114",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $24,901, which is above the middle half of 27 comparable historical asking prices, which range from $18,850 to $22,500.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 345,
+      "endToEndMs": 355,
+      "result": {
+        "range": {
+          "low": 18850,
+          "high": 22500,
+          "median": 19921
+        },
+        "total": 27,
+        "classification": "Above listing range"
+      },
+      "control": {
+        "range": {
+          "low": 18850,
+          "high": 22500,
+          "median": 19921
+        },
+        "total": 27,
+        "classification": "Above listing range"
+      },
+      "raw": "The buyer's asking price is $24,901, which is above the middle half of 27 comparable historical asking prices, which range from $18,850 to $22,500."
+    },
+    {
+      "profile": {
+        "make": "Mercedes-Benz",
+        "model": "C-Class C 300",
+        "year": 2021,
+        "mileage": 21236,
+        "region": "US-national",
+        "askingPrice": 45485
+      },
+      "intended": "Above listing range",
+      "requestId": "CF-00116",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $45,485, which is above the middle half of 41 comparable historical asking prices, which range from $33,750 to $41,700.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 348,
+      "endToEndMs": 356,
+      "result": {
+        "range": {
+          "low": 33750,
+          "high": 41700,
+          "median": 36388
+        },
+        "total": 41,
+        "classification": "Above listing range"
+      },
+      "control": {
+        "range": {
+          "low": 33750,
+          "high": 41700,
+          "median": 36388
+        },
+        "total": 41,
+        "classification": "Above listing range"
+      },
+      "raw": "The buyer's asking price is $45,485, which is above the middle half of 41 comparable historical asking prices, which range from $33,750 to $41,700."
+    },
+    {
+      "profile": {
+        "make": "Cadillac",
+        "model": "Escalade ESV Premium Luxury",
+        "year": 2023,
+        "mileage": 8077,
+        "region": "US-national",
+        "askingPrice": 124679
+      },
+      "intended": "Above listing range",
+      "requestId": "CF-00118",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $124,679, which is above the middle half of 28 comparable historical asking prices, which range from $94,100 to $105,250.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 358,
+      "endToEndMs": 367,
+      "result": {
+        "range": {
+          "low": 94100,
+          "high": 105250,
+          "median": 99743.5
+        },
+        "total": 28,
+        "classification": "Above listing range"
+      },
+      "control": {
+        "range": {
+          "low": 94100,
+          "high": 105250,
+          "median": 99743.5
+        },
+        "total": 28,
+        "classification": "Above listing range"
+      },
+      "raw": "The buyer's asking price is $124,679, which is above the middle half of 28 comparable historical asking prices, which range from $94,100 to $105,250."
+    },
+    {
+      "profile": {
+        "make": "Chevrolet",
+        "model": "Trax LT",
+        "year": 2018,
+        "mileage": 71602,
+        "region": "US-national",
+        "askingPrice": 22184
+      },
+      "intended": "Above listing range",
+      "requestId": "CF-00120",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $22,184, which is above the middle half of 14 comparable historical asking prices, which range from $14,850 to $18,000.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 345,
+      "endToEndMs": 353,
+      "result": {
+        "range": {
+          "low": 14850,
+          "high": 18000,
+          "median": 17747.5
+        },
+        "total": 14,
+        "classification": "Above listing range"
+      },
+      "control": {
+        "range": {
+          "low": 14850,
+          "high": 18000,
+          "median": 17747.5
+        },
+        "total": 14,
+        "classification": "Above listing range"
+      },
+      "raw": "The buyer's asking price is $22,184, which is above the middle half of 14 comparable historical asking prices, which range from $14,850 to $18,000."
+    },
+    {
+      "profile": {
+        "make": "Mercedes-Benz",
+        "model": "E-Class E 350 4MATIC",
+        "year": 2013,
+        "mileage": 79795,
+        "region": "US-national",
+        "askingPrice": 20996
+      },
+      "intended": "Above listing range",
+      "requestId": "CF-00122",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $20,996, which is above the middle half of 20 comparable historical asking prices, which range from $14,800 to $20,850.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 347,
+      "endToEndMs": 357,
+      "result": {
+        "range": {
+          "low": 14800,
+          "high": 20850,
+          "median": 16797
+        },
+        "total": 20,
+        "classification": "Above listing range"
+      },
+      "control": {
+        "range": {
+          "low": 14800,
+          "high": 20850,
+          "median": 16797
+        },
+        "total": 20,
+        "classification": "Above listing range"
+      },
+      "raw": "The buyer's asking price is $20,996, which is above the middle half of 20 comparable historical asking prices, which range from $14,800 to $20,850."
+    },
+    {
+      "profile": {
+        "make": "Buick",
+        "model": "Encore GX Essence",
+        "year": 2021,
+        "mileage": 23235,
+        "region": "US-national",
+        "askingPrice": 34374
+      },
+      "intended": "Above listing range",
+      "requestId": "CF-00124",
+      "modelStatus": "accepted",
+      "explanationSource": "model-checked",
+      "shown": "The buyer's asking price is $34,374, which is above the middle half of 80 comparable historical asking prices, running from $25,050 to $29,900.",
+      "reasons": [],
+      "modelReason": null,
+      "modelLatencyMs": 336,
+      "endToEndMs": 346,
+      "result": {
+        "range": {
+          "low": 25050,
+          "high": 29900,
+          "median": 27499.5
+        },
+        "total": 80,
+        "classification": "Above listing range"
+      },
+      "control": {
+        "range": {
+          "low": 25050,
+          "high": 29900,
+          "median": 27499.5
+        },
+        "total": 80,
+        "classification": "Above listing range"
+      },
+      "raw": "The buyer's asking price is $34,374, which is above the middle half of 80 comparable historical asking prices, running from $25,050 to $29,900."
+    }
+  ]
+}

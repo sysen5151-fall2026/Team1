@@ -1,0 +1,64 @@
+{
+  "recordedAt": "2026-12-07T05:32:05+00:00",
+  "command": "python3 scripts/browser_ch13.py",
+  "browser": "Chrome 158.0.8127.88 (headless, Playwright)",
+  "node": "v22.23.5",
+  "model": "tests/fixtures/fake-ollama.cjs test double (real-model run recorded separately)",
+  "results": [
+    {
+      "case": "model-accepted",
+      "expectedModelStatus": "accepted",
+      "observedModelStatus": "accepted",
+      "rangeShown": true,
+      "requestIdShown": true,
+      "wrongTextVisible": false,
+      "textExcerpt": "MIDDLE HALF OF COMPARABLE ASKING PRICES\n$22,950 to $27,000\n\nMedian $25,103 from 44 matching listings. Your asking price is within listing range.\n\nEXPLANATION WRITTEN BY THE LANGUAGE MODEL AND CHECKED AGAINST THE EVIDENCE\n\nYour asking price of $25,995 is within the middle half of 44 comparable historical asking prices, $22,950 to $27,000; these are asking prices, not sale prices.\n\nThese figures are",
+      "screenshot": "ch13-browser-model-accepted.png",
+      "passed": true
+    },
+    {
+      "case": "model-wrong-output",
+      "expectedModelStatus": "rejected",
+      "observedModelStatus": "rejected",
+      "rangeShown": true,
+      "requestIdShown": true,
+      "wrongTextVisible": false,
+      "textExcerpt": "MIDDLE HALF OF COMPARABLE ASKING PRICES\n$22,950 to $27,000\n\nMedian $25,103 from 44 matching listings. Your asking price is within listing range.\n\nEXPLANATION GENERATED FROM THE EVIDENCE (MODEL OUTPUT NOT USED: REJECTED)\n\nBased on 44 historical asking-price listings, the middle half fall between $22,950 and $27,000 (median $25,103). Your asking price of $25,995 is within listing range. These are as",
+      "screenshot": "ch13-browser-model-wrong-output.png",
+      "passed": true
+    },
+    {
+      "case": "model-unavailable",
+      "expectedModelStatus": "unavailable",
+      "observedModelStatus": "unavailable",
+      "rangeShown": true,
+      "requestIdShown": true,
+      "wrongTextVisible": false,
+      "textExcerpt": "MIDDLE HALF OF COMPARABLE ASKING PRICES\n$22,950 to $27,000\n\nMedian $25,103 from 44 matching listings. Your asking price is within listing range.\n\nEXPLANATION GENERATED FROM THE EVIDENCE (MODEL OUTPUT NOT USED: UNAVAILABLE)\n\nBased on 44 historical asking-price listings, the middle half fall between $22,950 and $27,000 (median $25,103). Your asking price of $25,995 is within listing range. These are",
+      "screenshot": "ch13-browser-model-unavailable.png",
+      "passed": true
+    },
+    {
+      "case": "empty-profile",
+      "expectedModelStatus": "skipped",
+      "observedModelStatus": "skipped",
+      "rangeShown": false,
+      "requestIdShown": true,
+      "wrongTextVisible": false,
+      "textExcerpt": "NOTICE\n\nPlease provide: Model year, Manufacturer, Model, Mileage, Asking price.\n\nRequest ID\nCF-00001\nStatus\nguidance\nListings collected\nApril 2023\nRetrieval route\ndirect\nModel status\nskipped",
+      "screenshot": "ch13-browser-empty-profile.png",
+      "passed": true
+    },
+    {
+      "case": "out-of-scope-camry",
+      "expectedModelStatus": "skipped",
+      "observedModelStatus": "skipped",
+      "rangeShown": false,
+      "requestIdShown": true,
+      "wrongTextVisible": false,
+      "textExcerpt": "NOTICE\n\nThis profile is outside the active snapshot scope. Select a covered model/year and U.S. national sample. Regional and non-U.S. pricing are not supported.\n\nRequest ID\nCF-00001\nStatus\nout-of-scope\nListings collected\nApril 2023\nRetrieval route\ndirect\nModel status\nskipped",
+      "screenshot": "ch13-browser-out-of-scope-camry.png",
+      "passed": true
+    }
+  ]
+}

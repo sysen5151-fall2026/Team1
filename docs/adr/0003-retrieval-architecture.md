@@ -1,10 +1,8 @@
 # ADR 0003 Retrieval architecture selection
 
-**Status** The design decision is proposed. The team still needs to approve its final choice. [PR 7](https://github.com/sysen5151-fall2026/Team1/pull/7) merged both tested implementations and their evidence into `main`. The merge commit is [d29c8f9](https://github.com/sysen5151-fall2026/Team1/commit/d29c8f9e15fafa3ef863d3c91342cc404761c932). The work starts from [Team1 main at e4e54e3](https://github.com/sysen5151-fall2026/Team1/commit/e4e54e34dc915f33dcec8ef45361e8af7a1b2490).
+**Study decision, November 22, 2026.** The system analysis selects A, direct filtering, for its 12-month planning scenario. A is already the app default. The report records the design choice and the assumptions used to make it. It leaves confirmation of the engineering judgments and sponsor budget open. [Hongyu Pan's report, §1.3.2 and Table 6](https://github.com/sysen5151-fall2026/Team1/commit/668a51a022c00c313edf8b78f7dc6d932f98b83c)
 
-## Decision scope
-
-The team needs to choose how P2 finds comparable listings. Both designs use the same snapshot, matching rules, sort order, evidence checks, disclosures, and price calculations.
+## Alternatives
 
 The saved model contains a [baseline P2 diagram](https://cloud.innoslate.com/cornell/p/634/diagrams/asset/281104) and an [Alternative B diagram](https://cloud.innoslate.com/cornell/p/634/diagrams/asset/318619).
 
@@ -13,7 +11,24 @@ The saved model contains a [baseline P2 diagram](https://cloud.innoslate.com/cor
 | A Direct scan | The app scans the active snapshot for each request. A is the current default. The team needs to check the rules and record origin when the matching rules or data release changes. |
 | B Index lookup | The app builds make/model groups in memory at startup, after an accepted release, and after a reset. The lookup finds one group and uses the shared filters and sort. The code uses a direct scan if the index belongs to another snapshot. The team needs to check builds, release changes, steady-state time, and the old-index failure path. |
 
-## Measures
+## Decision and assumptions
+
+Both designs must pass all eight agreed output cases and fit the $900 scenario budget before scoring. The analysis gives retrieval time 30% of the score and prospective cost 70%. Time value falls linearly from 1 at 0 ms to 0 at 1 ms. Cost value falls linearly from 1 at $0 to 0 at $1,000. Values are clipped to [0, 1].
+
+| Report input or result | A, direct scan | B, index lookup |
+| --- | ---: | ---: |
+| Correctness gate | 8/8 | 8/8 |
+| Future verification and upkeep | 4 + 6 hours | 8 + 12 hours |
+| Estimated 12-month cost at $30/hour | $300 | $600 |
+| Margin to $900 scenario budget | $600 | $300 |
+| Historical median ranked retrieval | 0.46435 ms | 0.00280 ms |
+| Weighted value in the report | 0.65070 | 0.57916 |
+
+The study assumes no additional hosting or storage charges and excludes development already completed. The chosen hours, rate, budget, value limits, and weights are planning inputs. The report records neither a sponsor allocation nor a team vote on these inputs.
+
+B retrieves records faster. At base costs, B overtakes A above a 39.39% time weight. When both costs move down or up by 20%, the break-even time weight moves to 34.21% or 43.82%, respectively. The team can revisit the choice if its priorities or expected costs change. [Report Tables 5A, 5B and 6](https://github.com/sysen5151-fall2026/Team1/commit/668a51a022c00c313edf8b78f7dc6d932f98b83c)
+
+## Historical retrieval measurements
 
 The test ran on Windows x64 with Node.js 24.22.3 and an Intel Core i5-13600K. Both designs used the same 19,200-row snapshot. Both passed all eight output cases. The runner checked complete ordered IDs, shown records, counts, price ranges, and status against independent expected results.
 
@@ -26,24 +41,22 @@ The runner used 20 warm-up calls for each design and each case. It then used 100
 | Median index build, ms | The design has no index build. | 2.73970 | The runner measures each build on its own. |
 | P95 index build, ms | The design has no index build. | 3.32060 | The value uses the same 40 build samples. |
 
-The measured median difference is 0.46155 ms per retrieval. The simple time crossover is 2.73970 divided by 0.46155, or about 5.94 requests per build. This calculation assumes the same test conditions and compares build plus retrieval time. It leaves loading, input checks, price calculations, screen display, and memory outside its scope. The team still needs development and upkeep cost over the agreed period.
+At the historical medians, 2.73970 ms to build the index divided by 0.46155 ms saved per retrieval gives about six queries per build. The calculation covers index construction and ranked retrieval. The historical [summary](../evidence/retrieval-summary.json), [eight expected outputs](../evidence/retrieval-correctness.json), [retrieval samples](../evidence/retrieval-timings.csv), and [index-build samples](../evidence/index-build-timings.csv) preserve the benchmark used in the report.
 
-The [runner](../../scripts/benchmark_retrieval.cjs) saves the [summary](../evidence/retrieval-summary.json), [output checks](../evidence/retrieval-correctness.json), [raw retrieval samples](../evidence/retrieval-timings.csv), and [raw build samples](../evidence/index-build-timings.csv). The summary records the tested code and data checksums.
+## R3 candidate measurements
 
-## Code and tests
+The candidate uses the same 19,200 historical records and the same eight profiles. Both routes passed 8/8 output checks. The runner collected 800 samples per route for each interval. One out-of-scope profile exits before the guard. For the seven profiles that reach it, the runner also reports 700 samples per route.
 
-The merged app uses the existing A route by default. The page option `?retrieval=indexed` enables B. The index option applies to buyer, seller, and comparison requests. The code keeps the index tied to the active snapshot and rebuilds it when the active release changes. The team still needs to approve which route its completed trade study selects.
+| Candidate interval | A median / P95 (ms) | B median / P95 (ms) |
+| --- | ---: | ---: |
+| Ranked retrieval, same interval as the report | 0.47370 / 0.56760 | 0.00280 / 0.00590 |
+| Complete buyer assessment, eight profiles | 1.26010 / 1.47280 | 0.43735 / 0.55370 |
+| Complete assessment, seven profiles that reach the guard | 1.28385 / 1.48980 | 0.44390 / 0.55670 |
 
-The uploaded implementation passed all 39 checks. The original logic script contains 22 checks. The saved Node log contains 12 PMC2 tests and 5 Lurui tests. The uploaded branch was downloaded before merge. All 17 changed files matched the tested local files, and the checks passed on that copy. The [risk register](../risks.md) names the failure inputs and control evidence. The [test log](../evidence/candidate-test-results.tap) records the passed tests.
+Applying the report's formula and costs to the new ranked-retrieval medians gives 0.64789 for A and 0.57916 for B. B overtakes A above approximately 38.92% time weight. The complete-assessment interval includes validation, retrieval, the independent R3 check when reached, and the returned result. Browser rendering and index construction are outside this interval. The report uses ranked retrieval for its time criterion. [Candidate summary](../evidence/guarded-assessment-summary.json) · [Raw samples](../evidence/guarded-assessment-timings.csv)
 
-## Team decision record
+## Implementation and review status
 
-| Item | Current team record |
-| --- | --- |
-| Design and approval date | The team will record its approved choice and date. |
-| Criteria, weights, and value limits | The team will confirm its Section 1.3 inputs. |
-| Cost and budget | The team will add the hours, rates, fees, period, and approved limit. |
-| Sensitivity and reason | The team will record whether weight or cost changes alter the choice. |
-| Implementation and merge | [PR 7](https://github.com/sysen5151-fall2026/Team1/pull/7) merged both tested paths at [d29c8f9](https://github.com/sysen5151-fall2026/Team1/commit/d29c8f9e15fafa3ef863d3c91342cc404761c932). The implementation change is [e4e4dde](https://github.com/sysen5151-fall2026/Team1/commit/e4e4dde8898b1694fb966b46107580c0f7101088). A is the existing default. The team still needs to record its approved selected setup. |
+[PR 7](https://github.com/sysen5151-fall2026/Team1/pull/7) merged both retrieval designs and their original 39 checks into `main` at [d29c8f9](https://github.com/sysen5151-fall2026/Team1/commit/d29c8f9e15fafa3ef863d3c91342cc404761c932). Buyer, seller, and comparison requests use A by default. The page option `?retrieval=indexed` enables B.
 
-If the team selects A, the decision will record B's build, release-update, storage, and test work as the cost of the other design. If the team selects B, the decision will record A's full-snapshot scan and simpler release handling. The selected default in `app/app.js` must match the approved record. The team will check these links against the saved model during review.
+The R3 changes in this review candidate build on [395b1b4](https://github.com/sysen5151-fall2026/Team1/commit/395b1b4878d5c791377c18e578ca1ad80934736f). The candidate passed 67 checks. Merge, live deployment, and any post-mitigation risk rating are separate review steps. [Risk register](../risks.md) · [Candidate test results](../evidence/r3-integration-checks.txt)

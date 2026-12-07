@@ -1,0 +1,4 @@
+accepted 200 {"low":22000,"high":26000,"median":24000} The comparison uses asking prices from historical listings.
+rejected 200 {"low":22000,"high":26000,"median":24000} This range uses historical asking prices.
+unavailable 200 {"low":22000,"high":26000,"median":24000} This range uses historical asking prices.
+skipped 200 null Please provide: Model year, Manufacturer, Model, Mileage, Region, Asking price.
