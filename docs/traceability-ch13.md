@@ -6,21 +6,21 @@ One table for the whole product: need → requirement → function and flow → 
 
 | Row | Need → stakeholder requirement | System or component requirement | Function and flow | Implementing module | Test | Divergence |
 |---|---|---|---|---|---|---|
-| T01 | N-BUY-04 → StR-BUY-04 | SRD 1.1.1 Accept second vehicle profile | F.2.1/P1 → F.2.4/P4; I3 → D04 | `app.js` compare, setProfile, example | LC12, P06 | DR-08 |
+| T01 | N-BUY-04 → StR-BUY-04 | SRD 1.1.1 Accept second vehicle profile | F.2.1/P1 → F.2.4/P4; I3 → D04 | `app.js` compare, setProfile, example | LC12, P06 | DR-09 |
 | T02 | N-BUY-02/03, N-OPS-01 | SRD 1.1.2 Accept comparable records and provenance | F.2.2/P2; I4 → D02/D06 | `core.js` baseline, coverage, retrieveComparables, assess; `app/data/cars-data.js` | LC21, P05, P11, I01 | DR-01 |
-| T03 | N-OPS-01/02 → StR-OPS-01/02 | SRD 1.1.3 Accept publication submission | F.2.6/P6; I5 | `app.js` publicationForm, syncPublicationMode, publicationExample, importSnapshot, publish; `core.js` validateRecords | LC19, P10 | DR-03, DR-08 |
+| T03 | N-OPS-01/02 → StR-OPS-01/02 | SRD 1.1.3 Accept publication submission | F.2.6/P6; I5 | `app.js` publicationForm, syncPublicationMode, publicationExample, importSnapshot, publish; `core.js` validateRecords | LC19, P10 | DR-03, DR-09 |
 | T04 | N-BUY-01 → StR-BUY-01 | SRD 1.1.4 Accept session initiation | F.2.1/P1; I1 | `app/index.html`, `app.js` showView, run; `integration/buyer.html`; `scripts/start-demo.command` | I17, B01 | — |
 | T05 | N-BUY-01 → StR-BUY-01 | SRD 1.1.5 Accept buyer profile | F.2.1/P1; I2 → D01 | `app.js` buildForm, readProfile, buildModels, updateModels, options; `buyer.html` form; `core.js` validateProfile | LC01–LC03, I12, I14, B04 | — |
-| T06 | N-SEL-01 → StR-SEL-01 | SRD 1.1.6 Accept seller profile | F.2.1/P1; seller I2 → D01 | `app.js` buildForm (seller); `core.js` validateProfile | LC14, P07 | DR-04, DR-08 |
+| T06 | N-SEL-01 → StR-SEL-01 | SRD 1.1.6 Accept seller profile | F.2.1/P1; seller I2 → D01 | `app.js` buildForm (seller); `core.js` validateProfile | LC14, P07 | DR-04, DR-09 |
 | T07 | N-BUY-02, N-OPS-01 | SRD 1.2.1 Provide comparable-record query | F.2.2.1/P2.1; D01/D05, D10 → Q1/X01 | `core.js` assess (`result.query`) | P01, P02, P03, LC11 | — |
 | T08 | N-BUY-02/03, N-OPS-03 | SRD 1.2.2 Provide buyer exception notice | F.2.2/P2 (D09) or F.2.1/P1 (D12) → F.2.5/P5 → O4 | `core.js` assess branches incl. `evidence-mismatch`; `app.js` notice, renderAssessment; `server.cjs` notice path; `buyer.html`; `scripts/measure_v08.cjs` | LC04–LC07, L01, L02, R3 mismatch cases, I13, I20, B05 | — |
 | T09 | N-BUY-02 → StR-BUY-02 | SRD 1.2.3 Provide supported buyer result | F.2.3/P3 → F.2.5/P5; D02 → D03 → O2 | `core.js` assess, quantile; `app.js` recordsTable; `buyer.html` render | LC08–LC10, P04, I01, B01 | — |
 | T10 | N-OPS-02 → StR-OPS-02 | SRD 1.2.4 Return publication decision | F.2.6/P6 → F.2.5/P5; D11 → O5 | `core.js` decidePublication; `app.js` publish, renderActive, metadataHTML | LC15–LC18, P09 | DR-03 |
 | T11 | N-BUY-01 → StR-BUY-01 | SRD 1.2.5 Identify missing buyer fields | F.2.1/P1 → F.2.5/P5; D08 → O1 | `core.js` validateProfile; `app.js` notice; `server.cjs` skipped path | LC02, I12, B04 | — |
-| T12 | N-SEL-01 → StR-SEL-01 | SRD 1.2.6 Provide seller recommendation | F.2.3/P3 → F.2.5/P5; D03 → O6 | `core.js` assess (seller); `app.js` renderAssessment | LC14, P07 | DR-08 |
-| T13 | N-BUY-04 → StR-BUY-04 | SRD 1.2.7 Provide two-vehicle comparison | F.2.4/P4 → F.2.5/P5; D04/D06 → D07 → O3 | `app.js` compare, brief, clearResults; `core.js` assess | LC12, P06 | DR-08 |
+| T12 | N-SEL-01 → StR-SEL-01 | SRD 1.2.6 Provide seller recommendation | F.2.3/P3 → F.2.5/P5; D03 → O6 | `core.js` assess (seller); `app.js` renderAssessment | LC14, P07 | DR-09 |
+| T13 | N-BUY-04 → StR-BUY-04 | SRD 1.2.7 Provide two-vehicle comparison | F.2.4/P4 → F.2.5/P5; D04/D06 → D07 → O3 | `app.js` compare, brief, clearResults; `core.js` assess | LC12, P06 | DR-09 |
 | T14 | N-BUY-03, N-SEL-02, N-OPS-01 | SRD 1.2.8 Disclose evidence and limits | F.2.3/P3 and F.2.5/P5; O2/O6 | `app.js` disclosures, conditionText, historyFlags, recordsTable; `core.js` context; `buyer.html` provenance; `app/docs.html` | LC13, P05, I01, B01 | — |
-| T15 | N-BUY-01/02/03, N-SEL-01 | SRD 1.4.1 Provide pricing decision support | F.2 (P0); buyer and seller threads | `app.js` run, assessActive; `core.js` assess; `integration/server.cjs` | LC22, P12, I01, LD, B01–B03, RM | DR-08 |
+| T15 | N-BUY-01/02/03, N-SEL-01 | SRD 1.4.1 Provide pricing decision support | F.2 (P0); buyer and seller threads | `app.js` run, assessActive; `core.js` assess; `integration/server.cjs` | LC22, P12, I01, LD, B01–B03, RM | DR-09 |
 | T16 | N-OPS-02 → StR-OPS-02 | SRD 1.4.2 Block unapproved publication | F.2.6/P6; I5 → D10/D11 | `core.js` decidePublication | LC15, LC16, LC20 | DR-03 |
 | T17 | N-BUY-01/03 → StR-BUY-01/03 | SRD 2.1.1 NFR-01 Usability; 2.1.2 NFR-02 Interpretability (draft) | F.2.1/P1, F.2.5/P5 | `app/index.html`, `app/styles.css`, `buyer.html` explanation label | No implementation test: novice-user validation is planned as Chapter 14 VR05/VR06 | — |
 | T18 | N-OPS-02 → StR-OPS-02 | SRD 2.1.3 NFR-03 Release retention (draft) | F.2.6/P6; D10 → F.2.2/P2 | `core.js` decidePublication | LC17, P09 | DR-03 |
@@ -32,8 +32,8 @@ One table for the whole product: need → requirement → function and flow → 
 | T24 | N-BUY-03, N-SEL-02, N-OPS-01/02 | CE-N01–N03 (Component 2.1.1–2.1.3) | P2 provenance and retention; P5 display; P6 gate | `core.js` context, decidePublication, match provenance | P05, LC17, I01 | — |
 | T25 | N-BUY-02/03 → StR-BUY-02/03 | R3 evidence-integrity control (risk 319876) | F.2.2 → F.2.3; D02 accepted or D09 → O4 | `core.js` guardEvidencePackage | R3-01–R3-28 | DR-02 |
 | T26 | N-BUY-03 → StR-BUY-03 | SRD 1.2.8 and 1.2.3 via INT.3: plain-language explanation | F.2.5/P5; D03 → explanation (INT-IO2) | `integration/model-adapter.cjs` (INT-A3); `integration/model.lock.json` | I06–I11, RM | DR-05 |
-| T27 | N-BUY-02/03 → StR-BUY-02/03 | SRD 1.2.8, 1.2.3; containment of model output (INT.3 exit) | F.2.5/P5; INT-IO2 Checked Explanation or Fallback | `integration/output-checker.cjs` (INT-A4) | I01–I05, I19, I21, B01, B02, RM | DR-07 |
-| T28 | N-BUY-01/02 → StR-BUY-01/02 | SRD 1.4.1, 1.2.2 via INT.4: versioned REST transport (R9, R10 stubs) | F.2.1–F.2.5 transport; INT-IO3 → INT-IO4 | `integration/server.cjs` (INT-A5); `api-v1.yaml`; `routetable.md` | I12–I18, I20, LD | DR-05, DR-08 |
+| T27 | N-BUY-02/03 → StR-BUY-02/03 | SRD 1.2.8, 1.2.3; containment of model output (INT.3 exit) | F.2.5/P5; INT-IO2 Checked Explanation or Fallback | `integration/output-checker.cjs` (INT-A4) | I01–I05, I19, I21, B01, B02, RM | DR-08 |
+| T28 | N-BUY-01/02 → StR-BUY-01/02 | SRD 1.4.1, 1.2.2 via INT.4: versioned REST transport (R9, R10 stubs) | F.2.1–F.2.5 transport; INT-IO3 → INT-IO4 | `integration/server.cjs` (INT-A5); `api-v1.yaml`; `routetable.md` | I12–I18, I20, LD | DR-05, DR-09 |
 | T29 | N-BUY-01/02/03 → StR-BUY-01/02/03 | SRD 1.1.4, 1.1.5, 1.2.3, 1.2.8 via INT.5: buyer front end | F.2.1/P1, F.2.5/P5; INT-IO4 → O2/O4 | `integration/buyer.html` | I17, B01–B05 | — |
 
 ## Module audit
