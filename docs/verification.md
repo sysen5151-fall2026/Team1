@@ -1,5 +1,19 @@
 # CarFair verification record
 
+## December 6 Chapter 13 integration tests
+
+Branch `ch13-integration`: main `cc1f22d` merged with PR 8 `2c4c269`, plus the Chapter 13 buyer service, model adapter, output checker and contract fixes.
+
+| Check | Command | Result | Evidence |
+|---|---|---|---|
+| Regression and integration | `npm test` | 22 logic checks and 65 Node tests passed (28 R3, 20 integration), Node 22.23.5, Linux x64 | [ch13-npm-test.txt](evidence/ch13-npm-test.txt) |
+| Contract validity | `python3 -m openapi_spec_validator api-v1.yaml` | Fails on main (D-08); passes after the fix | [ch13-contract-validation.txt](evidence/ch13-contract-validation.txt) |
+| Load over HTTP, 19,200 records | `npm run load` | 3,500 requests at concurrency 1, 10 and 50; 0 errors; Camry SE result correct on every cycle | [ch13-load.json](evidence/ch13-load.json) |
+| Browser end to end | `python3 scripts/browser_ch13.py` | 5 of 5 cases in headless Chrome; rejected model text never displayed | [ch13-browser.json](evidence/ch13-browser.json) |
+| Real language model | `npm run real-model` | Run on a team machine with Ollama; writes the pinned digest and raw outputs | `evidence/ch13-real-model.json` |
+
+The load and browser runs replace the model with a test double so that the outcomes are repeatable; the real-model run records actual model behaviour.
+
 ## November 22 R3 and V08 tests
 
 This [review branch](https://github.com/sysen5151-fall2026/Team1/pull/8) checks how CarFair handles wrong records and a missing data source. The team still needs to review the branch, check the deployed app, and rate R3 again in the model. The [risk register](risks.md) lists those steps.

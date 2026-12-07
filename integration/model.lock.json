@@ -1,0 +1,7 @@
+{
+  "model": "qwen2.5:0.5b",
+  "digest": "",
+  "ollamaVersion": "",
+  "license": "Apache-2.0 (Qwen2.5 0.5B)",
+  "note": "digest and ollamaVersion are written by `npm run real-model` on the first accepted real-model run; the adapter refuses any other installed model once a digest is set"
+}

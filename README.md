@@ -4,6 +4,35 @@ CarFair helps used-car buyers and private sellers interpret historical comparabl
 
 **SYSEN 5151 · Team 1:** Rantong Su, Lurui Zheng, Daizhu Li, Xihe Xu, Hongyu Pan.
 
+## Chapter 13: run the integrated product
+
+One command serves the buyer front end, the REST API (`POST /api/v1/buyer`), the bundled 19,200-record snapshot and the local language model behind a checked adapter. Tested on a clean checkout with Node.js 22.23.5 (pinned in `.nvmrc`; 22.x and 24.x accepted). There are no npm dependencies, so no install step is needed.
+
+```sh
+git clone https://github.com/sysen5151-fall2026/Team1.git && cd Team1
+node --version            # expect v22.x or v24.x
+npm test                  # 22 logic checks + 65 Node tests, including 28 R3 and 20 integration tests
+npm run serve             # http://127.0.0.1:8765/
+```
+
+**Data.** No seeding is needed: `app/data/cars-data.js` holds the 19,200-record snapshot `bundled-2026-10-05` (SHA-256 `c69a8c90…e038d`, Used Cars Dataset by Andrei Novikov, CC0, collected April 2023). The service reads it at start-up and refuses to start if it is empty.
+
+**Model.** Install [Ollama](https://ollama.com/download) and start it. Then run `npm run real-model` once. It pulls `qwen2.5:0.5b` (Q4_K_M, about 400 MB, Apache-2.0), pins its digest in `integration/model.lock.json`, and records a real-model acceptance run in `docs/evidence/ch13-real-model.json`. Without Ollama the product still works: every result uses the deterministic explanation and reports `modelStatus: unavailable`. Settings: `CARFAIR_MODEL`, `CARFAIR_OLLAMA_URL`, `CARFAIR_MODEL_TIMEOUT_MS` (default 12000), `CARFAIR_PORT` (default 8765).
+
+**Demonstration script (primary use case UC.1, buyer price check).**
+
+1. `npm test` passes, then `npm run serve`; open http://127.0.0.1:8765/.
+2. Submit the prefilled 2020 Toyota Camry SE, 48,669 mi, $25,995, U.S. national. Expect 44 matching listings, $22,950 to $27,000, median $25,103, *within listing range*, ten listings, request ID `CF-…`, source *Used Cars Dataset by Andrei Novikov*, version `bundled-2026-10-05`.
+3. Read the explanation label: *written by the language model and checked against the evidence* (`accepted`) or *generated from the evidence* (`rejected` or `unavailable`). The range is the same in every case.
+4. Clear Make and Mileage and submit: a notice lists the missing fields; no range; model `skipped`.
+5. Change Model to `Camry` and submit: out-of-scope notice; no range; model `skipped`.
+6. Stop Ollama and resubmit step 2: same range, deterministic explanation, model `unavailable`.
+7. Well-formed but wrong model output: `node --test --test-name-pattern="well-formed" tests/integration.test.cjs` (four injected wrong sentences are rejected and never reach the client).
+
+**Secondary use cases.** Seller, two-vehicle comparison and dataset publication run in the browser prototype at http://127.0.0.1:8765/app/. Over HTTP, `POST /api/v1/seller`, `/api/v1/comparisons` and `/api/v1/publications` are explicit stubs that return 501 (route R10).
+
+Evidence: [tests](docs/evidence/ch13-npm-test.txt) · [load](docs/evidence/ch13-load.json) · [browser](docs/evidence/ch13-browser.json) · [contract validation](docs/evidence/ch13-contract-validation.txt) · [traceability](docs/traceability-ch13.md) · [divergence records](docs/adr/0004-chapter13-integration-divergence.md) · [consolidated prompt log](docs/prompt-log-consolidated.md).
+
 ## Quick start and project overview
 
 - **Running product:** [CarFair](https://carfair-price-comparison.vercel.app/).
@@ -72,6 +101,8 @@ These are logical responsibilities in one synchronous browser function, not thre
 | `SPEC.md` | Working acceptance criteria and scope |
 | `docs/model-open-items.md` | Exact model checks for the modeling owners |
 | `docs/prompt-log.md` | AI assistance and review status |
+| `integration/` | Chapter 13 buyer REST service, model adapter, output checker and buyer page |
+| `tests/integration.test.cjs` | Chapter 13 interface and containment tests |
 | `docs/archive/milestone1/` | Prior documents preserved as historical records |
 
 ## Current limitations

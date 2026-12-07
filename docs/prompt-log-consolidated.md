@@ -1,0 +1,34 @@
+# Consolidated prompt log, Chapters 1–12
+
+Compiled 6 December 2026 for Chapter 13 from the repository only. Every row cites the commit that holds the original record. Nothing was rewritten from memory: where a chapter has no original record, the row says so. "Operator" is the team member who ran the assistant or entered its output. "Independent reviewer" is a different team member whose review is recorded; the lab manual requires that the reviewer did not run the generation.
+
+Sources: `docs/prompt-log.md` on main (entries 001, 002, 3 Nov, 19 Nov) and PR 8 (22 Nov); the original root-level `prompt-log.md` uploaded by Xihe Xu on 20 September (commit `d2b3f37`, later removed by the same author in `2a1acdc`/`3e10068`; recoverable with `git show d2b3f37:prompt-log.md`); merge history of PRs 1–8. GitHub account `Stella Zheng` (commits of 3 November) is Lurui Zheng's second account.
+
+## Chapter-order record
+
+| Ch. | Date and record | Assistant and operator | Generated or assisted output | Independent reviewer | Assumption dispositions | Generations rejected or changed in review |
+|---|---|---|---|---|---|---|
+| 1 | 20 Sep, root `prompt-log.md` Entry 001 (`d2b3f37`) | Codex desktop; Xihe Xu | Chapter 1 scaffold: context inventory, source register, environment record, proposed ADR, headings-only SPEC, no-op entry point, upload guide | None recorded. The entry states that team review was outstanding. | (a) Report-only return flows were held as unresolved and not added as model arrows: **not promoted**. (b) Current model numbering C.1.1 kept instead of the report's C.1: **corrected to the model**. | — |
+| 1 | 20 Sep, root `prompt-log.md` Entry 002 (`d2b3f37`) | Codex desktop; Xihe Xu | Cleanup to the required submission set | None recorded | (c) The assistant's unconfirmed hosted-model provider/model recommendation: **removed, not promoted**. | **1 rejection**: optional generated documents (source register, review and checklist documents, screenshots) and the provider/model recommendation were removed at Xihe Xu's instruction. |
+| 1–2 | 20 Sep, `docs/prompt-log.md` Entry 001 (`21ed093`, `fc77d79`) | OpenAI Codex and GitHub Copilot (commit messages); Lurui Zheng (lz668-zlr) | README, SPEC, context, environment, ADR 0001, user story map, walking skeleton, prompt log; recovery of commit `21ed093` | None recorded. PRs 1–6 were opened and merged by lz668-zlr. On the same day Xihe Xu removed her duplicate root-level files (`41b1043`–`3e10068`) and kept this version. | (d) Toolchain left unselected; ADR 0001 recorded as pending: **not promoted**. | Six revisions proposed by the assistant were entered by the editor (data-source name, UC.1 title, comparison steps, seller output wording, intended versus implemented scope, unselected tools). None recorded as rejected. |
+| 3 | 5 Oct, Entry 002 (`d5d9ff3`) | OpenAI Codex; Lurui Zheng | Milestone 1 README, SPEC acceptance criteria, traceability, walking skeleton, data provenance; one deployed-app check (2020 Camry SE, 45,000 mi, $25,000 → $23,000–$27,400) | None recorded; "final review against the MBSE model remains". | None recorded. | None recorded. |
+| 4–5 | 3 Nov, PMC2 synchronization (`c5cc805`, account Stella Zheng = Lurui Zheng) | Assistant not named in the entry; Lurui Zheng | Deployed HTML/CSS/JS recovered into `app/`; 22-check script adapted; 12 boundary/provenance tests added; documentation rewritten | None recorded; "the user authorized the task". | (e) Original download date and publication approval were not supplied: **not invented, recorded as open items** (`docs/model-open-items.md`). | None recorded. |
+| 6 | No prompt record | — | `routetable.md` uploaded 30 Nov (`1d5a5c2`, `bbf8344`) | — | — | **Gap.** The endpoint/use-case audit has no prompt log entry. |
+| 7 | No prompt record | — | `api-v1.yaml` uploaded 30 Nov (`b068455`, `ea816c0`) | — | — | **Gap.** No entry. The contract was later found not to parse as valid OpenAPI (defect D-08), which suggests it was not reviewed. |
+| 8 | No prompt record | — | Data adapter: the bundled snapshot recovered on 3 Nov. No language-model adapter existed before 4 Dec. | — | — | **Gap.** |
+| 9 | 3 Nov, PMC2 synchronization (row above) | — | Recovered application treated as existing work; the entry explicitly excludes new authorship. | — | — | **Gap** for the original component prompt. The app was built and deployed (Vercel, 2 Nov) outside the repository, so its original generation records are not in the repository. |
+| 10 | No prompt record | — | SR-O-004/V08 is named as an input in the 19 Nov entry; V08 measured on 22 Nov. | — | — | **Gap.** |
+| 11 | 19 Nov, "Chapters 11 and 12 development assistance" (`e144f7b`) | Assistant not named; Lurui Zheng | Implementation prompt: indexed retrieval alternative bound to its release. Separate verification prompt: requirement-derived tests written first. | Hongyu Pan, by decision: the 22 Nov trade-study report (`668a51a`) evaluated both implementations and selected A, recorded in ADR 0003 (PR 8). | None recorded. | The downloaded implementation passed 1 of 5 requirement-derived tests; the implementation was revised until 5 of 5 passed. This is a test outcome, not a rejected generation. |
+| 12 | 22 Nov, "R3 integration and V08 measurement" (PR 8, `3d4f558`) | Assistant not named; Lurui Zheng, starting from Hongyu Pan's R3 patch (`22d52d4`) | R3 guard on both routes, 28 guard tests, V08 measurement, visible-notice fix | None recorded. PR 8 shows no reviews (checked 6 Dec). | None recorded. | The V08 browser test found the notice below the viewport; fixed by `3e3f429` (defect D-04). |
+
+## What the log shows
+
+- **Records:** 8 entries cover Chapters 1–5, 11 and 12. Chapters 6, 7, 8, 9 and 10 have no original prompt record.
+- **Assumptions promoted to requirements:** 0 recorded. Five assumption dispositions are recorded, all of them "not promoted" or "kept open" (a–e).
+- **Generations rejected in review:** 1 recorded (Chapter 1, Entry 002). In two further cases a test caught a problem in AI-assisted work, and the work was revised: Chapter 11 (1 of 5 tests passed at first) and Chapter 12 (D-04).
+- **Independent reviewer named:** 1 of 7 significant entries (Chapter 11, by Hongyu Pan's trade-study decision). In every other entry the operator also merged or entered the output.
+- **Clustering:** all five assumption dispositions and the only rejection are in Chapters 1–5 (September to early November). Chapters 6–10 have no records, because the application was built and deployed outside the repository and recovered on 3 November. The records resume in Chapters 11–12, when work went through branches and pull requests.
+
+## Chapter 13 entries
+
+Chapter 13 work is logged in `docs/prompt-log.md` (entries of 4 and 6 December). Its independent review is the review of the `ch13-integration` pull request by a team member who did not run the generation.

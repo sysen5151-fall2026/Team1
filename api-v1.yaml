@@ -16,9 +16,15 @@ info:
     scope and evidence problems are reported in the body (`status`,
     `message`, `reasons`) rather than as transport errors.
 
+    Chapter 13 adds one transport route, POST /buyer (R9), served over HTTP by
+    integration/server.cjs. It wraps assess for the buyer role and adds the
+    checked language-model explanation. Seller, comparison and publication are
+    secondary use cases: over HTTP they are explicit 501 stubs (R10) and they
+    remain available through the in-browser adapter at /app/.
+
 servers:
   - url: /api/v1
-    description: In-browser adapter (app/core.js)
+    description: In-browser adapter (app/core.js) for R1–R8; HTTP service (integration/server.cjs) for R9–R10
 
 tags:
   - name: Assessment
@@ -67,6 +73,7 @@ paths:
         - `out-of-scope`: region is not US-national, or model/year is not covered (AC-04)
         - `source-unavailable`: listing source unavailable or empty (AC-04)
         - `insufficient`: buyer has fewer than 3 matches, or seller has 0 (AC-04, AC-06)
+        - `evidence-mismatch`: the R3 evidence guard found the evidence package does not match the request or active release; no range (AC-04, R3)
         - `supported`: range and classification issued (AC-05, AC-06, AC-07)
       x-handler: app/core.js#assess
       x-acceptance: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08]
@@ -215,6 +222,66 @@ paths:
                 type: array
                 items: { type: string }
 
+  /buyer:
+    post:
+      tags: [Assessment]
+      operationId: buyerPriceCheck
+      summary: Buyer price check with a checked language-model explanation (R9)
+      description: |
+        Validates the profile and runs assess with role buyer. When the status is
+        supported, the service asks the local language model for a one-sentence
+        explanation and accepts it only if every number equals a value in the
+        evidence and no unsupported claim is made (integration/output-checker.cjs).
+        Otherwise a deterministic explanation built from the same evidence is used.
+        The price range never depends on the model. Validation, scope and evidence
+        outcomes are reported in the body with HTTP 200. The service does not retry
+        the model; the buyer may resubmit.
+      x-handler: integration/server.cjs → app/core.js#assess
+      x-acceptance: [AC-01, AC-02, AC-03, AC-04, AC-05, AC-08]
+      parameters:
+        - in: query
+          name: retrieval
+          schema: { type: string, enum: [direct, indexed], default: direct }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/VehicleProfileInput'
+                - type: object
+                  properties:
+                    useIndex: { type: boolean, default: false }
+            example: { make: Toyota, model: Camry SE, year: 2020, mileage: 48669, askingPrice: 25995, region: US-national }
+      responses:
+        '200':
+          description: Assessment with explanation (check result.status and modelStatus)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BuyerResponse' }
+        '400': { description: 'Body is not JSON, or not a JSON object', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '404': { description: Unknown route, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '413': { description: 'Body larger than 8,192 bytes', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '500': { description: Unexpected failure; no partial result is returned, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+
+  /seller:
+    post:
+      tags: [Assessment]
+      operationId: sellerStub
+      summary: Seller recommendation over HTTP — stub (R10)
+      x-stub: true
+      responses:
+        '501': { description: 'Not implemented over HTTP; use the browser prototype at /app/', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+
+  /comparisons:
+    post:
+      tags: [Assessment]
+      operationId: comparisonStub
+      summary: Two-vehicle comparison over HTTP — stub (R10)
+      x-stub: true
+      responses:
+        '501': { description: 'Not implemented over HTTP; use the browser prototype at /app/', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+
   /publications:
     post:
       tags: [Snapshot]
@@ -225,7 +292,7 @@ paths:
         a new version, all 8 metadata fields, a YYYY-MM-DD download date, all 4
         review approvals, valid records and U.S. geographic coverage.
         If any check fails, the active snapshot is unchanged (AC-10).
-      x-handler: app/core.js#decidePublication
+      x-handler: app/core.js#decidePublication (in-browser only; POST over HTTP returns 501, R10)
       x-acceptance: [AC-09, AC-10]
       requestBody:
         required: true
@@ -246,6 +313,38 @@ paths:
 
 components:
   schemas:
+    BuyerResponse:
+      type: object
+      required: [requestId, retrieval, result, modelStatus, explanationSource, explanation]
+      properties:
+        requestId: { type: string, example: CF-00001 }
+        retrieval: { type: string, enum: [direct, indexed] }
+        result: { $ref: '#/components/schemas/AssessmentResult' }
+        modelStatus:
+          type: string
+          enum: [accepted, rejected, unavailable, skipped]
+          description: skipped when status is not supported; rejected when the checker failed the model text; unavailable on timeout, error, malformed reply or digest mismatch
+        explanationSource: { type: string, enum: [model-checked, deterministic-fallback, notice] }
+        explanation: { type: string, description: Text shown to the buyer; rejected model text is never returned }
+        checker:
+          nullable: true
+          type: object
+          properties:
+            passed: { type: boolean }
+            reasons: { type: array, items: { type: string } }
+        model:
+          type: object
+          properties:
+            reason: { type: string, nullable: true, enum: [model-unavailable, model-timeout, model-malformed, model-not-installed, model-digest-mismatch, null] }
+            latencyMs: { type: number, nullable: true }
+
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error: { type: string }
+        detail: { type: string }
+
     VehicleProfileInput:
       type: object
       description: Raw form input; required values may be missing and are reported, not rejected
@@ -307,7 +406,12 @@ components:
           description: Set false to simulate a listing-source outage
         useIndex:
           type: boolean
-          default: true
+          default: false
+          description: |
+            Selects index lookup (alternative B) instead of the default direct scan (A).
+            The in-browser adapter and the HTTP service map true to a server-held index
+            built by buildMakeModelIndex and passed to core as options.retrievalIndex;
+            clients never hold index objects. HTTP clients may also use ?retrieval=indexed.
 
     AssessmentResult:
       type: object
@@ -319,7 +423,7 @@ components:
         context: { $ref: '#/components/schemas/SnapshotContext' }
         status:
           type: string
-          enum: [guidance, out-of-scope, source-unavailable, insufficient, supported]
+          enum: [guidance, out-of-scope, source-unavailable, evidence-mismatch, insufficient, supported]
         message: { type: string }
         query: { $ref: '#/components/schemas/Query' }
         totalMatches: { type: integer }
@@ -333,8 +437,8 @@ components:
           type: object
           description: Issued only when status is supported
           properties:
-            low: { type: number, description: 25th percentile, rounded to nearest $50 }
-            high: { type: number, description: 75th percentile, rounded to nearest $50 }
+            low: { type: number, description: '25th percentile, rounded to nearest $50' }
+            high: { type: number, description: '75th percentile, rounded to nearest $50' }
             median: { type: number }
         classification:
           type: string

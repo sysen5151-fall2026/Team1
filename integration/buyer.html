@@ -1,9 +1,93 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CarFair | Buyer price check</title><style>body{font:1rem system-ui;max-width:42rem;margin:3rem auto;padding:1rem;color:#192d3b}label{display:block;margin:.75rem 0}input,select,button{padding:.45rem;font:inherit}output{display:block;margin:1rem 0;white-space:pre-line}</style><h1>CarFair buyer price check</h1><form id="buyer"><label>Make <input name="make" value="Toyota" required></label><label>Model <input name="model" value="Camry" required></label><label>Year <input name="year" type="number" value="2020" required></label><label>Mileage (mi) <input name="mileage" type="number" value="48669" required></label><label>Asking price (USD) <input name="askingPrice" type="number" value="25995" required></label><label>Region <select name="region"><option value="US-national">U.S. national</option></select></label><button>Check price</button></form><output aria-live="polite"></output><script>
-const form=document.querySelector('form'), output=document.querySelector('output');
-form.onsubmit=async event=>{
- event.preventDefault(); form.querySelector('button').disabled=true; output.textContent='Checking listings…';
- try {const r=await fetch('/api/v1/buyer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
- const data=await r.json();if(!r.ok)throw Error(data.error);
- const a=data.result;output.textContent=[a.range?'USD '+a.range.low+' – '+a.range.high+' | '+a.totalMatches+' matching listings':'',a.message,data.explanation===a.message?'':data.explanation,a.query?'Source: '+a.query.source+' | '+a.query.version:'','Model: '+data.modelStatus].filter(Boolean).join('\n');
- }catch(e){output.textContent='Price check unavailable. '+e.message}finally{form.querySelector('button').disabled=false}
-};</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CarFair | Buyer price check</title>
+<style>
+  body { font: 1rem system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; color: #192d3b; }
+  label { display: block; margin: .6rem 0; }
+  input, select, button { padding: .45rem; font: inherit; }
+  #result { margin-top: 1.5rem; padding: 1rem; border: 1px solid #c8d3db; border-radius: 6px; display: none; }
+  #result.notice { border-color: #b8860b; background: #fff9e8; }
+  .range { font-size: 1.4rem; font-weight: 600; }
+  .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: #4b6476; }
+  table { border-collapse: collapse; margin-top: .5rem; font-size: .9rem; }
+  td, th { border-bottom: 1px solid #e1e7ec; padding: .25rem .6rem; text-align: right; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; font-size: .9rem; }
+  dt { color: #4b6476; }
+</style>
+</head>
+<body>
+<h1>CarFair buyer price check</h1>
+<p>Compares your asking price with historical U.S. asking-price listings. Seller, comparison and dataset-release workflows are in the <a href="/app/">browser prototype</a>.</p>
+<form id="buyer">
+  <label>Make <input name="make" value="Toyota"></label>
+  <label>Model <input name="model" value="Camry SE"></label>
+  <label>Year <input name="year" type="number" value="2020"></label>
+  <label>Mileage (mi) <input name="mileage" type="number" value="48669"></label>
+  <label>Asking price (USD) <input name="askingPrice" type="number" value="25995"></label>
+  <label>Region <select name="region"><option value="US-national">U.S. national</option></select></label>
+  <button>Check price</button>
+</form>
+<section id="result" aria-live="polite"></section>
+<script>
+const form = document.getElementById('buyer');
+const box = document.getElementById('result');
+const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const raw = Object.fromEntries(new FormData(form));
+  const body = {};
+  for (const [k, v] of Object.entries(raw)) {
+    // Contract IF-5: year and mileage are integers, askingPrice is a number; blanks stay blank so the service reports them.
+    body[k] = ['year', 'mileage', 'askingPrice'].includes(k) && v.trim() !== '' ? Number(v) : v;
+  }
+  box.style.display = 'block'; box.className = ''; box.textContent = 'Checking...';
+  try {
+    const response = await fetch('/api/v1/buyer' + location.search, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    const data = await response.json();
+    if (!response.ok) throw Error(data.error || 'HTTP ' + response.status);
+    render(data);
+  } catch (e) {
+    box.className = 'notice';
+    box.textContent = 'The price check could not be completed (' + e.message + '). No price range is shown. Please retry.';
+  }
+  box.scrollIntoView({block: 'nearest'});
+});
+
+function render(data) {
+  const a = data.result;
+  const supported = a.status === 'supported';
+  box.className = supported ? '' : 'notice';
+  const explanationLabel = {
+    'model-checked': 'Explanation written by the language model and checked against the evidence',
+    'deterministic-fallback': 'Explanation generated from the evidence (model output not used: ' + data.modelStatus + ')',
+    'notice': 'Notice'
+  }[data.explanationSource];
+  let html = '';
+  if (supported) {
+    html += '<div class="label">Middle half of comparable asking prices</div>';
+    html += '<div class="range">' + usd(a.range.low) + ' to ' + usd(a.range.high) + '</div>';
+    html += '<p>Median ' + usd(a.range.median) + ' from ' + a.totalMatches + ' matching listings. Your asking price is <strong>' + esc(a.classification.toLowerCase()) + '</strong>.</p>';
+  }
+  html += '<div class="label">' + esc(explanationLabel) + '</div><p>' + esc(data.explanation) + '</p>';
+  if (supported) {
+    html += '<p>These figures are historical asking prices, not verified sale prices.</p>';
+    html += '<table><tr><th>Listing</th><th>Year</th><th>Mileage</th><th>Asking price</th></tr>' +
+      a.matches.map(r => '<tr><td>' + esc(r.id) + '</td><td>' + r.year + '</td><td>' + r.mileage.toLocaleString('en-US') + '</td><td>' + usd(r.price) + '</td></tr>').join('') + '</table>';
+  }
+  html += '<dl>' +
+    '<dt>Request ID</dt><dd>' + esc(data.requestId) + '</dd>' +
+    '<dt>Status</dt><dd>' + esc(a.status) + '</dd>' +
+    (a.query ? '<dt>Source</dt><dd>' + esc(a.query.source) + '</dd><dt>Data version</dt><dd>' + esc(a.query.version) + '</dd>' : '') +
+    (a.context ? '<dt>Listings collected</dt><dd>' + esc(a.context.asOf) + '</dd>' : '') +
+    '<dt>Retrieval route</dt><dd>' + esc(data.retrieval) + '</dd>' +
+    '<dt>Model status</dt><dd>' + esc(data.modelStatus) + '</dd></dl>';
+  box.innerHTML = html;
+}
+</script>
+</body>
+</html>

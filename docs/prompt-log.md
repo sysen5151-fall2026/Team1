@@ -217,3 +217,21 @@ The candidate keeps the direct route as the default. The browser's `retrieval=in
 ## November 22 R3 integration and V08 measurement
 
 AI-assisted work started with Hongyu Pan's main-based R3 patch and the recorded decision workbook. The integration added duplicate-ID and record-boundary checks, tested both retrieval routes, and measured buyer submission to the first visible outage notice. That browser test found the notice below the desktop viewport. A scoped scroll fixed the display issue. The [verification record](verification.md) links the executed tests and raw measurements. Team review of the implementation and residual risk rating is pending in [PR 8](https://github.com/sysen5151-fall2026/Team1/pull/8).
+
+## 4 December 2026 — Chapter 13 buyer REST and model package (as supplied)
+
+Lurui Zheng supplied `integration/` (buyer page, Node.js REST service with a local Ollama call, two check scripts and their output) outside the repository. It is committed unchanged in `81e559a` so the later changes can be reviewed against it. The supplied files do not record whether an assistant was used. The package was not reviewed by another member before 6 December.
+
+## 6 December 2026 — Chapter 13 integration, checker, tests and evidence
+
+| Field | Record |
+| --- | --- |
+| Assistant | Claude (Anthropic), in a Claude agent session with shell access |
+| Operator | Hongyu Pan |
+| Specification | SYSEN 5151 Lab Manual v3.0 §13.1–13.6; Chapter 13 rubric; team drafts of Sections 2–9 (Daizhu Li, Xihe Xu, Rantong Su, Lurui Zheng); Xihe Xu's INT.3 exit condition (Table 3); PR 8; `api-v1.yaml`; Lurui Zheng's 4 Dec package |
+| Request summary | Review the Chapter 13 report against the rubric and repository, integrate the data source, language model, REST API and front end into one runnable product from the repository, verify every interface, and record evidence without reconstructing missing provenance. Paraphrased; not a verbatim transcript. |
+| Output | Merge of PR 8 into a branch from main (`cef5b0b`, no conflicts); `integration/output-checker.cjs`, `model-adapter.cjs`, rewritten `server.cjs` and `buyer.html` (based on the 4 Dec package); `tests/integration.test.cjs` (20 tests) and `tests/fixtures/fake-ollama.cjs`; `scripts/load_ch13.cjs`, `browser_ch13.py`, `real_model_ch13.cjs`; contract fixes in `api-v1.yaml`; `routetable.md`, README, ADR 0004, consolidated prompt log and traceability |
+| Assumptions and dispositions | (1) Replace the exact-match choice between two fixed sentences with a numeric and claim checker plus a deterministic fallback: **approved by Hongyu Pan, recorded as decision DR-07** (not a requirement). (2) Seller, comparison and publication remain browser-only, with 501 HTTP stubs: **accepted as scope, DR-08**. (3) The assistant proposed treating string form fields as acceptable because `validateProfile` coerces them; **corrected**: the page now sends numbers, and string coercion is tested (D-10). (4) The model name `qwen2.5:0.5b` and the Ollama endpoint were kept from the 4 Dec package: **kept**. |
+| Defects found | D-07 (status enum), D-08 (invalid OpenAPI), D-09 (buyer route absent from contract) and D-10 (form types) were found by the contract validator, contract test and code review during this session. |
+| Verification by the assistant | `npm test` 22 + 65 passed (Node 22.23.5, Linux x64); load run of 3,500 requests at concurrency 1/10/50 with 0 errors; headless Chrome checks 5 of 5; OpenAPI validation. The real-model run could not be executed in the session (no network route to the model registry); `scripts/real_model_ch13.cjs` records it on a team machine. |
+| Human review | Hongyu Pan reviewed the design choices above. Independent review of the code by a member who did not run this session: pending in the `ch13-integration` pull request. |
