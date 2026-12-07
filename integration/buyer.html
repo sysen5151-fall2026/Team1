@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CarFair | Buyer price check</title><style>body{font:1rem system-ui;max-width:42rem;margin:3rem auto;padding:1rem;color:#192d3b}label{display:block;margin:.75rem 0}input,select,button{padding:.45rem;font:inherit}output{display:block;margin:1rem 0;white-space:pre-line}</style><h1>CarFair buyer price check</h1><form id="buyer"><label>Make <input name="make" value="Toyota" required></label><label>Model <input name="model" value="Camry" required></label><label>Year <input name="year" type="number" value="2020" required></label><label>Mileage (mi) <input name="mileage" type="number" value="48669" required></label><label>Asking price (USD) <input name="askingPrice" type="number" value="25995" required></label><label>Region <select name="region"><option value="US-national">U.S. national</option></select></label><button>Check price</button></form><output aria-live="polite"></output><script>
+const form=document.querySelector('form'), output=document.querySelector('output');
+form.onsubmit=async event=>{
+ event.preventDefault(); form.querySelector('button').disabled=true; output.textContent='Checking listings…';
+ try {const r=await fetch('/api/v1/buyer',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+ const data=await r.json();if(!r.ok)throw Error(data.error);
+ const a=data.result;output.textContent=[a.range?'USD '+a.range.low+' – '+a.range.high+' | '+a.totalMatches+' matching listings':'',a.message,data.explanation===a.message?'':data.explanation,a.query?'Source: '+a.query.source+' | '+a.query.version:'','Model: '+data.modelStatus].filter(Boolean).join('\n');
+ }catch(e){output.textContent='Price check unavailable. '+e.message}finally{form.querySelector('button').disabled=false}
+};</script></html>
