@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const profile={make:'Toyota',model:'Camry',year:2020,mileage:48669,askingPrice:25995,region:'US-national'};
 const rows=[20000,24000,28000].map((price,i)=>({id:'C'+i,manufacturer:'Toyota',model:'Camry',year:2020,mileage:48669+i,price}));
 // Chapter 13 update: the model is injected as an adapter; the accepted text must pass the numeric checker.
-const GOOD='Three historical asking-price listings put the middle half between $22,000 and $26,000; these are asking prices, not sale prices.';
+const GOOD='Your asking price of $25,995 is within the middle half of 3 historical asking prices, $22,000 to $26,000; these are asking prices, not sale prices.';
 async function run() {
  for(const mode of ['accepted','rejected','unavailable','skipped']){
  const server=createServer(core.baseline(rows,{sourceName:'Synthetic verification fixture'}),{generate:async()=>{

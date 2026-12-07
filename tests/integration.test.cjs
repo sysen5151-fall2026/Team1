@@ -14,7 +14,7 @@ const {checkExplanation} = require('../integration/output-checker.cjs');
 
 const SNAPSHOT = bundledSnapshot();
 const CAMRY = {make: 'Toyota', model: 'Camry SE', year: 2020, mileage: 48669, askingPrice: 25995, region: 'US-national'};
-const GOOD = 'Based on 44 historical asking-price listings, the middle half fall between $22,950 and $27,000; these are asking prices, not sale prices.';
+const GOOD = 'Your asking price of $25,995 is within the middle half of 44 comparable historical asking prices, $22,950 to $27,000; these are asking prices, not sale prices.';
 
 // Fake Ollama: behaviour chosen per test. Counts generate calls.
 async function fakeOllama(behaviour) {
@@ -236,7 +236,10 @@ test('Contract: api-v1.yaml lists every status core.js can return and documents 
 test('Checker unit cases: allowed numbers, name digits and banned claims', () => {
   const result = core.assess(CAMRY, SNAPSHOT, {role: 'buyer'});
   assert.ok(checkExplanation(GOOD, result).passed);
-  assert.ok(checkExplanation('Your 2020 Camry SE with 48,669 miles at $25,995 sits within the middle 50% of 44 listings.', result).passed);
+  assert.ok(checkExplanation('Your 2020 Camry SE with 48,669 miles at an asking price of $25,995 sits within the middle 50% of 44 listings.', result).passed);
+  assert.ok(!checkExplanation('Your asking price of $25,995 is below the range of 44 asking prices.', result).passed, 'wrong position');
+  assert.ok(!checkExplanation('Your asking price of $25,995 is within the range of 44 asking prices, so it is', result).passed, 'truncated');
+  assert.ok(!checkExplanation('Your price of $25,995 is within the range of 44 listings.', result).passed, 'no asking-price disclosure');
   assert.ok(!checkExplanation('', result).passed);
   assert.ok(!checkExplanation('A certified appraisal values it at $25,995.', result).passed);
   assert.ok(!checkExplanation(GOOD, {status: 'guidance'}).passed);
@@ -255,4 +258,19 @@ test('IF-3 over HTTP: an empty source returns source-unavailable, no range, and 
       assert.equal(fake.state.calls, 0);
     }, core.baseline([], {}));
   } finally { await fake.close(); }
+});
+
+test('D-12 regression: the first real-model run\'s well-formed but wrong sentences are all rejected by checker v2', () => {
+  const run = require('../docs/evidence/ch13-real-model-run1.json');
+  const profiles = {'Camry SE': {make: 'Toyota', year: 2020, mileage: 48669}, 'Civic LX': {make: 'Honda', year: 2019, mileage: 40000}, 'F-150 XLT': {make: 'Ford', year: 2018, mileage: 70000}};
+  const seen = new Set();
+  for (const r of run.runs) {
+    if (!r.rawModelText || seen.has(r.profile + r.rawModelText)) continue;
+    seen.add(r.profile + r.rawModelText);
+    const [model, price] = r.profile.split(' @ $');
+    const result = core.assess({...profiles[model], model, askingPrice: Number(price), region: 'US-national'}, SNAPSHOT);
+    assert.equal(run.runs.find(x => x.rawModelText === r.rawModelText).modelStatus, 'accepted', 'checker v1 accepted it');
+    assert.ok(!checkExplanation(r.rawModelText, result).passed, 'checker v2 must reject: ' + r.rawModelText.slice(0, 80));
+  }
+  assert.equal(seen.size, 5);
 });

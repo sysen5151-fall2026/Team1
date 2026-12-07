@@ -235,3 +235,15 @@ Lurui Zheng supplied `integration/` (buyer page, Node.js REST service with a loc
 | Defects found | D-07 (status enum), D-08 (invalid OpenAPI), D-09 (buyer route absent from contract) and D-10 (form types) were found by the contract validator, contract test and code review during this session. |
 | Verification by the assistant | `npm test` 22 + 65 passed (Node 22.23.5, Linux x64); load run of 3,500 requests at concurrency 1/10/50 with 0 errors; headless Chrome checks 5 of 5; OpenAPI validation. The real-model run could not be executed in the session (no network route to the model registry); `scripts/real_model_ch13.cjs` records it on a team machine. |
 | Human review | Hongyu Pan reviewed the design choices above. Independent review of the code by a member who did not run this session: pending in the `ch13-integration` pull request. |
+
+## 7 December 2026 — Real-model run and checker v2
+
+| Field | Record |
+| --- | --- |
+| Assistant | Claude (Anthropic), same session as 6 December |
+| Operator | Hongyu Pan ran `npm run real-model` on his MacBook Pro (Apple M1 Pro, macOS, Node 26.14.0, Ollama 0.40.21, qwen2.5:0.5b digest `a8b0c515…`) |
+| Observation | Run 1: 20/20 sentences accepted by checker v1, but reading the raw outputs showed well-formed sentences that were wrong in meaning: a below-range price described as "within your budget", an unsupported "in this area", truncated sentences, and no asking-price disclosure (defect D-12). |
+| Output | Checker v2 (`integration/output-checker.cjs`), a tighter prompt, `scripts/replay_ch13.cjs`, regression test I21 that replays the run-1 outputs |
+| Assumption and disposition | The assistant proposed treating a sentence that mentions "within" about the median, while the asking price is above the range, as a contradiction. **Kept**: conservative rejection falls back to the deterministic explanation, so a false rejection is safe. |
+| Verification | Replay of run 1 with v2: 0/20 accepted [ch13-real-model-run1-replay.json]; `npm test` 22 + 66 passed; browser 5/5; load 0 errors. Run 2 with the real model recorded by the operator. |
+| Human review | Hongyu Pan read the raw run-1 outputs with the assistant and approved the v2 rules. Independent review: Lurui Zheng, on the pull request. |

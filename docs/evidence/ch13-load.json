@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-07T04:49:09.691Z",
+  "recordedAt": "2026-12-07T05:32:13.835Z",
   "command": "node scripts/load_ch13.cjs",
   "model": "in-process stub adapter (service and checker cost only; excludes model latency)",
   "environment": {
@@ -15,24 +15,24 @@
     "version": "bundled-2026-10-05"
   },
   "mix": "Round robin over 5 profiles: 3 supported (Camry SE, Civic LX, F-150 XLT), 1 out-of-scope (Camry), 1 empty; Camry SE result asserted on every cycle",
-  "rssMBAfter": 279.4,
+  "rssMBAfter": 280.4,
   "results": [
     {
       "concurrency": 1,
       "requests": 500,
-      "wallMs": 1384.7,
-      "throughputPerSecond": 361.1,
+      "wallMs": 1393,
+      "throughputPerSecond": 358.9,
       "latencyMs": {
-        "p50": 2.94,
-        "p95": 4.6,
-        "p99": 5.99,
-        "max": 12.65
+        "p50": 2.97,
+        "p95": 4.87,
+        "p99": 5.85,
+        "max": 12.3
       },
       "httpStatus": {
         "200": 500
       },
       "modelStatus": {
-        "accepted": 300,
+        "rejected": 300,
         "skipped": 200
       },
       "errors": 0,
@@ -41,19 +41,19 @@
     {
       "concurrency": 10,
       "requests": 1000,
-      "wallMs": 2138.1,
-      "throughputPerSecond": 467.7,
+      "wallMs": 2425.1,
+      "throughputPerSecond": 412.3,
       "latencyMs": {
-        "p50": 21.29,
-        "p95": 25.72,
-        "p99": 29.32,
-        "max": 61.15
+        "p50": 21.89,
+        "p95": 33.71,
+        "p99": 38.11,
+        "max": 69.06
       },
       "httpStatus": {
         "200": 1000
       },
       "modelStatus": {
-        "accepted": 600,
+        "rejected": 600,
         "skipped": 400
       },
       "errors": 0,
@@ -62,19 +62,19 @@
     {
       "concurrency": 50,
       "requests": 2000,
-      "wallMs": 4267,
-      "throughputPerSecond": 468.7,
+      "wallMs": 4342.8,
+      "throughputPerSecond": 460.5,
       "latencyMs": {
-        "p50": 98.36,
-        "p95": 130.57,
-        "p99": 672.48,
-        "max": 1324.32
+        "p50": 97.76,
+        "p95": 151.64,
+        "p99": 653.35,
+        "max": 1283.23
       },
       "httpStatus": {
         "200": 2000
       },
       "modelStatus": {
-        "accepted": 1200,
+        "rejected": 1200,
         "skipped": 800
       },
       "errors": 0,

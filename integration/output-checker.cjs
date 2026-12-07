@@ -9,8 +9,15 @@
 const MAX_LENGTH = 400;
 const BANNED = [
   /guarantee/i, /will (definitely |certainly )?sell/i, /certif/i, /apprais/i,
-  /\bactual sale price/i, /\bsold for\b/i, /you should (buy|offer|pay)/i, /\bdeal of\b/i
+  /\bactual sale price/i, /\bsold for\b/i, /you should (buy|offer|pay)/i, /\bdeal of\b/i,
+  /\b(this|your|the local) area\b/i, /\blocal(ly)?\b/i, /\bnear you\b/i, /\byour budget\b/i
 ];
+// Words that state where the asking price sits; the sentence must use the true one and no other.
+const POSITION = {
+  'Below listing range': /\bbelow\b|\bunder the\b|\blower than\b|\bless than\b/i,
+  'Within listing range': /\bwithin\b|\binside\b/i,
+  'Above listing range': /\babove\b|\bover the\b|\bhigher than\b|\bmore than\b|\bexceed/i
+};
 
 function factsFrom(result) {
   if (!result || result.status !== 'supported' || !result.range) return null;
@@ -61,6 +68,10 @@ function checkExplanation(text, result) {
   const allowed = allowedNumbers(f);
   for (const n of numbersIn(t)) if (!allowed.has(n.value)) reasons.push('number not in evidence: ' + n.raw);
   for (const rule of BANNED) if (rule.test(t)) reasons.push('unsupported claim: ' + rule.source);
+  if (!/[.!?]["')]?$/.test(t)) reasons.push('incomplete sentence');
+  if (!/asking/i.test(t)) reasons.push('does not identify the figures as asking prices');
+  if (!POSITION[f.classification].test(t)) reasons.push('does not state the result: ' + f.classification.toLowerCase());
+  for (const [label, rule] of Object.entries(POSITION)) if (label !== f.classification && rule.test(t)) reasons.push('contradicts the result (' + f.classification.toLowerCase() + '): ' + t.match(rule)[0]);
   return {passed: reasons.length === 0, reasons};
 }
 
@@ -76,11 +87,12 @@ function deterministicExplanation(result) {
 
 function modelPrompt(result) {
   const f = factsFrom(result);
-  return 'You explain a used-car price check to a buyer. Write one plain sentence of at most 40 words. ' +
-    'Use only these facts and copy any number exactly as written. Say that the figures are historical asking prices, not sale prices. ' +
-    'Do not promise any outcome and do not add numbers.\n' +
-    'Facts: ' + f.matches + ' comparable listings; middle half of asking prices from ' + usd(f.low) + ' to ' + usd(f.high) +
-    '; median ' + usd(f.median) + '; buyer asking price ' + usd(f.askingPrice) + '; result: ' + f.classification + '.';
+  const position = f.classification.split(' ')[0].toLowerCase(); // below | within | above
+  return 'Rewrite these facts as one short, complete sentence for a used-car buyer. Copy every number exactly. ' +
+    'Say the asking price is ' + position + ' the range, and that the figures are historical asking prices, not sale prices. ' +
+    'Do not mention budgets, areas or advice, and add nothing else.\n' +
+    'Facts: the buyer\'s asking price is ' + usd(f.askingPrice) + '; it is ' + position + ' the middle half of ' + f.matches +
+    ' comparable historical asking prices, which runs from ' + usd(f.low) + ' to ' + usd(f.high) + '.\nSentence:';
 }
 
 module.exports = {checkExplanation, deterministicExplanation, modelPrompt, factsFrom, numbersIn};

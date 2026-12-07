@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-12-07T04:49:41+00:00",
+  "recordedAt": "2026-12-07T05:32:05+00:00",
   "command": "python3 scripts/browser_ch13.py",
   "browser": "Chrome 158.0.8127.88 (headless, Playwright)",
   "node": "v22.23.5",
@@ -12,7 +12,7 @@
       "rangeShown": true,
       "requestIdShown": true,
       "wrongTextVisible": false,
-      "textExcerpt": "MIDDLE HALF OF COMPARABLE ASKING PRICES\n$22,950 to $27,000\n\nMedian $25,103 from 44 matching listings. Your asking price is within listing range.\n\nEXPLANATION WRITTEN BY THE LANGUAGE MODEL AND CHECKED AGAINST THE EVIDENCE\n\nBased on 44 historical asking-price listings, the middle half fall between $22,950 and $27,000; these are asking prices, not sale prices.\n\nThese figures are historical asking pri",
+      "textExcerpt": "MIDDLE HALF OF COMPARABLE ASKING PRICES\n$22,950 to $27,000\n\nMedian $25,103 from 44 matching listings. Your asking price is within listing range.\n\nEXPLANATION WRITTEN BY THE LANGUAGE MODEL AND CHECKED AGAINST THE EVIDENCE\n\nYour asking price of $25,995 is within the middle half of 44 comparable historical asking prices, $22,950 to $27,000; these are asking prices, not sale prices.\n\nThese figures are",
       "screenshot": "ch13-browser-model-accepted.png",
       "passed": true
     },

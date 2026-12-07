@@ -6,11 +6,13 @@ Branch `ch13-integration`: main `cc1f22d` merged with PR 8 `2c4c269`, plus the C
 
 | Check | Command | Result | Evidence |
 |---|---|---|---|
-| Regression and integration | `npm test` | 22 logic checks and 65 Node tests passed (28 R3, 20 integration), Node 22.23.5, Linux x64 | [ch13-npm-test.txt](evidence/ch13-npm-test.txt) |
+| Regression and integration | `npm test` | 22 logic checks and 66 Node tests passed (28 R3, 21 integration), Node 22.23.5, Linux x64 | [ch13-npm-test.txt](evidence/ch13-npm-test.txt) |
 | Contract validity | `python3 -m openapi_spec_validator api-v1.yaml` | Fails on main (D-08); passes after the fix | [ch13-contract-validation.txt](evidence/ch13-contract-validation.txt) |
 | Load over HTTP, 19,200 records | `npm run load` | 3,500 requests at concurrency 1, 10 and 50; 0 errors; Camry SE result correct on every cycle | [ch13-load.json](evidence/ch13-load.json) |
 | Browser end to end | `python3 scripts/browser_ch13.py` | 5 of 5 cases in headless Chrome; rejected model text never displayed | [ch13-browser.json](evidence/ch13-browser.json) |
-| Real language model | `npm run real-model` | Run on a team machine with Ollama; writes the pinned digest and raw outputs | `evidence/ch13-real-model.json` |
+| Real language model, run 1 (checker v1) | `npm run real-model` | Apple M1 Pro, Ollama 0.40.21, qwen2.5:0.5b digest a8b0c515…: 20/20 accepted, but several sentences were wrong in meaning (D-12) | [run 1](evidence/ch13-real-model-run1.json) |
+| Run 1 replayed with checker v2 | `npm run replay -- docs/evidence/ch13-real-model-run1.json` | 0/20 accepted: every wrong sentence rejected | [replay](evidence/ch13-real-model-run1-replay.json) |
+| Real language model, run 2 (checker v2) | `npm run real-model` | Recorded on the same Mac after the fix | [run 2](evidence/ch13-real-model.json) |
 
 The load and browser runs replace the model with a test double so that the outcomes are repeatable; the real-model run records actual model behaviour.
 

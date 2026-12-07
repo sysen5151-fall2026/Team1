@@ -21,7 +21,7 @@ CarFair runs entirely in the browser. `app/core.js` exports its functions as the
 
 | # | Route | Method | Handler | Output | Acceptance criteria | Verification |
 |---|---|---|---|---|---|---|
-| R9 | `/api/v1/buyer` | POST | `server.cjs` → `core.assess(role: buyer)` → `model-adapter.cjs` → `output-checker.cjs` | `BuyerResponse`: requestId, retrieval, result, modelStatus, explanationSource, explanation, checker, model | AC-01 – AC-05, AC-08 | `tests/integration.test.cjs` (20 tests); `scripts/load_ch13.cjs`; `scripts/browser_ch13.py`; `scripts/real_model_ch13.cjs` |
+| R9 | `/api/v1/buyer` | POST | `server.cjs` → `core.assess(role: buyer)` → `model-adapter.cjs` → `output-checker.cjs` | `BuyerResponse`: requestId, retrieval, result, modelStatus, explanationSource, explanation, checker, model | AC-01 – AC-05, AC-08 | `tests/integration.test.cjs` (21 tests); `scripts/load_ch13.cjs`; `scripts/browser_ch13.py`; `scripts/real_model_ch13.cjs` |
 | R10 | `/api/v1/seller`, `/api/v1/comparisons`, `/api/v1/publications` | POST | Stub | 501 `{error: not-implemented}`; use `/app/` | — | Transport-error test |
 | — | `/api/v1/health` | GET | `server.cjs` | Snapshot source, version, record count; model name and pinned digest | — | Transport-error test |
 | — | `/`, `/app/*` | GET | `buyer.html`; static `app/` | Buyer page; full browser prototype | AC-01 – AC-10 | Front-end test; browser check |

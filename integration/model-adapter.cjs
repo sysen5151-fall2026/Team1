@@ -41,7 +41,7 @@ function createOllamaAdapter(options = settings()) {
         response = await fetch(options.url + '/api/generate', {
           method: 'POST', headers: {'Content-Type': 'application/json'},
           signal: AbortSignal.timeout(options.timeoutMs),
-          body: JSON.stringify({model: options.model, prompt, stream: false, options: {temperature: 0, seed: 7, num_predict: 80}})
+          body: JSON.stringify({model: options.model, prompt, stream: false, options: {temperature: 0, seed: 7, num_predict: 120}})
         });
       } catch (e) {
         throw Object.assign(Error(e.message), {code: e.name === 'TimeoutError' ? 'model-timeout' : 'model-unavailable'});

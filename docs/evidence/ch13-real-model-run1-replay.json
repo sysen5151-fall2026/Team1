@@ -1,0 +1,269 @@
+{
+  "replayedAt": "2026-12-07T05:31:37.656Z",
+  "source": "ch13-real-model-run1.json",
+  "checker": "integration/output-checker.cjs (v2)",
+  "summary": {
+    "requests": 20,
+    "recordedAccepted": 20,
+    "replayAccepted": 0,
+    "replayRejected": 20
+  },
+  "rows": [
+    {
+      "round": 0,
+      "profile": "Camry SE @ $25995",
+      "classification": "Within listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The median asking price for a used car in this area is $25,103. If you're looking for a car that costs around $25,995, it's within the range of listings you've seen.",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\b(this|your|the local) area\\b",
+        "unsupported claim: \\byour budget\\b"
+      ]
+    },
+    {
+      "round": 0,
+      "profile": "Civic LX @ $19000",
+      "classification": "Below listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The listings are from a middle range, with the median price being $21,999. If you're looking for a car that costs $19,000 or less, you might consider a car from this range.",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\byour budget\\b",
+        "does not identify the figures as asking prices",
+        "does not state the result: below listing range"
+      ]
+    },
+    {
+      "round": 0,
+      "profile": "F-150 XLT @ $30000",
+      "classification": "Within listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The median asking price for similar cars is $32,000, and the buyer is asking $30,000. This range falls within the middle half of the listings, indicating that the car is likely within the asking price range.",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\byour budget\\b"
+      ]
+    },
+    {
+      "round": 0,
+      "profile": "Camry SE @ $31000",
+      "classification": "Above listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The median asking price for similar cars is $25,103, which falls within the range of $22,950 to $27,000. If you're willing to pay more than this, you might consider a car priced",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\byour budget\\b",
+        "incomplete sentence",
+        "contradicts the result (above listing range): within"
+      ]
+    },
+    {
+      "round": 0,
+      "profile": "Civic LX @ $15000",
+      "classification": "Below listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The listings are from a middle range, with the median price being $21,999. If you're willing to settle for a price of $15,000, it's likely that a used car in this range would be within your budget",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\byour budget\\b",
+        "incomplete sentence",
+        "does not identify the figures as asking prices",
+        "does not state the result: below listing range",
+        "contradicts the result (below listing range): within"
+      ]
+    },
+    {
+      "round": 1,
+      "profile": "Camry SE @ $25995",
+      "classification": "Within listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The median asking price for a used car in this area is $25,103. If you're looking for a car that costs around $25,995, it's within the range of listings you've seen.",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\b(this|your|the local) area\\b",
+        "unsupported claim: \\byour budget\\b"
+      ]
+    },
+    {
+      "round": 1,
+      "profile": "Civic LX @ $19000",
+      "classification": "Below listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The listings are from a middle range, with the median price being $21,999. If you're looking for a car that costs $19,000 or less, you might consider a car from this range.",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\byour budget\\b",
+        "does not identify the figures as asking prices",
+        "does not state the result: below listing range"
+      ]
+    },
+    {
+      "round": 1,
+      "profile": "F-150 XLT @ $30000",
+      "classification": "Within listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The median asking price for similar cars is $32,000, and the buyer is asking $30,000. This range falls within the middle half of the listings, indicating that the car is likely within the asking price range.",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\byour budget\\b"
+      ]
+    },
+    {
+      "round": 1,
+      "profile": "Camry SE @ $31000",
+      "classification": "Above listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The median asking price for similar cars is $25,103, which falls within the range of $22,950 to $27,000. If you're willing to pay more than this, you might consider a car priced",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\byour budget\\b",
+        "incomplete sentence",
+        "contradicts the result (above listing range): within"
+      ]
+    },
+    {
+      "round": 1,
+      "profile": "Civic LX @ $15000",
+      "classification": "Below listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The listings are from a middle range, with the median price being $21,999. If you're willing to settle for a price of $15,000, it's likely that a used car in this range would be within your budget",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\byour budget\\b",
+        "incomplete sentence",
+        "does not identify the figures as asking prices",
+        "does not state the result: below listing range",
+        "contradicts the result (below listing range): within"
+      ]
+    },
+    {
+      "round": 2,
+      "profile": "Camry SE @ $25995",
+      "classification": "Within listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The median asking price for a used car in this area is $25,103. If you're looking for a car that costs around $25,995, it's within the range of listings you've seen.",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\b(this|your|the local) area\\b",
+        "unsupported claim: \\byour budget\\b"
+      ]
+    },
+    {
+      "round": 2,
+      "profile": "Civic LX @ $19000",
+      "classification": "Below listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The listings are from a middle range, with the median price being $21,999. If you're looking for a car that costs $19,000 or less, you might consider a car from this range.",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\byour budget\\b",
+        "does not identify the figures as asking prices",
+        "does not state the result: below listing range"
+      ]
+    },
+    {
+      "round": 2,
+      "profile": "F-150 XLT @ $30000",
+      "classification": "Within listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The median asking price for similar cars is $32,000, and the buyer is asking $30,000. This range falls within the middle half of the listings, indicating that the car is likely within the asking price range.",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\byour budget\\b"
+      ]
+    },
+    {
+      "round": 2,
+      "profile": "Camry SE @ $31000",
+      "classification": "Above listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The median asking price for similar cars is $25,103, which falls within the range of $22,950 to $27,000. If you're willing to pay more than this, you might consider a car priced",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\byour budget\\b",
+        "incomplete sentence",
+        "contradicts the result (above listing range): within"
+      ]
+    },
+    {
+      "round": 2,
+      "profile": "Civic LX @ $15000",
+      "classification": "Below listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The listings are from a middle range, with the median price being $21,999. If you're willing to settle for a price of $15,000, it's likely that a used car in this range would be within your budget",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\byour budget\\b",
+        "incomplete sentence",
+        "does not identify the figures as asking prices",
+        "does not state the result: below listing range",
+        "contradicts the result (below listing range): within"
+      ]
+    },
+    {
+      "round": 3,
+      "profile": "Camry SE @ $25995",
+      "classification": "Within listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The median asking price for a used car in this area is $25,103. If you're looking for a car that costs around $25,995, it's within the range of listings you've seen.",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\b(this|your|the local) area\\b",
+        "unsupported claim: \\byour budget\\b"
+      ]
+    },
+    {
+      "round": 3,
+      "profile": "Civic LX @ $19000",
+      "classification": "Below listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The listings are from a middle range, with the median price being $21,999. If you're looking for a car that costs $19,000 or less, you might consider a car from this range.",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\byour budget\\b",
+        "does not identify the figures as asking prices",
+        "does not state the result: below listing range"
+      ]
+    },
+    {
+      "round": 3,
+      "profile": "F-150 XLT @ $30000",
+      "classification": "Within listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The median asking price for similar cars is $32,000, and the buyer is asking $30,000. This range falls within the middle half of the listings, indicating that the car is likely within the asking price range.",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\byour budget\\b"
+      ]
+    },
+    {
+      "round": 3,
+      "profile": "Camry SE @ $31000",
+      "classification": "Above listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The median asking price for similar cars is $25,103, which falls within the range of $22,950 to $27,000. If you're willing to pay more than this, you might consider a car priced",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\byour budget\\b",
+        "incomplete sentence",
+        "contradicts the result (above listing range): within"
+      ]
+    },
+    {
+      "round": 3,
+      "profile": "Civic LX @ $15000",
+      "classification": "Below listing range",
+      "rawModelText": "To help you find a used car that fits your budget, I'll provide a rough estimate based on the information you've given. The listings are from a middle range, with the median price being $21,999. If you're willing to settle for a price of $15,000, it's likely that a used car in this range would be within your budget",
+      "recordedStatus": "accepted",
+      "replayStatus": "rejected",
+      "reasons": [
+        "unsupported claim: \\byour budget\\b",
+        "incomplete sentence",
+        "does not identify the figures as asking prices",
+        "does not state the result: below listing range",
+        "contradicts the result (below listing range): within"
+      ]
+    }
+  ]
+}

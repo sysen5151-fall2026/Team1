@@ -2,7 +2,7 @@
 
 One table for the whole product: need → requirement → function and flow → module → test, with the divergence record for any element whose realization differs from its specification. It merges `docs/traceability.md` (16 SRD leaves, 4 draft NFRs, 20 CE requirements), the R3 control from Chapter 12 and the Chapter 13 integration elements. Model IDs follow the SRD baseline and the Architecture Definition (Form) report. The module audit below the table shows that every source module traces to at least one row.
 
-**Test identifiers.** LC01–LC22 `scripts/verify_core.cjs` (in output order); P01–P12 `tests/pmc2.test.cjs`; L01–L05 `tests/lurui.test.cjs`; R3-01–R3-28 `tests/r3_guard.test.cjs` (14 cases on each route); I01–I20 `tests/integration.test.cjs`; B01–B05 `scripts/browser_ch13.py`; LD `scripts/load_ch13.cjs`; RM `scripts/real_model_ch13.cjs`. All are run by `npm test` except B, LD and RM, whose outputs are in `docs/evidence/ch13-*`.
+**Test identifiers.** LC01–LC22 `scripts/verify_core.cjs` (in output order); P01–P12 `tests/pmc2.test.cjs`; L01–L05 `tests/lurui.test.cjs`; R3-01–R3-28 `tests/r3_guard.test.cjs` (14 cases on each route); I01–I21 `tests/integration.test.cjs`; B01–B05 `scripts/browser_ch13.py`; LD `scripts/load_ch13.cjs`; RM `scripts/real_model_ch13.cjs`. All are run by `npm test` except B, LD and RM, whose outputs are in `docs/evidence/ch13-*`.
 
 | Row | Need → stakeholder requirement | System or component requirement | Function and flow | Implementing module | Test | Divergence |
 |---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ One table for the whole product: need → requirement → function and flow → 
 | T24 | N-BUY-03, N-SEL-02, N-OPS-01/02 | CE-N01–N03 (Component 2.1.1–2.1.3) | P2 provenance and retention; P5 display; P6 gate | `core.js` context, decidePublication, match provenance | P05, LC17, I01 | — |
 | T25 | N-BUY-02/03 → StR-BUY-02/03 | R3 evidence-integrity control (risk 319876) | F.2.2 → F.2.3; D02 accepted or D09 → O4 | `core.js` guardEvidencePackage | R3-01–R3-28 | DR-02 |
 | T26 | N-BUY-03 → StR-BUY-03 | SRD 1.2.8 and 1.2.3 via INT.3: plain-language explanation | F.2.5/P5; D03 → explanation (INT-IO2) | `integration/model-adapter.cjs` (INT-A3); `integration/model.lock.json` | I06–I11, RM | DR-05 |
-| T27 | N-BUY-02/03 → StR-BUY-02/03 | SRD 1.2.8, 1.2.3; containment of model output (INT.3 exit) | F.2.5/P5; INT-IO2 Checked Explanation or Fallback | `integration/output-checker.cjs` (INT-A4) | I01–I05, I19, B01, B02, RM | DR-07 |
+| T27 | N-BUY-02/03 → StR-BUY-02/03 | SRD 1.2.8, 1.2.3; containment of model output (INT.3 exit) | F.2.5/P5; INT-IO2 Checked Explanation or Fallback | `integration/output-checker.cjs` (INT-A4) | I01–I05, I19, I21, B01, B02, RM | DR-07 |
 | T28 | N-BUY-01/02 → StR-BUY-01/02 | SRD 1.4.1, 1.2.2 via INT.4: versioned REST transport (R9, R10 stubs) | F.2.1–F.2.5 transport; INT-IO3 → INT-IO4 | `integration/server.cjs` (INT-A5); `api-v1.yaml`; `routetable.md` | I12–I18, I20, LD | DR-05, DR-08 |
 | T29 | N-BUY-01/02/03 → StR-BUY-01/02/03 | SRD 1.1.4, 1.1.5, 1.2.3, 1.2.8 via INT.5: buyer front end | F.2.1/P1, F.2.5/P5; INT-IO4 → O2/O4 | `integration/buyer.html` | I17, B01–B05 | — |
 

@@ -6,12 +6,12 @@ CarFair helps used-car buyers and private sellers interpret historical comparabl
 
 ## Chapter 13: run the integrated product
 
-One command serves the buyer front end, the REST API (`POST /api/v1/buyer`), the bundled 19,200-record snapshot and the local language model behind a checked adapter. Tested on a clean checkout with Node.js 22.23.5 (pinned in `.nvmrc`; 22.x and 24.x accepted). There are no npm dependencies, so no install step is needed.
+One command serves the buyer front end, the REST API (`POST /api/v1/buyer`), the bundled 19,200-record snapshot and the local language model behind a checked adapter. Tested on clean checkouts with Node.js 22.23.5 (pinned in `.nvmrc`) and on macOS with Node.js 26.14.0. There are no npm dependencies, so no install step is needed.
 
 ```sh
 git clone https://github.com/sysen5151-fall2026/Team1.git && cd Team1
 node --version            # expect v22.x or v24.x
-npm test                  # 22 logic checks + 65 Node tests, including 28 R3 and 20 integration tests
+npm test                  # 22 logic checks + 66 Node tests, including 28 R3 and 21 integration tests
 npm run serve             # http://127.0.0.1:8765/
 ```
 

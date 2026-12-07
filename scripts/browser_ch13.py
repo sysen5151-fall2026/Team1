@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EVID = os.path.join(ROOT, 'docs', 'evidence')
-GOOD = 'Based on 44 historical asking-price listings, the middle half fall between $22,950 and $27,000; these are asking prices, not sale prices.'
+GOOD = 'Your asking price of $25,995 is within the middle half of 44 comparable historical asking prices, $22,950 to $27,000; these are asking prices, not sale prices.'
 WRONG = 'Comparable Camry SE listings sold for $31,500, so this is a guaranteed bargain.'
 CASES = [
     ('model-accepted', GOOD, {}, 'accepted'),
