@@ -1,24 +1,27 @@
-# Chapter 13 clean-machine run (fresh clone + README steps)
-# Machine: Linux aarch64, 4 CPUs, Node v22.23.5, npm 10.9.9; no prior checkout; no npm install
-# Recorded 2026-12-07T04:57:05Z; commit 2f102cc
+# Chapter 13 clean-machine run (fresh clone from GitHub + README steps)
+# Machine: Linux aarch64, 4 CPUs, Node v22.23.5, npm 10.9.9; no prior checkout; no npm install; no Ollama
+# Recorded 2026-12-07T05:42:56Z; commit d8003dc (branch ch13-integration)
 ## npm test
   "passed": 22,
   "total": 22,
-# tests 65
-# pass 65
+# tests 66
+# pass 66
 # fail 0
 ## npm run check:integration
-accepted 200 {"low":22000,"high":26000,"median":24000} Three historical asking-price listings put the middle half between $22,000 and $26,000; these are asking prices, not sale prices.
+accepted 200 {"low":22000,"high":26000,"median":24000} Your asking price of $25,995 is within the middle half of 3 historical asking prices, $22,000 to $26,000; these are asking prices, not sale prices.
 rejected 200 {"low":22000,"high":26000,"median":24000} Based on 3 historical asking-price listings, the middle half fall between $22,000 and $26,000 (median $24,000). Your asking price of $25,995 is within listing range. These are asking prices, not sale prices.
 unavailable 200 {"low":22000,"high":26000,"median":24000} Based on 3 historical asking-price listings, the middle half fall between $22,000 and $26,000 (median $24,000). Your asking price of $25,995 is within listing range. These are asking prices, not sale prices.
 skipped 200 null Please provide: Model year, Manufacturer, Model, Mileage, Region, Asking price.
-accepted 200 {"low":22000,"high":26000,"median":24000} Three historical asking-price listings put the middle half between $22,000 and $26,000; these are asking prices, not sale prices.
+accepted 200 {"low":22000,"high":26000,"median":24000} Your asking price of $25,995 is within the middle half of 3 historical asking prices, $22,000 to $26,000; these are asking prices, not sale prices.
 rejected 200 {"low":22000,"high":26000,"median":24000} Based on 3 historical asking-price listings, the middle half fall between $22,000 and $26,000 (median $24,000). Your asking price of $25,995 is within listing range. These are asking prices, not sale prices.
 unavailable 200 {"low":22000,"high":26000,"median":24000} Based on 3 historical asking-price listings, the middle half fall between $22,000 and $26,000 (median $24,000). Your asking price of $25,995 is within listing range. These are asking prices, not sale prices.
 skipped 200 null Please provide: Model year, Manufacturer, Model, Mileage, Region, Asking price.
+## npm run replay -- docs/evidence/ch13-real-model-run1.json
+{"requests":20,"recordedAccepted":20,"replayAccepted":0,"replayRejected":20} -> docs/evidence/ch13-real-model-run1-replay.json
 ## npm run serve, then curl
-CarFair buyer service: http://127.0.0.1:8765/  (model qwen2.5:0.5b, digest not pinned)
-{"status":"ok","snapshot":{"source":"Used Cars Dataset by Andrei Novikov","version":"bundled-2026-10-05","records":19200},"model":{"name":"qwen2.5:0.5b","pinnedDigest":null}}
+CarFair buyer service: http://127.0.0.1:8765/  (model qwen2.5:0.5b @a8b0c5157701)
+{"status":"ok","snapshot":{"source":"Used Cars Dataset by Andrei Novikov","version":"bundled-2026-10-05","records":19200},"model":{"name":"qwen2.5:0.5b","pinnedDigest":"a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67"}}
 {"requestId":"CF-00001","status":"supported","totalMatches":44,"range":{"low":22950,"high":27000,"median":25103},"classification":"Within listing range","version":"bundled-2026-10-05","modelStatus":"unavailable","modelReason":"model-unavailable","explanationSource":"deterministic-fallback"}
 GET / -> 200
 GET /app/ -> 200
+(server stopped)

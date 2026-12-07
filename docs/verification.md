@@ -12,7 +12,8 @@ Branch `ch13-integration`: main `cc1f22d` merged with PR 8 `2c4c269`, plus the C
 | Browser end to end | `python3 scripts/browser_ch13.py` | 5 of 5 cases in headless Chrome; rejected model text never displayed | [ch13-browser.json](evidence/ch13-browser.json) |
 | Real language model, run 1 (checker v1) | `npm run real-model` | Apple M1 Pro, Ollama 0.40.21, qwen2.5:0.5b digest a8b0c515…: 20/20 accepted, but several sentences were wrong in meaning (D-12) | [run 1](evidence/ch13-real-model-run1.json) |
 | Run 1 replayed with checker v2 | `npm run replay -- docs/evidence/ch13-real-model-run1.json` | 0/20 accepted: every wrong sentence rejected | [replay](evidence/ch13-real-model-run1-replay.json) |
-| Real language model, run 2 (checker v2) | `npm run real-model` | Recorded on the same Mac after the fix | [run 2](evidence/ch13-real-model.json) |
+| Real language model, run 2 (checker v2) | `npm run real-model` | Same Mac: 20/20 accepted; all five distinct sentences checked by hand as correct; model p50 343 ms, p95 439 ms | [run 2](evidence/ch13-real-model.json) |
+| Fresh clone on a second machine | README steps | Linux ARM64, Node 22.23.5, commit d8003dc: 22 + 66 passed; replay 0/20; Camry SE over HTTP 44 matches | [clean machine](evidence/ch13-clean-machine.txt) |
 
 The load and browser runs replace the model with a test double so that the outcomes are repeatable; the real-model run records actual model behaviour.
 
