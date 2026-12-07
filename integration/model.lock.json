@@ -1,7 +1,9 @@
 {
   "model": "qwen2.5:0.5b",
-  "digest": "",
-  "ollamaVersion": "",
-  "license": "Apache-2.0 (Qwen2.5 0.5B)",
-  "note": "digest and ollamaVersion are written by `npm run real-model` on the first accepted real-model run; the adapter refuses any other installed model once a digest is set"
+  "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+  "ollamaVersion": "0.40.21",
+  "quantization": "Q4_K_M",
+  "parameterSize": "494.03M",
+  "license": "Apache-2.0 (Qwen2.5 0.5B; see the model license shipped with Ollama)",
+  "pinnedOn": "2026-12-07"
 }
