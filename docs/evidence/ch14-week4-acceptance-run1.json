@@ -1,0 +1,246 @@
+{
+  "activity": "A09",
+  "plan": "docs/ch14-analysis-plan.md (commit d609a90)",
+  "criteriaSource": "SPEC.md at 62b7672 (Milestone 1, 5 Oct 2026)",
+  "recordedAt": "2026-12-07T14:45:56+00:00",
+  "browser": "Chrome 158.0.8127.88 headless, 1366x900",
+  "profile": {
+    "year": 2020,
+    "make": "Toyota",
+    "model": "Camry SE",
+    "mileage": 45000,
+    "askingPrice": 25000
+  },
+  "oracle": {
+    "total": 47,
+    "low": 23000,
+    "high": 27400,
+    "classification": "Within"
+  },
+  "summary": {
+    "criteria": 19,
+    "passed": 16,
+    "failed": 3
+  },
+  "results": [
+    {
+      "story": "StR-BUY-01",
+      "criterion": "Each required field can be entered or selected.",
+      "passed": true,
+      "observed": {
+        "year": "2020",
+        "make": "Toyota",
+        "model": "Camry SE",
+        "mileage": "45000",
+        "region": "US-national",
+        "askingPrice": "25000"
+      },
+      "disposition": ""
+    },
+    {
+      "story": "StR-BUY-01",
+      "criterion": "Fuel type can be left unrestricted.",
+      "passed": false,
+      "observed": {
+        "defaultOption": [
+          "",
+          "Any fuel type"
+        ],
+        "supportedResultWithAnyFuel": false
+      },
+      "disposition": ""
+    },
+    {
+      "story": "StR-BUY-01",
+      "criterion": "The submitted profile is reflected in the resulting vehicle summary.",
+      "passed": true,
+      "observed": {
+        "expectedSummary": "2020 Toyota Camry SE · 45,000 miles · asking $25,000"
+      },
+      "disposition": ""
+    },
+    {
+      "story": "StR-BUY-01",
+      "criterion": "Invalid input is handled according to SPEC-FR-01.",
+      "passed": true,
+      "observed": {
+        "missing make": {
+          "message": "Please provide: Manufacturer, Model.",
+          "rangeShown": false
+        },
+        "negative mileage": {
+          "message": "Mileage must be a whole number of zero or more miles.",
+          "rangeShown": false
+        },
+        "zero asking price": {
+          "message": "Asking price must be a positive amount in USD.",
+          "rangeShown": false
+        },
+        "noninteger year": {
+          "message": "Model year must be a whole year between 1900 and 2100.",
+          "rangeShown": false
+        }
+      },
+      "disposition": ""
+    },
+    {
+      "story": "StR-BUY-02",
+      "criterion": "The result includes lower and upper price bounds in USD.",
+      "passed": true,
+      "observed": {
+        "expectedRange": "$23,000 – $27,400"
+      },
+      "disposition": ""
+    },
+    {
+      "story": "StR-BUY-02",
+      "criterion": "The asking-price assessment agrees with the displayed bounds.",
+      "passed": true,
+      "observed": {
+        "shown": "Within listing range",
+        "expected": "Within listing range",
+        "askingPrice": 25000
+      },
+      "disposition": ""
+    },
+    {
+      "story": "StR-BUY-02",
+      "criterion": "The result identifies the number of matching comparable records.",
+      "passed": true,
+      "observed": {
+        "expectedTotal": 47
+      },
+      "disposition": ""
+    },
+    {
+      "story": "StR-BUY-02",
+      "criterion": "Displayed comparable records satisfy the documented selection rules.",
+      "passed": true,
+      "observed": {
+        "displayed": 10,
+        "violations": []
+      },
+      "disposition": ""
+    },
+    {
+      "story": "StR-BUY-02",
+      "criterion": "The result does not imply that historical asking prices are verified sale prices.",
+      "passed": true,
+      "observed": {
+        "limitationShown": true
+      },
+      "disposition": ""
+    },
+    {
+      "story": "StR-BUY-03",
+      "criterion": "The dataset name or source link.",
+      "passed": true,
+      "observed": {},
+      "disposition": ""
+    },
+    {
+      "story": "StR-BUY-03",
+      "criterion": "The historical data date.",
+      "passed": true,
+      "observed": {},
+      "disposition": ""
+    },
+    {
+      "story": "StR-BUY-03",
+      "criterion": "The selection criteria used.",
+      "passed": true,
+      "observed": {},
+      "disposition": ""
+    },
+    {
+      "story": "StR-BUY-03",
+      "criterion": "A statement that listing prices are not verified sale prices.",
+      "passed": true,
+      "observed": {},
+      "disposition": ""
+    },
+    {
+      "story": "StR-BUY-03",
+      "criterion": "A statement that the result is not a certified appraisal.",
+      "passed": false,
+      "observed": {
+        "inResultPanel": false,
+        "inPageFooter": true
+      },
+      "disposition": "Not met as written: the statement is in the page footer on every view, not in the result panel. Later baselines (SRD 1.2.8, PMC2 AC-08) dropped this item; disposition in Section 6 of the report."
+    },
+    {
+      "story": "StR-BUY-04",
+      "criterion": "Two distinct returned candidates can be selected.",
+      "passed": false,
+      "observed": {
+        "selectableReturnedRecords": 0,
+        "actualFlow": "save candidate A from the buyer profile, enter candidate B as a second profile"
+      },
+      "disposition": "Not met as written: returned comparable records cannot be selected. SRD 1.1.1 (Accept second vehicle profile) replaced this Week 4 wording in the System Requirements baseline, and the product compares two buyer profiles. Disposition in Section 6."
+    },
+    {
+      "story": "StR-BUY-04",
+      "criterion": "Both candidate identifiers are shown.",
+      "passed": true,
+      "observed": {
+        "header": [
+          "Factor",
+          "Candidate A",
+          "Candidate B"
+        ]
+      },
+      "disposition": ""
+    },
+    {
+      "story": "StR-BUY-04",
+      "criterion": "Displayed values correspond to the selected records.",
+      "passed": true,
+      "observed": {
+        "Vehicle": [
+          "2020 Toyota Camry SE",
+          "2020 Toyota Camry LE"
+        ],
+        "Asking price": [
+          "$25,000",
+          "$23,500"
+        ],
+        "Mileage": [
+          "45,000 miles",
+          "40,000 miles"
+        ]
+      },
+      "disposition": ""
+    },
+    {
+      "story": "StR-BUY-04",
+      "criterion": "The comparison includes listing price, mileage, and available vehicle attributes.",
+      "passed": true,
+      "observed": {
+        "rows": [
+          "Vehicle",
+          "Asking price",
+          "Mileage",
+          "Region",
+          "Profile condition",
+          "Source condition flags",
+          "Comparable listing range",
+          "Evidence found",
+          "Request / source version"
+        ]
+      },
+      "disposition": ""
+    },
+    {
+      "story": "StR-BUY-04",
+      "criterion": "Missing or unknown information is distinguishable from confirmed information.",
+      "passed": true,
+      "observed": {
+        "unavailableCells": 2,
+        "allMarkedMissing": true
+      },
+      "disposition": ""
+    }
+  ],
+  "note": "Run 1. The fuel-type failure was a script defect: innerText returns the CSS-uppercased label, and the script compared it case-sensitively. Fixed in the script (criterion unchanged) and rerun; see ch14-week4-acceptance.json."
+}

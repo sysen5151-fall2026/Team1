@@ -1,0 +1,105 @@
+{
+  "activity": "A10",
+  "plan": "docs/ch14-analysis-plan.md (commit d609a90)",
+  "recordedAt": "2026-12-07T14:44:37+00:00",
+  "seed": 5151,
+  "limitSeconds": 5.0,
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+  },
+  "distributions": {
+    "baseline": {
+      "B2 P1 validates buyer request": [
+        0.02,
+        0.005
+      ],
+      "B3 P2.1 forms query": [
+        0.01,
+        0.002
+      ],
+      "B4 P2.2 filters snapshot": [
+        0.05,
+        0.01
+      ],
+      "B5 P2.3 classifies evidence": [
+        0.01,
+        0.002
+      ],
+      "B6 P3 assesses asking price": [
+        0.015,
+        0.003
+      ],
+      "B7 P5 presents price assessment": [
+        0.1,
+        0.02
+      ]
+    },
+    "alternative": {
+      "B2 P1 validates buyer request": [
+        0.02,
+        0.005
+      ],
+      "B3 P2.1 forms query": [
+        0.01,
+        0.002
+      ],
+      "A4 Index module looks up candidates": [
+        0.005,
+        0.001
+      ],
+      "A5 P2.2 applies remaining filters": [
+        0.015,
+        0.003
+      ],
+      "B5 P2.3 classifies evidence": [
+        0.01,
+        0.002
+      ],
+      "B6 P3 assesses asking price": [
+        0.015,
+        0.003
+      ],
+      "B7 P5 presents price assessment": [
+        0.1,
+        0.02
+      ]
+    }
+  },
+  "results": {
+    "baseline": {
+      "replications": 10000,
+      "exceed5s": 0,
+      "exceedUpper95": 0.00029952835977661195,
+      "meanMs": 205.09,
+      "mean95CI": [
+        204.63,
+        205.55
+      ],
+      "sdMs": 23.51,
+      "p99Ms": 261.01,
+      "maxMs": 292.78,
+      "innoslateCh10MeanMs": 201.1,
+      "meanWithin10pctOfInnoslate": true,
+      "pass": true
+    },
+    "alternative": {
+      "replications": 10000,
+      "exceed5s": 0,
+      "exceedUpper95": 0.00029952835977661195,
+      "meanMs": 174.84,
+      "mean95CI": [
+        174.42,
+        175.26
+      ],
+      "sdMs": 21.38,
+      "p99Ms": 224.6,
+      "maxMs": 257.9,
+      "innoslateCh10MeanMs": 176.0,
+      "meanWithin10pctOfInnoslate": true,
+      "pass": true
+    }
+  },
+  "verdict": "PASS"
+}
