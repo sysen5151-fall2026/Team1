@@ -1,4 +1,37 @@
-# PMC2 verification record
+# CarFair verification record
+
+## November 22 R3 and V08 tests
+
+This [review branch](https://github.com/sysen5151-fall2026/Team1/pull/8) checks how CarFair handles wrong records and a missing data source. The team still needs to review the branch, check the deployed app, and rate R3 again in the model. The [risk register](risks.md) lists those steps.
+
+Each command below runs from the repository root. The first two checks use Node.js 18 or later. The V08 check also uses Playwright and Chrome.
+
+| Check | Command | Test record |
+| --- | --- | --- |
+| Existing checks and R3 tests | `npm test` | [Results for all 67 checks](evidence/r3-integration-checks.txt) |
+| Matching results and speed | `node scripts/benchmark_retrieval.cjs --guarded` | [Timing results](evidence/guarded-assessment-summary.json) and [individual times](evidence/guarded-assessment-timings.csv) |
+| V08 outage notice | `node scripts/measure_v08.cjs` | [Browser settings and all 20 trials](evidence/v08-browser.json) |
+
+### R3 checks before pricing
+
+All 67 checks passed. The suite includes 22 original logic checks, 12 PMC2 tests, five Lurui tests from PR 7, and 28 R3 tests. The R3 tests use the same 14 cases for direct search and index search. One case removes the eleventh record from a set of 12 matches. The buyer sees the first ten records. The app uses all 12 prices to calculate the range. Both search methods caught the missing record and returned no price range. Other cases check the request, vehicle, data version, record order, duplicate IDs, and the year, mileage, and trim limits.
+
+### Speed of the two search methods
+
+Both search methods returned the expected results for all eight cases on the same 19,200 listings. The benchmark timed two steps. The first ended when the app returned the full list of matches in order. The second covered the full buyer check, from reading the buyer's inputs to returning the result. Each method ran 800 times for each step.
+
+| Median time on the test computer | Direct search | Index search |
+| --- | ---: | ---: |
+| Ordered list of matches | 0.47370 ms | 0.00280 ms |
+| Full buyer check | 1.26010 ms | 0.43735 ms |
+
+### V08 time to the first visible notice
+
+The V08 test used a 2020 Toyota Camry SE and simulated an outage on the local app. Each trial started with the listings already loaded. The test switched off the data source before the buyer submitted the form. The timer started at submission and stopped when Chrome 157 first drew the notice text inside the visible part of the page. Chrome's Element Timing API supplied that time. The [November 19 check](evidence/deployed_browser_r1.json) measured a different interval. Its 289 ms included the time the test tool took to capture the page after the click.
+
+The test ran each search method five times at each screen size (1440 × 900 and 390 × 844). All 20 trials showed the retry notice in 9.1–11.9 ms. The limit was 10 seconds. The app showed no price range during any outage. When the test switched the source back on, the same car again had 44 matches and a range of $22,950–$27,000.
+
+## November 3 PMC2 verification record
 
 Executed November 3, 2026 (America/New_York), by Codex automated checks/browser interaction. Human team review is still to be performed. This is prototype evidence, not a signed requirement acceptance or a saved-model verification result.
 
@@ -25,7 +58,7 @@ A subsequent-query retention check is executed in the logic suite. Browser obser
 
 ## Source parity
 
-All five runtime/interface files plus the data asset were byte-compared with the current deployment; see [source-recovery.json](evidence/source-recovery.json). The deployed source ZIP is preserved at `app/downloads/CarFair_Source_and_README.zip` so the existing download link works locally. That ZIP is the recovered standalone November 2 bundle, not the entire updated course repository; use GitHub Download ZIP for the full PMC2 repository.
+All five runtime/interface files plus the data asset were byte-compared with the deployment observed on November 3; see [source-recovery.json](evidence/source-recovery.json). The deployed source ZIP is preserved at `app/downloads/CarFair_Source_and_README.zip` so the existing download link works locally. That ZIP is the recovered standalone November 2 bundle, not the entire updated course repository; use GitHub Download ZIP for the full PMC2 repository.
 
 ## Still not verified
 

@@ -213,3 +213,7 @@ At the user’s request, revised the demonstration guide into a concise English 
 The requirement-derived test file initially passed 1 of 5 tests against the downloaded implementation. The outage flag worked. An empty source was classified as out of scope and the index APIs were absent. After implementation, all five tests passed. Actual source availability at browser startup is also checked by the app's missing-data banner and disabled submit controls. The tests exercise the callable assessment engine.
 
 The candidate keeps the direct route as the default. The browser's `retrieval=indexed` query option uses the indexed engine with the current active snapshot. A previously created index cannot supply records for a new snapshot. The same eligibility, filters, tie-break rules and evidence rendering apply across both alternatives. Team scoring, trade rationale, and approval are recorded by the team.
+
+## November 22 R3 integration and V08 measurement
+
+AI-assisted work started with Hongyu Pan's main-based R3 patch and the recorded decision workbook. The integration added duplicate-ID and record-boundary checks, tested both retrieval routes, and measured buyer submission to the first visible outage notice. That browser test found the notice below the desktop viewport. A scoped scroll fixed the display issue. The [verification record](verification.md) links the executed tests and raw measurements. Team review of the implementation and residual risk rating is pending in [PR 8](https://github.com/sysen5151-fall2026/Team1/pull/8).

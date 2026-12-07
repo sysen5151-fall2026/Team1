@@ -94,6 +94,9 @@
     const title=seller?'Your listing-price recommendation':'Your asking-price assessment';
     const metrics=r.range?`<div class="metrics"><div class="metric"><div class="metric-label">${seller?'Recommended listing range':'Comparable listing-price range'}</div><div class="metric-value">${money(r.range.low)} – ${money(r.range.high)}</div><div class="metric-sub">Interquartile range of all ${number(r.totalMatches)} matching listings, rounded to $50.</div></div><div class="metric classification ${r.classification.startsWith('Above')?'above':r.classification.startsWith('Below')?'below':''}"><div class="metric-label">Asking-price context</div><div class="metric-value">${esc(r.classification)}</div><div class="metric-sub">Your asking price: ${money(r.profile.askingPrice)}</div></div></div>`:`<div class="notice error"><b>Assessment unavailable.</b> ${esc(r.message)}</div>`;
     box.innerHTML=`<section class="card"><div class="section-heading"><div><div class="section-kicker">${seller?'SELLER RECOMMENDATION':'BUYER RESULT'}</div><h2>${title}</h2><p class="section-note">${esc(brief(r.profile))}</p></div><span class="pill">${esc(r.requestId)}</span></div>${metrics}${r.range?`<p class="small muted">${esc(r.message)} ${number(r.matches.length)} supporting records displayed / ${number(r.totalMatches)} matches found.</p>`:''}${r.range?recordsTable(r):''}${disclosures(r)}${r.range&&!seller?'<div class="actions"><button class="btn secondary" id="saveCandidateA" type="button">Save as candidate A & compare →</button></div>':''}<details><summary>How this result is calculated</summary><p>Filter the active snapshot using the displayed criteria, then calculate the 25th and 75th percentiles of all matching listing prices using linear interpolation. Round the endpoints to $50. The displayed records are the closest matches, capped at ten. No adjustment is made for condition, location, inflation or current market changes.</p></details><div class="provenance-strip"><span>${esc(r.context.version)}</span><span>As of ${esc(r.context.asOf)}</span><span>${esc(r.context.license)}</span></div></section>`;
+    if(prefix==='buyer' && r.status==='source-unavailable'){
+      box.querySelector('.notice.error').scrollIntoView({block:'nearest',behavior:'instant'});
+    }
     if(r.range&&!seller)$('saveCandidateA').addEventListener('click',()=>{
       candidateA=clone(r.profile);$('candidateASummary').textContent='Saved candidate A: '+brief(candidateA);$('comparisonSection').hidden=false;$('comparisonOutput').innerHTML='';example('comparison',true);$('comparisonSection').scrollIntoView({behavior:'smooth'});
     });
@@ -114,7 +117,7 @@
     event.preventDefault();if(!candidateA)return;
     const a=assessActive(candidateA,'comparison','candidate-A');
     const b=assessActive(readProfile('comparison'),'comparison','candidate-B');
-    const bad=[a,b].find(r=>['guidance','out-of-scope','source-unavailable'].includes(r.status));
+    const bad=[a,b].find(r=>['guidance','out-of-scope','source-unavailable','evidence-mismatch'].includes(r.status));
     $('comparisonOutput').innerHTML='';
     if(bad){notice('comparisonGuidance',bad.message);evidence({scenario:'two-vehicle comparison unavailable',results:[compact(a),compact(b)],trace:[...a.trace,...b.trace]});return;}
     notice('comparisonGuidance','');
