@@ -54,9 +54,10 @@ function armPaintProbe() {
 }
 
 async function selectSource(page, available) {
-  await page.locator('button[data-view="evidence"]').click();
+  await page.locator('#siteMore summary').click();
+  await page.locator('[data-view="evidence"]').click();
   await page.locator('#sourceAvailable').setChecked(available);
-  await page.locator('button[data-view="buyer"]').click();
+  await page.locator('.site-nav [data-view="buyer"]').click();
 }
 
 async function runTrial(page, mode, viewportName, trial) {
@@ -64,6 +65,8 @@ async function runTrial(page, mode, viewportName, trial) {
   const url = new URL(target);
   if (mode === 'indexed') url.searchParams.set('retrieval', 'indexed');
   await page.goto(url.href);
+  await page.locator('.site-nav [data-view="buyer"]').click();
+  await page.locator('#buyerExample').click();
   const submit = page.locator('#buyerForm button[type=submit]');
   const metrics = page.locator('#buyerResult .metric-value');
   const execution = async () => JSON.parse(await page.locator('#executionJson').textContent());
@@ -138,3 +141,4 @@ async function main() {
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });
+

@@ -14,7 +14,7 @@ const {createOllamaAdapter} = require('./model-adapter.cjs');
 
 const APP_DIR = path.join(__dirname, '../app');
 const MAX_BODY = 8192;
-const STATIC_TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.zip': 'application/zip', '.png': 'image/png'};
+const STATIC_TYPES = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.zip': 'application/zip', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8'};
 const STUBS = {'/api/v1/seller': 'Seller recommendation', '/api/v1/comparisons': 'Two-vehicle comparison', '/api/v1/publications': 'Dataset publication'};
 
 function bundledSnapshot() {
@@ -56,7 +56,11 @@ function createServer(snapshot, adapter = createOllamaAdapter(), options = {}) {
         return send(200, {status: 'ok', snapshot: {source: snapshot.sourceName, version: snapshot.version, records: snapshot.records.length},
           model: {name: adapter.settings ? adapter.settings.model : 'injected', pinnedDigest: adapter.settings ? adapter.settings.digest || null : null}});
       }
-      if (req.method === 'GET' && (url.pathname === '/app' || url.pathname.startsWith('/app/'))) {
+      if (req.method === 'GET' && url.pathname === '/app') {
+        res.writeHead(302, {Location: '/app/' + url.search});
+        return res.end();
+      }
+      if (req.method === 'GET' && url.pathname.startsWith('/app/')) {
         const rel = decodeURIComponent(url.pathname.slice(5)) || 'index.html';
         const file = path.resolve(APP_DIR, rel);
         if (!file.startsWith(APP_DIR + path.sep) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return send(404, {error: 'Unknown route'});

@@ -20,12 +20,20 @@
     return items.map(([label,value]) => `<div class="metadata-item"><span>${esc(label)}</span><strong>${esc(value || 'Not recorded in original index')}</strong></div>`).join('');
   }
   function notice(id,message,kind='error') {const el=$(id);el.textContent=message;el.className='notice '+kind;el.hidden=!message;}
-  function showView(view, focus=false) {
-    const allowed=['buyer','seller','operator','evidence']; if (!allowed.includes(view)) view='buyer';
-    document.querySelectorAll('.workspace-view').forEach(el=>el.hidden=el.id!=='view-'+view);
-    document.querySelectorAll('[data-view]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.view===view)));
-    history.replaceState(null,'','#'+view);
-    if(focus){$('workspace').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
+  function showView(view, moveFocus = false) {
+    const panel = $('view-' + view) || $('view-home');
+    document.querySelectorAll('.workspace-view').forEach(section => {
+      section.hidden = section !== panel;
+    });
+    document.querySelectorAll('.site-nav [data-view]').forEach(link => {
+      if (link.dataset.view === view) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+    $('siteMore').open = false;
+    if (moveFocus) {
+      panel.querySelector('h1').focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
   }
   function buildModels() {
     models={}; for(const r of active.records){(models[r.manufacturer] ||= new Set()).add(r.model);}
@@ -50,6 +58,7 @@
       `<div class="field full" id="${prefix}-noteBox" hidden><label for="${prefix}-conditionNote">User-reported condition note</label><textarea id="${prefix}-conditionNote" name="conditionNote" maxlength="500" placeholder="For example: seller reports recent tire replacement."></textarea><p class="hint">Not verified. Does not change the calculated range.</p></div>`;
     $(prefix+'-make').addEventListener('change',()=>updateModels(prefix));
     $(prefix+'-condition').addEventListener('change',()=>$(prefix+'-noteBox').hidden=$(prefix+'-condition').value!=='user-reported');
+    setProfile(prefix, { region: 'US-national' });
   }
   function readProfile(prefix){const p={};for(const k of KEYS)p[k]=$(prefix+'-'+k).value;return p;}
   function setProfile(prefix,p) {
@@ -92,18 +101,18 @@
     notice(prefix+'Guidance','');
     const seller=prefix==='seller';
     const title=seller?'Your listing-price recommendation':'Your asking-price assessment';
-    const metrics=r.range?`<div class="metrics"><div class="metric"><div class="metric-label">${seller?'Recommended listing range':'Comparable listing-price range'}</div><div class="metric-value">${money(r.range.low)} – ${money(r.range.high)}</div><div class="metric-sub">Interquartile range of all ${number(r.totalMatches)} matching listings, rounded to $50.</div></div><div class="metric classification ${r.classification.startsWith('Above')?'above':r.classification.startsWith('Below')?'below':''}"><div class="metric-label">Asking-price context</div><div class="metric-value">${esc(r.classification)}</div><div class="metric-sub">Your asking price: ${money(r.profile.askingPrice)}</div></div></div>`:`<div class="notice error"><b>Assessment unavailable.</b> ${esc(r.message)}</div>`;
-    box.innerHTML=`<section class="card"><div class="section-heading"><div><div class="section-kicker">${seller?'SELLER RECOMMENDATION':'BUYER RESULT'}</div><h2>${title}</h2><p class="section-note">${esc(brief(r.profile))}</p></div><span class="pill">${esc(r.requestId)}</span></div>${metrics}${r.range?`<p class="small muted">${esc(r.message)} ${number(r.matches.length)} supporting records displayed / ${number(r.totalMatches)} matches found.</p>`:''}${r.range?recordsTable(r):''}${disclosures(r)}${r.range&&!seller?'<div class="actions"><button class="btn secondary" id="saveCandidateA" type="button">Save as candidate A & compare →</button></div>':''}<details><summary>How this result is calculated</summary><p>Filter the active snapshot using the displayed criteria, then calculate the 25th and 75th percentiles of all matching listing prices using linear interpolation. Round the endpoints to $50. The displayed records are the closest matches, capped at ten. No adjustment is made for condition, location, inflation or current market changes.</p></details><div class="provenance-strip"><span>${esc(r.context.version)}</span><span>As of ${esc(r.context.asOf)}</span><span>${esc(r.context.license)}</span></div></section>`;
-    if(prefix==='buyer' && r.status==='source-unavailable'){
+    const metrics=r.range?`<div class="metrics"><div class="metric"><div class="metric-label">${seller?'Recommended listing range':'Comparable listing-price range'}</div><div class="metric-value">${money(r.range.low)} – ${money(r.range.high)}</div><div class="metric-sub">Middle half of asking prices from ${number(r.totalMatches)} matches, rounded to $50.</div></div><div class="metric classification ${r.classification.startsWith('Above')?'above':r.classification.startsWith('Below')?'below':''}"><div class="metric-label">Asking-price context</div><div class="metric-value">${esc(r.classification)}</div><div class="metric-sub">Your asking price: ${money(r.profile.askingPrice)}</div></div></div>`:`<div class="notice error"><b>Assessment unavailable.</b> ${esc(r.message)}</div>`;
+    box.innerHTML=`<section class="card"><div class="section-heading"><div><div class="section-kicker">${seller?'SELLER RECOMMENDATION':'BUYER RESULT'}</div><h2>${title}</h2><p class="section-note">${esc(brief(r.profile))}</p></div><span class="pill">${esc(r.requestId)}</span></div>${metrics}${r.range?`<p class="small muted">${esc(r.message)} ${number(r.matches.length)} supporting records displayed / ${number(r.totalMatches)} matches found.</p>`:''}${r.range?recordsTable(r):''}${disclosures(r)}${r.range&&!seller?'<div class="actions"><button class="btn secondary" id="saveCandidateA" type="button">Compare with another vehicle →</button></div>':''}<details><summary>How this result is calculated</summary><p>Filter the active snapshot using the displayed criteria, then calculate the 25th and 75th percentiles of all matching listing prices using linear interpolation. Round the endpoints to $50. The displayed records are the closest matches, capped at ten. No adjustment is made for condition, location, inflation or current market changes.</p></details><div class="provenance-strip"><span>${esc(r.context.version)}</span><span>As of ${esc(r.context.asOf)}</span><span>${esc(r.context.license)}</span></div></section>`;
+    if(prefix==='buyer'&&r.status==='source-unavailable'){
       box.querySelector('.notice.error').scrollIntoView({block:'nearest',behavior:'instant'});
     }
     if(r.range&&!seller)$('saveCandidateA').addEventListener('click',()=>{
-      candidateA=clone(r.profile);$('candidateASummary').textContent='Saved candidate A: '+brief(candidateA);$('comparisonSection').hidden=false;$('comparisonOutput').innerHTML='';example('comparison',true);$('comparisonSection').scrollIntoView({behavior:'smooth'});
+      candidateA=clone(r.profile);$('candidateASummary').textContent='First vehicle: '+brief(candidateA);$('comparisonSection').hidden=false;$('comparisonOutput').innerHTML='';setProfile('comparison', { region: 'US-national' });$('comparisonSection').scrollIntoView({behavior:'smooth'});
     });
   }
   function compact(r){return {...r,matches:r.matches.map(x=>({id:x.id,year:x.year,manufacturer:x.manufacturer,model:x.model,price:x.price,accidents_or_damage:x.accidents_or_damage,one_owner:x.one_owner,provenance:x.provenance}))};}
   function evidence(payload) {
-    lastEvidence={prototypeVersion:'2026-11-02',capturedAt:new Date().toISOString(),scope:'Browser prototype execution; not verification of the saved Innoslate model',...payload};
+    lastEvidence={prototypeVersion:'2026-11-25',capturedAt:new Date().toISOString(),scope:'Price tool activity recorded in this browser tab',...payload};
     $('executionTrace').className='';
     const trace=payload.trace || payload.result?.trace || [];
     $('executionTrace').innerHTML=`<p class="small"><b>${esc(payload.scenario)}</b> · Active release: ${esc(active.version)}</p><ol class="trace-list">${trace.map(x=>`<li><code>${esc(x.flow)}</code><b>${esc(x.from)} → ${esc(x.to)}</b><span>${esc(x.detail)}</span></li>`).join('')}</ol>`;
@@ -128,8 +137,7 @@
   }
   function renderActive() {
     retrievalIndex = useIndexedRetrieval ? C.buildMakeModelIndex(active) : undefined;
-    $('heroSnapshot').textContent=number(active.records.length)+' indexed records · '+active.asOf+' · U.S. sample';
-    document.querySelector('#view-buyer .context-card .notice.info').textContent=active.sourceName+' · '+active.asOf+'. '+active.geographicCoverage+'. No local-market adjustment, vehicle inspection or verified sale-price prediction.';
+    $('buyerDataNote').textContent='Data: '+active.sourceName+' ('+active.asOf+'). The U.S. sample contains asking prices and has no local market adjustment.';
     $('activeContext').innerHTML=metadataHTML([['Active release',active.version],...C.META_FIELDS.map(k=>[LABELS[k],active[k]]),['Approval basis',active.approvalBasis]]);
   }
   function clearResults() {for(const p of ['buyer','seller']){$(p+'Result').innerHTML='';notice(p+'Guidance','');}candidateA=null;lastBuyer=null;$('comparisonSection').hidden=true;$('comparisonOutput').innerHTML='';}
@@ -145,7 +153,7 @@
     $('snapshotMode').value='reuse';$('importBox').hidden=true;imported=null;syncPublicationMode();
     const values={...C.context(active),version:active.version+'-review-'+(log.length+1),downloadDate:new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())};
     fields.forEach(k=>$('meta-'+k).value=values[k] || '');C.REVIEW_FIELDS.forEach(k=>$('review-'+k).checked=false);
-    $('publicationDecision').innerHTML='<div class="notice warning">Example only: this reuses the existing historical records. The download date represents loading this demo snapshot today, not its original Kaggle download. Review approvals are deliberately left unchecked.</div>';
+    $('publicationDecision').innerHTML='<div class="notice warning">Example only: this reuses the existing historical records. The download date represents opening the sample data today, not its original Kaggle download. Review approvals are deliberately left unchecked.</div>';
   }
   function publish(event){
     event.preventDefault();const candidate={};fields.forEach(k=>candidate[k]=$('meta-'+k).value);const reviews={};C.REVIEW_FIELDS.forEach(k=>reviews[k]=$('review-'+k).checked);
@@ -154,7 +162,7 @@
     else if(imported?.metadata?.sourceUrl){const u=String(imported.metadata.sourceUrl);candidate.sourceUrl=/^https:\/\//.test(u)?u:'';}
     const {active:next,decision}=C.decidePublication(candidate,active,reviews,records,new Date().toISOString());active=next;log.unshift(decision);
     if(decision.accepted){clearResults();buildModels();for(const prefix of ['buyer','seller','comparison']){const prior=readProfile(prefix);$(prefix+'-make').innerHTML=options(Object.keys(models).sort(),'Select manufacturer')+'<option value="__other__">Other manufacturer</option>';setProfile(prefix,prior);}renderActive();}
-    $('publicationDecision').innerHTML=`<div class="notice ${decision.accepted?'success':'error'}"><b>${decision.accepted?'Accepted in this demonstration tab':'Publication rejected — active version retained'}</b><p>${esc(decision.activeBefore)} → ${esc(decision.activeAfter)}</p>${decision.reasons.length?'<ul>'+decision.reasons.map(reason=>'<li>'+esc(reason)+'</li>').join('')+'</ul>':'The new context is now used by subsequent queries. Previous results were cleared to prevent stale-version display.'}</div>`;
+    $('publicationDecision').innerHTML=`<div class="notice ${decision.accepted?'success':'error'}"><b>${decision.accepted?'Release accepted for this tab':'Publication rejected — active version retained'}</b><p>${esc(decision.activeBefore)} → ${esc(decision.activeAfter)}</p>${decision.reasons.length?'<ul>'+decision.reasons.map(reason=>'<li>'+esc(reason)+'</li>').join('')+'</ul>':'The new context is now used by subsequent queries. Previous results were cleared to prevent stale-version display.'}</div>`;
     $('publicationLog').className='';$('publicationLog').innerHTML=`<div class="table-wrap"><table><thead><tr><th>Candidate / time</th><th>Decision</th><th>Active before</th><th>Active after</th></tr></thead><tbody>${log.map(d=>`<tr><td>${esc(d.version || '(unnamed)')}<small>${esc(d.timestamp)}</small></td><td>${d.accepted?'Accepted':'Rejected'}</td><td>${esc(d.activeBefore)}</td><td>${esc(d.activeAfter)}</td></tr>`).join('')}</tbody></table></div>`;
     evidence({scenario:'dataset publication',decision,trace:[{flow:'I5',from:'Team Operator',to:'P6',detail:'Candidate and eight provenance fields submitted'},{flow:'D10',from:'P6',to:'P2',detail:decision.accepted?'Active release changed to '+active.version:'Unchanged: '+active.version},{flow:'D11 → O5',from:'P6',to:'P5 / Operator',detail:decision.accepted?'Accepted locally':'Rejected with explicit reasons'}]});
   }
@@ -171,19 +179,40 @@
     }catch(error){notice('importFeedback','Snapshot not loaded: '+error.message,'error');}
   }
   function downloadJSON(){if(!lastEvidence)return;const blob=new Blob([JSON.stringify(lastEvidence,null,2)],{type:'application/json'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='CarFair_execution_evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
-  buildModels();for(const p of ['buyer','seller','comparison']){buildForm(p);example(p,p==='comparison');}
+  buildModels();for(const p of ['buyer','seller','comparison'])buildForm(p);
   publicationForm();renderActive();
   $('loadError').hidden=!!DATA.length;
   if(!DATA.length)document.querySelectorAll('button[type=submit]').forEach(b=>b.disabled=true);
-  const architecture=[['P1 · F.2.1','Request validation','Required six profile fields, operation type, field guidance and scope exceptions.'],['P2 · F.2.2','Comparable evidence','P2.1 forms Q1/X01; P2.2 associates I4/X02; P2.3 classifies availability.'],['P3 · F.2.3','Pricing assessment','Comparable listing range and asking-price context; buyer and seller outputs stay distinct.'],['P4 · F.2.4','Vehicle comparison','Two retained profiles, independent evidence queries and explicit unavailable factors.'],['P5 · F.2.5','Results presentation','Results, provenance, condition labels and explanatory notices.'],['P6 · F.2.6','Dataset governance','Eight metadata fields, four recorded review approvals and active-version retention.']];
-  $('architectureCards').innerHTML=architecture.map(([id,title,body])=>`<article class="architecture-card"><code>${id}</code><strong>${title}</strong><p>${body}</p></article>`).join('');
-  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+  const menu = $('siteMore');
+  document.querySelector('.skip').addEventListener('click', event => {
+    event.preventDefault();
+    $('main').focus();
+  });
+  document.querySelectorAll('[data-view]').forEach(link => link.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const view = link.dataset.view;
+    const url = new URL(location.href);
+    url.hash = view === 'home' ? '' : view;
+    if (url.href !== location.href) history.pushState(null, '', url);
+    showView(view, true);
+  }));
+  document.addEventListener('click', event => {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  window.addEventListener('hashchange', () => showView(location.hash.slice(1)));
   $('buyerForm').addEventListener('submit',e=>run('buyer',e));$('sellerForm').addEventListener('submit',e=>run('seller',e));$('comparisonForm').addEventListener('submit',compare);
   for(const p of ['buyer','seller']){$(p+'Example').addEventListener('click',()=>{example(p);$(p+'Result').innerHTML='';});$(p+'Form').addEventListener('input',()=>{$(p+'Result').innerHTML='';notice(p+'Guidance','');});}
   $('comparisonExample').addEventListener('click',()=>{example('comparison',true);$('comparisonOutput').innerHTML='';});$('comparisonForm').addEventListener('input',()=>$('comparisonOutput').innerHTML='');
   $('publicationForm').addEventListener('submit',publish);$('publicationExample').addEventListener('click',publicationExample);$('snapshotFile').addEventListener('change',importSnapshot);
   $('snapshotMode').addEventListener('change',()=>{$('importBox').hidden=$('snapshotMode').value!=='import';imported=null;$('snapshotFile').value='';notice('importFeedback','');syncPublicationMode();C.REVIEW_FIELDS.forEach(k=>$('review-'+k).checked=false);});
   $('downloadEvidence').addEventListener('click',downloadJSON);$('sourceAvailable').addEventListener('change',clearResults);
-  $('resetSession').addEventListener('click',()=>{active=C.baseline(DATA,META);log=[];imported=null;clearResults();buildModels();for(const p of ['buyer','seller','comparison']){buildForm(p);example(p,p==='comparison');}renderActive();publicationForm();C.REVIEW_FIELDS.forEach(k=>$('review-'+k).checked=false);$('snapshotMode').value='reuse';$('snapshotFile').value='';$('importBox').hidden=true;$('sourceAvailable').checked=true;$('publicationLog').textContent='No submissions in this tab.';$('publicationDecision').innerHTML='';lastEvidence=null;$('executionTrace').textContent='Run a buyer, seller, comparison or publication scenario first.';$('debugDetails').hidden=true;$('downloadEvidence').disabled=true;$('resetFeedback').textContent='Bundled baseline restored. Local decisions, saved candidates and execution details cleared.';});
+  $('resetSession').addEventListener('click',()=>{active=C.baseline(DATA,META);log=[];imported=null;clearResults();buildModels();for(const p of ['buyer','seller','comparison'])buildForm(p);renderActive();$('snapshotMode').value='reuse';publicationForm();C.REVIEW_FIELDS.forEach(k=>$('review-'+k).checked=false);$('snapshotFile').value='';$('importBox').hidden=true;$('sourceAvailable').checked=true;$('publicationLog').textContent='No reviews in this tab.';$('publicationDecision').innerHTML='';lastEvidence=null;$('executionTrace').textContent='Run a price check, comparison, or dataset review to see details.';$('debugDetails').hidden=true;$('downloadEvidence').disabled=true;$('resetFeedback').textContent='Original listing data restored and session activity cleared.';});
   showView(location.hash.slice(1));
 })();
