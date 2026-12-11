@@ -83,7 +83,7 @@
     return `<div class="metadata-grid">${metadataHTML([
       ['Data source',r.context.sourceName],['Release / as-of',r.context.version+' / '+r.context.asOf],
       ['Supported scope',r.context.geographicCoverage+'; '+r.context.modelYearCoverage],
-      ['Condition-information status',conditionText(r)],['Price limitation','Listing prices are not verified transaction prices.'],
+      ['Condition-information status',conditionText(r)],['Price limitation','Listing prices are not verified transaction prices. This is not a certified appraisal.'],
       ['Selection criteria',`Same make/model · ±${C.RULES.yearTolerance} years · ±${number(C.RULES.mileageTolerance)} miles${r.profile.fuelType?' · '+r.profile.fuelType:''}`]
     ])}</div>`;
   }
