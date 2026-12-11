@@ -75,7 +75,7 @@ function render(data) {
   }
   html += '<div class="label">' + esc(explanationLabel) + '</div><p>' + esc(data.explanation) + '</p>';
   if (supported) {
-    html += '<p>These figures are historical asking prices, not verified sale prices.</p>';
+    html += '<p>These figures are historical asking prices, not verified sale prices. This is not a certified appraisal.</p>';
     html += '<table><tr><th>Listing</th><th>Year</th><th>Mileage</th><th>Asking price</th></tr>' +
       a.matches.map(r => '<tr><td>' + esc(r.id) + '</td><td>' + r.year + '</td><td>' + r.mileage.toLocaleString('en-US') + '</td><td>' + usd(r.price) + '</td></tr>').join('') + '</table>';
   }
@@ -84,6 +84,10 @@ function render(data) {
     '<dt>Status</dt><dd>' + esc(a.status) + '</dd>' +
     (a.query ? '<dt>Source</dt><dd>' + esc(a.query.source) + '</dd><dt>Data version</dt><dd>' + esc(a.query.version) + '</dd>' : '') +
     (a.context ? '<dt>Listings collected</dt><dd>' + esc(a.context.asOf) + '</dd>' : '') +
+    (a.context ? '<dt>Supported scope</dt><dd>' + esc(a.context.geographicCoverage) + '; ' + esc(a.context.modelYearCoverage) + '</dd>' : '') +
+    (a.matches ? '<dt>Condition information</dt><dd>' + (a.matches.some(r => typeof r.accidents_or_damage === 'boolean' || typeof r.one_owner === 'boolean')
+      ? 'Profile condition not collected on this page. Source-supported listing flags exist for these comparables; they are not independently verified.'
+      : 'Profile condition not collected on this page. Source condition flags unavailable for this query; this does not mean the car is in good condition.') + '</dd>' : '') +
     '<dt>Retrieval route</dt><dd>' + esc(data.retrieval) + '</dd>' +
     '<dt>Model status</dt><dd>' + esc(data.modelStatus) + '</dd></dl>';
   box.innerHTML = html;

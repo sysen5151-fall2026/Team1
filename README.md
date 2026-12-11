@@ -60,7 +60,7 @@ Direct filtering (A) is the default and the design selected in the November 22 s
 | F.2.2.2 Associate evidence reply | P2.2 Evidence Association Module | `app/core.js` → `assess`: snapshot filtering and record/request/candidate provenance |
 | F.2.2.3 Classify evidence availability | P2.3 Evidence Classification Module | `app/core.js` → `assess`: supported, insufficient and unavailable branches |
 
-These are logical responsibilities in one synchronous browser function, not three separately deployed services. The Engineering evidence tab exposes the executed flow and query context. The report's unresolved X02 drawing route remains a model issue, not something a website trace can close.
+These are logical responsibilities in one synchronous browser function, not three separately deployed services. The report's unresolved X02 drawing route remains a model issue, not something a website trace can close.
 
 ## Observable prototype behavior
 
