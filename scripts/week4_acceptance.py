@@ -3,7 +3,7 @@
 The 19 criteria are quoted verbatim from SPEC.md at commit 62b7672 (Milestone 1, 5 October 2026).
 Expected values are computed here from the bundled snapshot and the documented rules (SPEC-FR-02..05),
 independently of app/core.js. Needs Python Playwright with Chrome.
-Usage: python3 scripts/week4_acceptance.py  -> docs/evidence/ch14-week4-acceptance.json
+Usage: python3 scripts/week4_acceptance.py  -> docs/evidence/week4-acceptance-main.json
 """
 import datetime, functools, http.server, json, os, re, statistics, threading
 from playwright.sync_api import sync_playwright
@@ -54,7 +54,7 @@ def check(story, criterion, passed, observed, disposition=''):
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome')
     page = browser.new_page(viewport={'width': 1366, 'height': 900})
-    page.goto(URL); page.wait_for_selector('#buyer-year')
+    page.goto(URL + '#buyer'); page.wait_for_selector('#buyer-year')
 
     # StR-BUY-01
     fill(page, 'buyer', PROFILE)
@@ -77,7 +77,7 @@ with sync_playwright() as pw:
     cls = re.search(r'(Below|Within|Above) listing range', result)
     check('StR-BUY-02', 'The asking-price assessment agrees with the displayed bounds.', bool(cls) and cls.group(1) == EXP['classification'],
           {'shown': cls.group(0) if cls else None, 'expected': EXP['classification'] + ' listing range', 'askingPrice': PROFILE['askingPrice']})
-    check('StR-BUY-02', 'The result identifies the number of matching comparable records.', f"all {EXP['total']} matching listings" in result,
+    check('StR-BUY-02', 'The result identifies the number of matching comparable records.', bool(re.search(rf"\b{EXP['total']} matches\b", result, re.I)),
           {'expectedTotal': EXP['total']})
     rows = page.eval_on_selector_all('#buyerResult table[aria-label="Supporting comparable listings"] tbody tr', '''rs => rs.map(r => {
         const c = r.querySelectorAll('td'); return {vehicle: c[0].querySelector('b').innerText, id: c[0].querySelector('small').innerText,
@@ -95,19 +95,18 @@ with sync_playwright() as pw:
     check('StR-BUY-03', 'The historical data date.', 'April 2023' in result, {})
     check('StR-BUY-03', 'The selection criteria used.', 'Same make/model · ±2 years · ±30,000 miles' in result, {})
     check('StR-BUY-03', 'A statement that listing prices are not verified sale prices.', 'Listing prices are not verified transaction prices.' in result, {})
-    in_result = 'appraisal' in result.lower()
+    in_result = 'not a certified appraisal' in result.lower()
     footer = page.inner_text('footer')
     check('StR-BUY-03', 'A statement that the result is not a certified appraisal.', in_result,
-          {'inResultPanel': in_result, 'inPageFooter': 'Not a certified appraisal' in footer},
-          '' if in_result else 'Not met as written: the statement is in the page footer on every view, not in the result panel. '
-          'Later baselines (SRD 1.2.8, PMC2 AC-08) dropped this item; disposition in Section 6 of the report.')
+          {'inResultPanel': in_result, 'inPageFooter': 'not a certified appraisal' in footer.lower()},
+          '' if in_result else 'Required appraisal statement was missing from the result panel.')
 
     # StR-BUY-01 invalid input (SPEC-FR-01): missing field, negative mileage, nonpositive price, noninteger year
     cases = {'missing make': dict(PROFILE, make=None), 'negative mileage': dict(PROFILE, mileage=-5),
              'zero asking price': dict(PROFILE, askingPrice=0), 'noninteger year': dict(PROFILE, year=2020.5)}
     obs = {}
     for name, p in cases.items():
-        page.goto(URL); page.wait_for_selector('#buyer-year')
+        page.goto(URL + '#buyer'); page.wait_for_selector('#buyer-year')
         fill(page, 'buyer', dict(p, make=p['make'] or 'Toyota'))
         if p['make'] is None: page.select_option('#buyer-make', '')
         page.click('#buyerForm button[type=submit]'); page.wait_for_timeout(300)
@@ -116,7 +115,7 @@ with sync_playwright() as pw:
     check('StR-BUY-01', 'Invalid input is handled according to SPEC-FR-01.', all(o['message'] and not o['rangeShown'] for o in obs.values()), obs)
 
     # StR-BUY-04: comparison
-    page.goto(URL); page.wait_for_selector('#buyer-year')
+    page.goto(URL + '#buyer'); page.wait_for_selector('#buyer-year')
     fill(page, 'buyer', PROFILE); page.click('#buyerForm button[type=submit]'); page.wait_for_selector('#saveCandidateA')
     selectable = page.eval_on_selector_all('#buyerResult table tbody tr', 'rs => rs.filter(r => r.querySelector("input,button,[role=checkbox]")).length')
     check('StR-BUY-04', 'Two distinct returned candidates can be selected.', selectable >= 2,
@@ -149,6 +148,6 @@ out = {'activity': 'A09', 'plan': 'docs/ch14-analysis-plan.md (commit d609a90)',
        'recordedAt': datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'), 'browser': 'Chrome ' + chrome + ' headless, 1366x900',
        'profile': PROFILE, 'oracle': {k: EXP[k] for k in ('total', 'low', 'high', 'classification')},
        'summary': {'criteria': len(results), 'passed': passed, 'failed': len(results) - passed}, 'results': results}
-json.dump(out, open(os.path.join(ROOT, 'docs', 'evidence', 'ch14-week4-acceptance.json'), 'w'), indent=2, ensure_ascii=False)
+json.dump(out, open(os.path.join(ROOT, 'docs', 'evidence', 'week4-acceptance-main.json'), 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
 for r in results: print('PASS' if r['passed'] else 'FAIL', r['story'], '-', r['criterion'])
 print(out['summary'])
