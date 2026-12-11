@@ -4,7 +4,7 @@ CarFair helps used-car buyers and private sellers interpret historical comparabl
 
 **SYSEN 5151 · Team 1:** Rantong Su, Lurui Zheng, Daizhu Li, Xihe Xu, Hongyu Pan.
 
-## Chapter 13: run the integrated product
+## Run the product
 
 One command serves the buyer front end, the REST API (`POST /api/v1/buyer`), the bundled 19,200-record snapshot and the local language model behind a checked adapter. Tested on clean checkouts with Node.js 22.23.5 (pinned in `.nvmrc`) and on macOS with Node.js 26.14.0. There are no npm dependencies, so no install step is needed.
 
@@ -14,6 +14,8 @@ node --version            # expect v22.x or v24.x
 npm test                  # 22 logic checks + 66 Node tests, including 28 R3 and 21 integration tests
 npm run serve             # http://127.0.0.1:8765/
 ```
+
+Open the website at http://127.0.0.1:8765/app/. The REST buyer page is at http://127.0.0.1:8765/.
 
 **Data.** No seeding is needed: `app/data/cars-data.js` holds the 19,200-record snapshot `bundled-2026-10-05` (SHA-256 `c69a8c90…e038d`, Used Cars Dataset by Andrei Novikov, CC0, collected April 2023). The service reads it at start-up and refuses to start if it is empty.
 
@@ -42,24 +44,6 @@ Evidence: [tests](docs/evidence/ch13-npm-test.txt) · [load](docs/evidence/ch13-
 - **Functional/physical hierarchy and flow dictionary:** [Architecture](docs/architecture.md).
 - **Executed checks and remaining limits:** [Verification](docs/verification.md).
 
-## Run locally
-
-From the repository root:
-
-```sh
-python3 -m http.server 8765 --bind 127.0.0.1 --directory app
-```
-
-Open **http://127.0.0.1:8765/**. Stop with Ctrl+C. Python 3 is sufficient; no package installation, API key, account or build step is needed. Alternatively open `app/index.html` directly for an offline fallback. Keep the `data/` folder beside it.
-
-Run the reproducible logic checks with Node.js 18 or later:
-
-```bash
-npm test
-```
-
-These tests check this browser implementation. They do not certify the saved model, original data-preparation process, full CE requirement closure or novice-user validation.
-
 ## Retrieval and risk evidence
 
 Direct filtering (A) is the default and the design selected in the November 22 study. Append `?retrieval=indexed` to the local URL to run B against the same snapshot. The study's 12-month costs, $900 budget, and 30% time / 70% cost weights are planning assumptions. The [retrieval decision record](docs/adr/0003-retrieval-architecture.md) gives the scores, sensitivity, and benchmark intervals.
@@ -67,8 +51,6 @@ Direct filtering (A) is the default and the design selected in the November 22 s
 - [R3 guard and risk register](docs/risks.md) and [67 passing candidate checks](docs/evidence/r3-integration-checks.txt).
 - [V08 browser evidence](docs/evidence/v08-browser.json). All 20 local buyer outage trials displayed the retry notice within the 10-second limit.
 - [Candidate benchmark](docs/evidence/guarded-assessment-summary.json) and [verification commands](docs/verification.md). PR 7's [historical benchmark](docs/evidence/retrieval-summary.json) remains the basis of the November 22 study.
-
-The guard, V08 display fix, and new measurements are part of this review candidate. The running-product link above points to the separately deployed prototype.
 
 ## Second-level demonstration path
 
