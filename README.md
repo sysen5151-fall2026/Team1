@@ -4,13 +4,22 @@ CarFair helps used-car buyers and private sellers interpret historical comparabl
 
 **SYSEN 5151 · Team 1:** Rantong Su, Lurui Zheng, Daizhu Li, Xihe Xu, Hongyu Pan.
 
+[Team contributions](CONTRIBUTORS.md) · [Verified report baseline](https://github.com/sysen5151-fall2026/Team1/tree/ade248b)
+
 ## Run the product
+
+| Entry point | What to demonstrate |
+| --- | --- |
+| [Hosted app](https://carfair-price-comparison.vercel.app/) or local [browser app](http://127.0.0.1:8765/app/) | Buyer and seller pricing, two-profile comparison and session-only publication |
+| Local [REST buyer page](http://127.0.0.1:8765/) | Buyer assessment with a checked local model or deterministic fallback. The other three REST operations return HTTP 501. |
+
+For the exact report baseline, clone with `git clone -c core.autocrlf=false https://github.com/sysen5151-fall2026/Team1.git`, enter `Team1` and run `git checkout --detach ade248b`. This preserves the dataset checksum on Windows. The updated checkout pins LF for the dataset automatically.
 
 One command serves the buyer front end, the REST API (`POST /api/v1/buyer`), the bundled 19,200-record snapshot and the local language model behind a checked adapter. Tested on clean checkouts with Node.js 22.23.5 (pinned in `.nvmrc`) and on macOS with Node.js 26.14.0. There are no npm dependencies, so no install step is needed.
 
 ```sh
 git clone https://github.com/sysen5151-fall2026/Team1.git && cd Team1
-node --version            # expect v22.x or v24.x
+node --version            # expect v22 or later (22.23.5 recommended)
 npm test                  # 22 logic checks + 66 Node tests, including 28 R3 and 21 integration tests
 npm run serve             # http://127.0.0.1:8765/
 ```

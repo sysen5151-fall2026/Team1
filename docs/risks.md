@@ -1,5 +1,11 @@
 # CarFair product risk register
 
+**13 December 2026 review (Final Report, Chapter 9, Tables 75–79).** After the evidence guard merged in PR #9, the team reduced R3 likelihood from 3 to 2. Impact stayed at 4, so the score fell from 12 to 8, tied with R5. R3 remains open because the guard and retrieval code share matching rules. The REST buyer service checks model output and falls back to a deterministic explanation if the model is unavailable or its output fails validation.
+
+## Historical register — 22 November 2026
+
+The branch descriptions, original scores and browser-only AI notes below describe the earlier design.
+
 The report lists five risks for the app and its listing data. R1 covers a lost data source. R2 covers missing or invalid buyer input. R3 covers records that reach the price calculation with missing or wrong details. R4 covers missing notices or old results on the screen. R5 covers an index that points to an old data release. This register also uses GOV1 to track the operator's review of a new release.
 
 The November 22 report gives R3 the highest score, 12 (yellow). R5 scores 8. R1, R2 and R4 each score 4. The team plans to rate R3 again after it reviews the new checks. PR 7 added the source-outage check and both ways to find listings. The current branch adds the R3 check and measures how soon buyers can see an outage notice. [November 22 report, Tables 9–11](https://github.com/sysen5151-fall2026/Team1/commit/668a51a022c00c313edf8b78f7dc6d932f98b83c) · [PR 7](https://github.com/sysen5151-fall2026/Team1/pull/7)

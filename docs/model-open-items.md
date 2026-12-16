@@ -1,4 +1,15 @@
-# Model checks that repository work does not close
+# Model review status
+
+The final report (Section 5.2 and Table 122) resolves two questions from the original checklist for Innoslate project 634.
+
+| Item | Reported finding |
+| --- | --- |
+| X02 | Confirmed. F.2.2.3 receives the output from F.2.2.2. |
+| D10 | Confirmed. Approved Dataset Context enters as a control. |
+
+Section 13.6 still lists the missing IF-4 and IF-5 conduits (DR-05) and duplicate context assets (DR-06). The checklist below preserves the original assignments and proposed checks. Its other rows do not establish current status.
+
+## Historical checklist
 
 Basis: supplied Design Definition, Section 2.2.1 and summary. These are existing report findings; no saved Innoslate edits were made in this repository update.
 

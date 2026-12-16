@@ -23,7 +23,7 @@ Sources: `docs/prompt-log.md` on main (entries 001, 002, 3 Nov, 19 Nov) and PR 8
 
 ## What the log shows
 
-- **Records:** 8 entries cover Chapters 1–5, 11 and 12. Chapters 6, 7, 8, 9 and 10 have no original prompt record.
+- **Records:** Seven distinct entries cover Chapters 1–5, 11 and 12. Chapter 9 refers back to the November 3 synchronization. Original prompts for Chapters 6–10 are missing.
 - **Assumptions promoted to requirements:** 0 recorded. Five assumption dispositions are recorded, all of them "not promoted" or "kept open" (a–e).
 - **Generations rejected in review:** 1 recorded (Chapter 1, Entry 002). In two further cases a test caught a problem in AI-assisted work, and the work was revised: Chapter 11 (1 of 5 tests passed at first) and Chapter 12 (D-04).
 - **Independent reviewer named:** 1 of 7 significant entries (Chapter 11, by Hongyu Pan's trade-study decision). In every other entry the operator also merged or entered the output.
@@ -31,4 +31,4 @@ Sources: `docs/prompt-log.md` on main (entries 001, 002, 3 Nov, 19 Nov) and PR 8
 
 ## Chapter 13 entries
 
-Chapter 13 work is logged in `docs/prompt-log.md` (entries of 4 and 6 December). Its independent review is the review of the `ch13-integration` pull request by a team member who did not run the generation.
+Chapter 13 work is logged in `docs/prompt-log.md` (entries of 4, 6 and 7 December). Its independent review is the review of the `ch13-integration` pull request by a team member who did not run the generation.
