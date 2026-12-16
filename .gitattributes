@@ -1,0 +1,2 @@
+# The verification suite hashes the exact bytes of the bundled dataset.
+app/data/cars-data.js text eol=lf
