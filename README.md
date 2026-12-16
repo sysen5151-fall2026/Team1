@@ -19,7 +19,7 @@ One command serves the buyer front end, the REST API (`POST /api/v1/buyer`), the
 
 ```sh
 git clone https://github.com/sysen5151-fall2026/Team1.git && cd Team1
-node --version            # expect v22.x or v24.x
+node --version            # expect v22 or later (22.23.5 recommended)
 npm test                  # 22 logic checks + 66 Node tests, including 28 R3 and 21 integration tests
 npm run serve             # http://127.0.0.1:8765/
 ```
